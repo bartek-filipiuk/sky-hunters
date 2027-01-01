@@ -1,0 +1,222 @@
+SKY HUNTERS  /  FOTOGRAFIE PANORAMICZNE
+
+Widoki oznaczone „Zdjęcie 360°” pochodzą z archiwów społecznościowych.
+Widz obraca kamerę i zmienia pole widzenia. Pionowy zakres zdjęć
+może być mniejszy niż 180°. Kierunki są przybliżone. Pozycja aparatu
+może się różnić od stanowiska w grze. Podczas gry w wizjerze
+wyświetlany jest osobny model terenu. Zdjęcia nie wchodzą do eksportu.
+
+Wikimedia Commons
+
+alps.webp • wersja 3840 × 1920 z Commons, przekodowana do WebP
+Daniel Reust, Gornergrat 360 Grad Panorama, 18.02.2023
+https://commons.wikimedia.org/wiki/File:Gornergrat_360_Grad_Panorama.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+
+kala.jpg • oryginał
+Thomas Fuhrmann / www.snowmanstudios.de, Sagarmatha National Park-Gorak Shep to Pheriche, 06.05.2013
+https://commons.wikimedia.org/wiki/File:Sagarmatha_National_Park-Gorak_Shep_to_Pheriche_2013-05-06_08-10-23-2013-05-06_08-11-08.jpg
+CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+
+gokyo.webp • szerokość 4096 px, przekodowanie do WebP
+Niaxilin, Gokyo Ri Panorama with Lakes, 18.04.2025
+https://commons.wikimedia.org/wiki/File:Gokyo_Ri_Panorama_with_Lakes.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+
+caldera.webp • szerokość 4096 px, przekodowanie do WebP
+giggel, Teneriffa – 360° Panorama - Caldera de Las Cañadas mit Pico del Teide, 25.04.2014
+https://commons.wikimedia.org/wiki/File:Teneriffa_%E2%80%93_360%C2%B0_Panorama_-_Caldera_de_Las_Ca%C3%B1adas_mit_Pico_del_Teide_-_panoramio.jpg
+CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+
+Panoramax
+
+Droga w okolicy Fudżi • Japonia
+© Irvin Chen, 6 czerwca 2026 • panoramax.osm.tw.
+Wersje HD zostały zmniejszone do 4096 px i przekodowane do WebP.
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+
+fuji0.webp
+https://panoramax.xyz/#pic=05c18e0d-8393-4696-8460-ef7ea682a6d2
+https://api.panoramax.xyz/api/collections/ca47935e-704c-4e3a-ac99-53744117dcf0/items/05c18e0d-8393-4696-8460-ef7ea682a6d2
+
+fuji1.webp
+https://panoramax.xyz/#pic=3b0353e4-ce2e-47c3-9c99-2a526acee76c
+https://api.panoramax.xyz/api/collections/ca47935e-704c-4e3a-ac99-53744117dcf0/items/3b0353e4-ce2e-47c3-9c99-2a526acee76c
+
+fuji2.webp
+https://panoramax.xyz/#pic=81256433-0578-4eda-9af8-e1dc34d30609
+https://api.panoramax.xyz/api/collections/ca47935e-704c-4e3a-ac99-53744117dcf0/items/81256433-0578-4eda-9af8-e1dc34d30609
+
+fuji3.webp
+https://panoramax.xyz/#pic=91ce6b98-453c-442c-9b6d-0d02c28332e2
+https://api.panoramax.xyz/api/collections/ca47935e-704c-4e3a-ac99-53744117dcf0/items/91ce6b98-453c-442c-9b6d-0d02c28332e2
+
+fuji4.webp
+https://panoramax.xyz/#pic=fc3b4161-4bc0-4a3d-ad1d-a8acac724876
+https://api.panoramax.xyz/api/collections/ca47935e-704c-4e3a-ac99-53744117dcf0/items/fc3b4161-4bc0-4a3d-ad1d-a8acac724876
+
+Przetworzone kopie zachowują licencje źródeł. Autorzy nie są
+sponsorami gry. Dodatkowe fotografie w trybie mapy świata są pobierane
+na bieżąco z sieci Panoramax. Kliknij podpis zdjęcia w widoku 360°,
+żeby otworzyć jego źródło lub licencję.
+
+Widoki „Panorama 360° · symulacja” bazują na danych Mapzen Terrain Tiles.
+Źródła wysokości i cieniowania podano w assets/terrain/credits.txt.
+
+ATLAS / Photo practice
+
+Atlas crops and zooms the images listed below and the panoramas kala.jpg,
+caldera.webp and alps.webp. Simulated sky events are composited at runtime.
+The adapted views retain their respective source licences. Atlas practice
+has no album, download or sharing controls. Camera positions are shown only
+where coordinates accompany the source. This is not a forecast.
+
+SCOUTING / Wikimedia Commons thumbnails (resized, no other changes)
+
+sleza.jpg · Adam Dziura
+https://commons.wikimedia.org/wiki/File:Ślęża_-_widok_z_Wieżycy.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+
+kilimanjaro.jpg · Ninaras
+https://commons.wikimedia.org/wiki/File:Amboseli_National_Park_and_Mt._Kilimanjaro.jpg
+https://creativecommons.org/licenses/by/4.0/
+
+kirkjufell.jpg · Bernd Thaller
+https://commons.wikimedia.org/wiki/File:Iconic_View_of_Iceland_-_Kirkjufell.jpg
+https://creativecommons.org/licenses/by/2.0/
+
+rainier.jpg · NPS Photo
+https://commons.wikimedia.org/wiki/File:Mount_Rainier_sits_high_above_Sunrise_Road_(49ef7c64-0045-473b-9a0d-2c669f8d9ed6).JPEG
+Public domain · US National Park Service
+
+ostrow.jpg · Aneta Pawska
+https://commons.wikimedia.org/wiki/File:Ostrów_Tumski_we_Wrocławiu_po_zmroku,_widok_z_bulwaru_Xawerego_Dunikowskiego.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+grunwald.jpg · Wacki4
+https://commons.wikimedia.org/wiki/File:Most_Grunwaldzki_-_Panorama.jpg
+https://creativecommons.org/licenses/by-sa/3.0/pl/
+
+tower.jpg · Assolut
+https://commons.wikimedia.org/wiki/File:BreslauSkyTower.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+
+hala.jpg · Fred Romero from Paris, France
+https://commons.wikimedia.org/wiki/File:Wrocław_-_Hala_Stulecia_&_Iglica_(5).jpg
+https://creativecommons.org/licenses/by/2.0/
+
+rynek.jpg · Szczecinolog
+https://commons.wikimedia.org/wiki/File:Old_Town_Hall_in_Wrocław,_September_2022_07.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+uni.jpg · Jar.ciurus
+https://commons.wikimedia.org/wiki/File:Wroclaw_Uniwersytet_Wroclawski_przed_switem.jpg
+https://creativecommons.org/licenses/by-sa/3.0/pl/
+
+redzin.jpg · Jg44.89
+https://commons.wikimedia.org/wiki/File:Most-Redzinski-z-mostu-Milenijnego.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+
+pergola.jpg · Piotr Walczak & Konradr
+https://commons.wikimedia.org/wiki/File:Wrocławska_fontanna_Piotr_Walczak2.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+
+ATLAS / Poland · Wikimedia Commons thumbnails (960 px)
+Camera locations are supplied by contributors and can be approximate.
+Cropped views with simulated events retain the source licences below.
+
+warszawa.jpg · Robert Parma
+https://commons.wikimedia.org/wiki/File:Warszawa_panorama.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+
+trzy-korony.jpg · Jakub Hałun
+https://commons.wikimedia.org/wiki/File:20200606_Widok_z_Trzech_Koron_na_Tatry_1245_0220.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+torun.jpg · 1bumer
+https://commons.wikimedia.org/wiki/File:Toruń,_Stare_Miasto_z_Kępy_Bazarowej_nocą.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+
+szczeliniec.jpg · Janusz Krzeszowski
+https://commons.wikimedia.org/wiki/File:Widok_ze_Szczelińca_Wielkiego_na_Góry_Stołowe_i_ich_otulinę.jpg
+https://creativecommons.org/licenses/by/3.0/
+
+gdansk.jpg · Jacek Nowak
+https://commons.wikimedia.org/wiki/File:Gdańsk,_Motława_w_dali_Żuraw_-_panoramio.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+
+solina.jpg · Wojo overkill
+https://commons.wikimedia.org/wiki/File:Poland_Lake_Solina_view_from_dam.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+ogrodzieniec.jpg · 1bumer
+https://commons.wikimedia.org/wiki/File:Podzamcze,_zamek_Ogrodzieniec.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+mikolajki.jpg · Lesnydzban
+https://commons.wikimedia.org/wiki/File:Mikołajki.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+opole.jpg · SuperGlob
+https://commons.wikimedia.org/wiki/File:Kanał_Młynówka_i_Opolska_Wenecja.jpg
+https://creativecommons.org/licenses/by/3.0/
+
+lodz.jpg · Mietek Ł
+https://commons.wikimedia.org/wiki/File:Manufaktura,_Łódź,_Polska_-_panoramio.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+
+szczecin.jpg · 7alaskan
+https://commons.wikimedia.org/wiki/File:Szczecin,_Wały_Chrobrego_nocą_-_panoramio.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+
+poznan.jpg · Strumyczek
+https://commons.wikimedia.org/wiki/File:Ostrów_Tumski_w_Poznaniu.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+cisowa.jpg · Agnieszka Witkowska
+https://commons.wikimedia.org/wiki/File:Góra_Cisowa,_Suwalski_Park_Krajobrazowy.jpg
+https://creativecommons.org/licenses/by/3.0/
+
+checiny.jpg · Maczekg
+https://commons.wikimedia.org/wiki/File:Checiny_Castle.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+gorzow.jpg · P. Nisiewicz
+https://commons.wikimedia.org/wiki/File:Widok_z_Warty_na_panorame_Gorzowa.JPG
+https://creativecommons.org/licenses/by-sa/4.0/
+
+kazimierz.jpg · w kuszak
+https://commons.wikimedia.org/wiki/File:Widok_na_Kazimierz_Dolny_nad_Wisłą_-_panoramio.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+
+orlowo.jpg · Maciej Nux
+https://commons.wikimedia.org/wiki/File:Klif_Orłowski_z_boku_od_mola_2021-03-28.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+krakow.jpg · Jakub Hałun
+https://commons.wikimedia.org/wiki/File:Widok_na_Kraków_z_Kopca_Krakusa,_20230411_1438_3407.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+gubalowka.jpg · Radek Kucharski
+https://commons.wikimedia.org/wiki/File:Autumn_Sunset_in_Tatra_Mountains.jpg
+https://creativecommons.org/licenses/by/4.0/
+
+pacholek.jpg · Vilk V
+https://commons.wikimedia.org/wiki/File:Oliwa_Pachołek_-_panoramio.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+
+dziewicza-gora.jpg · Tomasz Sienicki (tsca)
+https://commons.wikimedia.org/wiki/File:Dziewicza_Góra_20180720_165936_(ubt).jpg
+https://creativecommons.org/licenses/by/4.0/
+
+czolpino.jpg · Koefbac
+https://commons.wikimedia.org/wiki/File:Wydma_Czołpińska,_widok_z_latarni_morskiej_Czołpino_-_sierpień_2017.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+sokolica.jpg · Mariusz Rzepkowski
+https://commons.wikimedia.org/wiki/File:Sokolica_-_Widok_na_Trzy_Korony_i_Tatry_-_panoramio.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+
+lutowiska.jpg · Gorofil
+https://commons.wikimedia.org/wiki/File:Punkt_widokowy_w_Lutowiskach.jpg
+https://creativecommons.org/licenses/by-sa/4.0/

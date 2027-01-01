@@ -1,0 +1,24 @@
+{
+  "name": "sky-hunters",
+  "description": "Sky Hunters — lokalna gra fotograficzna z globem, mapą i panoramami",
+  "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "start": "node scripts/serve.cjs",
+    "dev": "node scripts/serve.cjs",
+    "test": "node scripts/check.cjs && node scripts/test.cjs && node scripts/lint-security.mjs --selftest",
+    "test:full": "npm test && node scripts/media.cjs verify",
+    "terrain": "node scripts/media.cjs rebuild",
+    "icons": "node scripts/icons.cjs",
+    "online": "node scripts/api.cjs"
+  },
+  "devDependencies": {
+    "lucide": "1.8.0",
+    "sharp": "0.35.6"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

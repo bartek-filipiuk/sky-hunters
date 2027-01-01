@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!package.json
+!package-lock.json
+!scripts/
+scripts/*
+!scripts/api.cjs
+!scripts/serve.cjs
+!dist/
+!dist/**

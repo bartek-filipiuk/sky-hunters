@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; img-src 'self' data: blob: https://tile.openstreetmap.org">
+<title>Sky Hunters · Edytor misji</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="editor.css">
+<script defer src="vendor/leaflet.js"></script>
+<script defer src="model.js"></script>
+<script defer src="world.js"></script>
+<script defer src="optics.js"></script>
+<script defer src="scenery.js"></script>
+<script defer src="editor.js"></script>
+</head>
+<body>
+<main>
+<section>
+<a class="brand" href="./"><img src="assets/mark.svg" alt="" width="40"> SKY HUNTERS</a>
+<h1>Edytor misji</h1>
+<p>Projekt zostaje na tym urządzeniu. Zapisz plik przed wyjściem. W grze wybierz „Jak grać?” i otwórz plik JSON.</p>
+<form id="settings">
+<label>Nazwa misji<input id="title" value="Pełnia nad Odrą" maxlength="60" pattern="[^&lt;&gt;&amp;]+" required></label>
+<label>Scena<select id="site"></select></label>
+<div class="pair">
+<label>Zjawisko<select id="type"></select></label>
+<label>Najlepszy punkt<select id="spot"><option value="0">A</option><option value="1">B</option><option value="2">C</option></select></label>
+</div>
+<label>Kierunek<select id="direction"><option value="1">Standardowy</option><option value="-1">Odwrócony</option></select></label>
+<label>Idealny moment<input type="range" id="peak" min="20" max="80" value="50"></label>
+<label>Zoom docelowy<input type="range" id="zoom" min="0.9" max="1.8" step=".1" value="1.4"></label>
+<label>Tolerancja celowania<input type="range" id="precision" min="2" max="20" value="10"></label>
+<details><summary>Własne zdjęcie i pozycja na mapie</summary>
+<p>Dodaj JPG albo PNG do 4 MB. PNG z przezroczystym niebem pozwala zasłonić zjawisko budynkami. Dla JPG wskaż linię nieba. Kliknij zdjęcie, żeby oznaczyć temat.</p>
+<input type="file" id="photo" aria-label="Zdjęcie" accept="image/jpeg,image/png">
+<canvas id="source" width="520" height="300" hidden aria-label="Oznacz cel na zdjęciu"></canvas>
+<label>Linia nieba<input type="range" id="cut" min="0" max="95" value="0"></label>
+<div class="pair">
+<label>Cel X (%)<input type="number" id="ax" min="0" max="100" value="50"></label>
+<label>Cel Y (%)<input type="number" id="ay" min="0" max="100" value="50"></label>
+</div>
+<button id="clear" type="button">Usuń zdjęcie</button>
+<p>Opcjonalna lokalizacja zdjęcia. Nie wpływa na obliczenia dla wybranej sceny.</p>
+<div class="pair">
+<label>Szerokość<input id="lat" type="number" min="-85" max="85" step="any"></label>
+<label>Długość<input id="lon" type="number" min="-180" max="180" step="any"></label>
+</div>
+<button type="button" id="openMap">Wskaż na OpenStreetMap</button>
+<div id="map" hidden></div>
+</details>
+<label>Otwórz projekt JSON<input type="file" id="project" accept=".json,application/json"></label>
+<button type="submit" class="primary">Pobierz projekt JSON</button>
+</form>
+</section>
+<section>
+<h2 id="caption"></h2>
+<p id="info"></p>
+<canvas id="frame" width="1100" height="690" aria-label="Podgląd misji"></canvas>
+<p id="note">Kliknij podgląd, aby przesunąć celownik. W teście przeciągnij kadr, ustaw zoom i złap moment.</p>
+<div class="pair">
+<label>Poziomo (%)<input id="x" type="number" min="25" max="75" value="50"></label>
+<label>Pionowo (%)<input id="y" type="number" min="42" max="70" value="54"></label>
+</div>
+<label>Zoom w teście<input type="range" min="0.7" max="3.2" step=".05" value="1" id="lens" disabled></label>
+<div class="pair"><button class="secondary" id="try">Testuj</button><button class="primary" id="snap" disabled>Migawka</button></div>
+<p role="status" id="feedback"></p>
+</section>
+</main>
+</body></html>

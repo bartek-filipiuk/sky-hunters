@@ -1,0 +1,117 @@
+#explore.bridge{position:fixed;inset:0;z-index:20;overflow:hidden;pointer-events:none}
+#explore.descending :is(.mission,#deck,header,#pins,.shade,.solar){opacity:var(--flight,1)}
+#explore.bridge #globeControl{opacity:var(--flight,1)}
+#explore.descending #orb .spot{transition:none}
+#orb,#map,#pano,#globeControl button,.mapzoom button,.panoRail button{touch-action:none}
+.mapzoom{position:absolute;top:21px;right:22px;z-index:3;box-shadow:0 6px 20px #0004}
+#zoomTip{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:2;max-width:94%;width:max-content}
+.panoTip{border:1px solid #d5e0ff4d;display:inline-flex;align-items:center;gap:10px;font-size:14px;letter-spacing:-.01em;line-height:1.35;white-space:normal;padding:11px 18px;font-weight:650;backdrop-filter:blur(16px);background:#070d19db;color:white;box-shadow:0 4px 14px #0004;text-align:left;border-radius:26px}
+.panoTip .icon{color:var(--yellow);width:18px;height:18px}
+.planning .real:has([data-act=photolook],[data-act=scout]){gap:4px;padding-inline:0;flex-wrap:wrap}
+.planning .real:has([data-act=photolook],[data-act=scout]) button{gap:5px;font-size:13px;min-height:32px}
+.planning .real:has([data-act=photolook],[data-act=scout]) .icon{width:15px}
+.at-ground{overflow:hidden}
+#pano{background:#050a14;position:fixed;inset:0;isolation:isolate;overflow:hidden;z-index:40;color:#fff;user-select:none;--drop:0}
+#panoCanvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;transform:translateY(calc(-5% * var(--drop))) scale(calc(1 + .11 * var(--drop)));transition:opacity .2s;touch-action:none}
+#panoCanvas.changing{opacity:.42}
+#panoCanvas:active{cursor:grabbing}
+#panoUi{pointer-events:none;position:absolute;inset:0;background:linear-gradient(180deg,#040814d1,transparent 25%,transparent 66%,#040914c7);opacity:calc(1 - var(--drop) * 1.65)}
+#panoUi :is(a,button){pointer-events:auto}
+#panoUi :is(.round,.small,.rocker){background:#0b1222ad;border-color:#fff4;backdrop-filter:blur(18px);box-shadow:0 5px 16px #0001}
+#panoUi .rocker .round{background:none;backdrop-filter:none}
+#panoUi .round:hover{background:#152435df;color:var(--yellow)}
+.panoHead{display:flex;align-items:flex-start;justify-content:space-between;position:absolute;left:3vw;right:3vw;top:max(env(safe-area-inset-top),4vh)}
+.panoTitle{position:absolute;top:0;left:50%;transform:translateX(-50%);width:65%;text-align:center;text-shadow:0 2px 9px #000a}
+.panoTitle .eyebrow{justify-content:center;line-height:1.25;color:#ffdc75}
+.panoTitle h2{margin:8px 0 3px;font-size:clamp(23px,2.1vw,36px);line-height:1.13;letter-spacing:-.039em}
+.panoTitle p{font-size:14px;opacity:.94}
+.panoNorth{display:flex;align-items:center;gap:9px;font:600 16px Space,Manrope,sans-serif}
+#compassPointer{display:grid;place-items:center}
+#compassPointer svg{width:34px;height:34px;stroke-width:1.35;transform:rotate(-45deg)}
+.panoRail{position:absolute;right:3vw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:10px}
+#fovRead{border-radius:18px;background:#0b1222ab;padding:5px 9px;font:600 14px Space,Manrope}
+.panoDock{position:absolute;bottom:clamp(55px,9vh,95px);left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;justify-content:center;width:max-content;max-width:98%;flex-wrap:wrap}
+.panoDock .primary{min-height:54px;padding:0 22px;box-shadow:0 7px 38px #0005}
+.panoTabs,.stationRow{display:flex;gap:6px;align-items:center;background:#09101edf;border:1px solid #ffffff3d;border-radius:16px;box-shadow:0 5px 22px #0002;backdrop-filter:blur(20px);padding:6px}
+.panoTabs button{color:#dbe5f1;font-size:14px;font-weight:680;min-height:40px;padding:0 14px;border-radius:11px}
+.panoTabs button[aria-pressed=true]{color:white;background:#2e394c}
+.stationRow .round,.stationRow .station{height:40px;width:40px;border-radius:11px;font-weight:800;font-size:15px}
+.stationRow .station[aria-pressed=true]{background:var(--yellow);color:#110f05}
+.stationRow b{font:600 14px Space;padding-inline:5px}
+.panoCredit,.panoHelp{position:absolute;bottom:max(17px,env(safe-area-inset-bottom));text-shadow:0 1px 5px #000;font-weight:570;color:#eef3ff}
+.panoCredit{left:3vw;font-size:12px;line-height:1.6}
+.panoCredit a:hover{color:var(--yellow)}
+.panoHelp{right:3vw;font-size:14px;display:flex;align-items:center;gap:10px}
+.panoHelp .icon{color:var(--yellow);width:17px}
+#panoMessage{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#030712d9;color:white;font-size:16px;padding:14px 22px;border-radius:19px;text-align:center;pointer-events:none}
+@media(max-width:780px),(max-aspect-ratio:4/5){
+ .mapzoom{top:12px;right:12px}
+ .mapzoom,.mapzoom .round{width:35px}.mapzoom .round{height:34px}
+ #zoomTip{bottom:23px}
+ .panoTip{font-size:12px;gap:6px;padding:8px 13px}
+ .panoHead{top:max(20px,env(safe-area-inset-top));left:15px;right:15px;align-items:center}
+ .panoHead .small{min-height:37px;padding:0 11px;font-size:14px;gap:6px}
+ .panoTitle{width:99%;top:54px}.panoTitle p{font-size:13px}.panoTitle .eyebrow{font-size:12px}
+ .panoTitle h2{font-size:24px}
+ #panoUi{background:linear-gradient(180deg,#010718e6,transparent 36%,transparent 58%,#010718cb)}
+ .panoDock{bottom:max(62px,calc(34px + env(safe-area-inset-bottom)));gap:9px;max-width:96%}
+ .panoDock .primary{min-height:46px;font-size:14px;padding:0 15px;gap:7px}.panoDock .primary svg{width:17px}
+ .stationRow,.panoTabs{gap:3px;padding:4px}.stationRow .round,.stationRow .station{width:36px;height:36px}
+ .panoTabs button{min-height:36px;font-size:13px}
+ .panoRail .round,.panoRail .rocker button{width:37px;height:37px}
+ .panoRail{right:13px;top:48%}
+ .panoCredit{left:12px;right:12px;text-align:center;bottom:max(10px,env(safe-area-inset-bottom));font-size:12px}
+ .panoHelp{display:none}
+ .panoNorth{font-size:14px}#compassPointer svg{width:28px;height:28px}
+}
+@media(max-height:500px){
+ .panoHead{top:14px}.panoTitle{top:1px;width:64%}.panoTitle h2{font-size:21px}.panoTitle p{font-size:12px}
+ .panoDock{bottom:35px;gap:7px}.panoCredit{bottom:7px}.panoHelp{display:none}
+ .panoRail{right:13px;top:48%;gap:3px}.panoRail .round{width:35px;height:35px}#fovRead{display:none}
+ .panoDock button.primary{font-size:14px;min-height:42px}
+ .panoTabs button{padding:0 7px}.panoDock .stationRow button{height:33px;width:33px}
+}
+
+#explore.descending .halo{box-shadow:0 0 15px 3px #389afa}
+#explore.descending .halo:before{display:none}
+#explore.descending :is(.card,.round,.rocker,.spot,.secondary){backdrop-filter:none}
+#explore.descending .solar{transition:none;mix-blend-mode:normal}
+#explore.bridge .solar{display:none}
+#panoUi .panoCredit a{pointer-events:auto}
+
+.photo-map{display:grid;place-items:center}
+.photo-map:after{content:'';display:block;width:11px;height:11px;box-sizing:border-box;border:2px solid #052c44;border-radius:50%;background:#79e6ff;box-shadow:0 0 0 1px #8be7ffc9,0 1px 5px #010817}
+.photo-map.nearest:after,.photo-map:hover:after,.photo-map:focus-visible:after{width:16px;height:16px;background:var(--yellow);border-color:#201c10;box-shadow:0 0 0 2px #ffe696d9,0 0 0 7px #ffd1414a}
+
+.zoomStops{position:absolute;z-index:3;right:22px;top:136px;display:grid;justify-items:center;background:#091322ed;border-radius:22px;color:#c3d6e8}
+.zoomStops:before{content:'';position:absolute;inset:20px auto;width:1px;background:#627b90}
+.zoomStops button{position:relative;display:grid;place-items:center;width:44px;height:40px}
+.zoomStops button:before{content:'';width:8px;height:8px;border:2px solid currentColor;background:#0d162a;border-radius:50%}
+.zoomStops button[aria-current]:before{background:var(--yellow);border-color:var(--yellow);width:12px;height:12px}
+.zoomStops button:is(:hover,:focus-visible){color:var(--yellow)}
+.zoomStops button:is(:hover,:focus-visible):after{content:attr(aria-label);position:absolute;right:110%;font-size:13px;font-weight:700;white-space:nowrap;padding:6px 12px;border-radius:8px;background:#091322ed}
+@media(max-width:780px),(max-aspect-ratio:4/5){
+ .zoomStops{right:12px;top:89px}
+ .zoomStops button{width:35px;height:clamp(24px,calc((100cqh - 118px)/5),34px)}
+ .zoomStops:before{inset:15px auto}
+}
+.zoom b{min-width:3.3em;font-variant-numeric:tabular-nums}
+.zoom button{touch-action:none;min-width:34px;min-height:34px}
+@media(max-width:365px){.zoom{gap:6px}.zoom>div{gap:5px}}
+
+.pin-map.position:before{content:'';position:absolute;top:50%;left:50%;width:2px;height:max(0px,calc(var(--leader) - 17px));background:#f0f7ff;transform-origin:top;transform:rotate(var(--direction)) translateY(17px);pointer-events:none}
+@media(max-width:780px),(max-aspect-ratio:4/5){
+ .mapstage{container-type:size}
+ #map .tag-map{display:none}
+ #zoomTip{max-width:calc(100% - 104px)}
+}
+@media(max-width:365px){.mapstage:has(#surface) #zoomTip{display:none}.mapTools .secondary{padding:0 6px;font-size:12px}.mapTools{gap:4px}}
+
+@media(max-height:570px) and (orientation:landscape){
+ .zoom{width:100%;padding-right:0}
+ .zoom label{display:block;font-size:0}
+ .zoom b{font-size:15px}
+ .zoom small{display:block;order:1;font-size:13px}
+ .zoom>div{order:2;margin-left:auto}
+ .zoom input{width:clamp(54px,13vw,112px)}
+}

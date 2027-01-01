@@ -1,0 +1,49 @@
+SKY HUNTERS  /  ŹRÓDŁA I LICENCJE
+
+Mapy i rzeźba terenu
+
+Mapa ulic oraz etykiety © OpenStreetMap contributors (ODbL).
+https://www.openstreetmap.org/copyright
+https://operations.osmfoundation.org/policies/tiles/
+
+Zdjęcia panoramiczne © poszczególni autorzy z Wikimedia Commons i Panoramax.
+Pełna lista utworów, autorów, zmian i licencji znajduje się w photos.txt.
+W widoku mapy świata zdjęcia Panoramax zależą od dostępności usługi i pokrycia.
+https://panoramax.fr/
+
+Wysokości i cieniowanie pochodzą z Mapzen Terrain Tiles, Terrarium.
+Pełna lista dostawców danych w pliku assets/terrain/credits.txt.
+https://registry.opendata.aws/terrain-tiles/
+
+Globus i niebo
+
+Dzień i noc na globie wykorzystują tekstury Blue Marble i Earth at Night
+z przykładów three-globe (NASA Earth Observatory).
+https://github.com/vasturiano/three-globe/tree/master/example/img
+https://earthobservatory.nasa.gov/
+
+The globe uses resized WebP copies of the original day, night and cloud textures.
+
+Statyczna warstwa chmur fair_clouds_4k z projektu webgl-earth.
+https://github.com/turban/webgl-earth/tree/master/images
+
+Księżyc — CGI Moon Kit, NASA's Scientific Visualization Studio, LRO/LROC.
+NASA/GSFC/Arizona State University.
+https://svs.gsfc.nasa.gov/4720/
+
+Karty misji, portret gracza oraz tła nieba i kosmosu są ilustracjami
+wygenerowanymi na potrzeby gry przy użyciu OpenAI. Wizjer łączy syntetyczne
+niebo i animację z profilami horyzontu. Zdarzenia, tempo i wielkości kątowe
+obiektów dostosowano do rozgrywki. Wskazania „Niebo teraz” to przybliżone
+obliczenia astronomiczne dla współrzędnych szczytu i czasu urządzenia.
+
+Oprogramowanie i kroje pisma
+
+Leaflet 1.9.4      https://leafletjs.com/                       vendor/LICENSE-leaflet.txt
+SunCalc 1.9.0      https://github.com/mourner/suncalc          vendor/LICENSE-suncalc.txt
+Lucide             https://lucide.dev/                         vendor/LICENSE-lucide.txt
+Manrope            https://fonts.google.com/specimen/Manrope   fonts/OFL-Manrope.txt
+Space Grotesk      https://fonts.google.com/specimen/Space+Grotesk   fonts/OFL-space2.txt
+
+Lokalizacje służą do gry. Ich dostępność, bezpieczeństwo i widoczność
+w terenie wymagają niezależnego sprawdzenia przed ewentualną wyprawą.

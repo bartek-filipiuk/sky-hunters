@@ -1,0 +1,13 @@
+/*
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; form-action 'self'; connect-src 'self' https://api.panoramax.xyz; frame-ancestors 'none'; img-src 'self' data: blob: https://tile.openstreetmap.org https://gastein.panoramax.at https://nl.panoramax.xyz https://osm-lens.vee.network https://pano.kasik-gis.eu https://pano.locus.sbs https://pano.mahdi.cz https://panorama.osm-fulda.de https://panoramax-ulm.jjbaur.de https://panoramax.basi.re https://panoramax.bikespaceproject.ca https://panoramax.burakonder.net https://panoramax.foxel.org https://panoramax.grabier.fr https://panoramax.horatio.us https://panoramax.ign.fr https://panoramax.libre.net.ar https://panoramax.mapcomplete.org https://panoramax.multimob.be https://panoramax.multimodall.com https://panoramax.ocarroeletrico.com https://panoramax.openstreetmap.es https://panoramax.openstreetmap.fr https://panoramax.openstreetmap.nl https://panoramax.osm-hr.org https://panoramax.osm.be https://panoramax.osm.tw https://panoramax.serenedeluge.se https://panoramax.vee.network https://panoramax.veloroute.hamburg https://p1.geovisio.hillview.cz https://seespider.net https://www.panoramax.wales
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000
+
+/assets/*
+  Cache-Control: public, max-age=0, s-maxage=3600, must-revalidate
+
+/fonts/*
+  Cache-Control: public, max-age=86400

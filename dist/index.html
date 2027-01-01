@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; form-action 'self'; connect-src 'self' https://api.panoramax.xyz; img-src 'self' data: blob: https:">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#05080e">
+  <meta name="description" content="Wybierz miejsce na globie, ustaw aparat i uchwyć wyjątkowe zjawisko na niebie. Gra fotograficzna z mapą i panoramami gór.">
+  <title>Sky Hunters • Polowanie na kadr</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/earth-night.webp" as="image">
+  <link rel="preload" href="assets/earth-blue-marble.webp" as="image">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="play.css">
+  <script defer src="vendor/leaflet.js"></script>
+  <script defer src="vendor/suncalc.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="world.js"></script>
+  <script defer src="optics.js"></script>
+  <script defer src="scenery.js"></script>
+  <script defer src="storage.js"></script>
+  <script defer src="campaign.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="relief.js"></script>
+  <script defer src="map.js"></script>
+  <link rel="stylesheet" href="journey.css">
+  <script defer src="panorama.js"></script>
+  <script defer src="travel.js"></script>
+  <script defer src="community.js"></script>
+  <script defer src="atlas.js"></script>
+  <script defer src="play.js"></script>
+</head>
+<body>
+  <main id="app">
+    <section id="explore" class="view">
+      <div id="universe">
+        <div class="sky"></div><div class="dust"></div>
+        <div id="orb" tabindex="0" role="application" aria-label="Interaktywny glob. Przeciągnij lub użyj klawiszy kierunkowych. Przybliżanie klawiszami plus i minus.">
+          <div class="halo"></div><canvas id="earth"></canvas>
+          <div class="solar"><div></div></div>
+          <div id="pins"></div>
+        </div>
+      </div>
+      <div class="shade"></div>
+      <header>
+        <button class="brand" data-act="home" aria-label="Sky Hunters, strona główna"><img src="assets/mark.svg" width="46" height="46" alt=""> <span>SKY<span>HUNTERS</span></span></button>
+        <nav aria-label="Nawigacja główna">
+          <button data-act="home" class="active"><i data-i="Earth"></i>Eksploruj</button>
+          <button data-act="atlas" title="Atlas widoków" aria-label="Atlas widoków"><i data-i="BookImage"></i>Atlas</button>
+          <button data-act="album"><i data-i="Images"></i>Album</button>
+          <button data-act="records"><i data-i="Trophy"></i>Rekordy</button>
+          <button data-act="authors" aria-label="O autorach" title="O autorach"><i data-i="Users"></i>O autorach</button>
+        </nav>
+        <div class="settings">
+          <button class="round quiet" data-act="sound" aria-label="Dźwięk"></button>
+          <button class="round quiet" data-act="info" aria-label="Jak grać?" title="Jak grać?"><i data-i="CircleHelp"></i></button>
+          <span class="sep"></span>
+          <button data-act="profile" class="avatar" title="Profil gracza" aria-label="Profil gracza"><img src="assets/avatar.webp" alt=""></button>
+        </div>
+      </header>
+      <div id="globeControl">
+        <button data-act="flat" class="round" aria-label="Mapa świata OpenStreetMap" title="Mapa świata"><i data-i="Map"></i></button>
+        <button data-act="center" class="round" aria-label="Wycentruj glob na wybranym celu" title="Wycentruj"><i data-i="LocateFixed"></i></button>
+        <div class="rocker"><button class="round" data-act="closer" aria-label="Powiększ"><i data-i="Plus"></i></button><button class="round" data-act="further" aria-label="Pomniejsz"><i data-i="Minus"></i></button></div>
+        <button data-act="layer" class="round" aria-label="Oświetlenie globu" title="Oświetlenie globu"><i data-i="Layers"></i></button>
+      </div>
+      <div id="layers" class="popover" hidden></div>
+      <div class="mission" id="mission" aria-live="polite"></div>
+      <section id="deck" aria-label="Wybór misji">
+        <div class="deckHeader">
+          <div class="deckTitle"><h2>Misje <span id="completed"></span></h2>
+            <button data-act="daily"><i data-i="SunMoon"></i>Kadr dnia<span id="dayBadge"></span></button>
+          </div>
+          <button data-act="city" class="cityJump"><i data-i="MapPin"></i>Wrocław<span> · 24 misje</span></button>
+          <button id="progressDay" data-act="awards" aria-label="Poziom i odznaki"></button>
+          <div class="deckNav">
+            <button data-act="prev" class="round" aria-label="Poprzednie misje"><i data-i="ChevronLeft"></i></button>
+            <button data-act="next" class="round" aria-label="Kolejne misje"><i data-i="ChevronRight"></i></button>
+          </div>
+        </div>
+        <div id="cards"></div>
+      </section>
+      <div id="shelf" hidden></div>
+    </section>
+    <section class="view" id="planner" hidden></section>
+    <section id="pano" aria-label="Panorama 360°" hidden></section>
+    <section class="view" id="hunt" hidden></section>
+    <section class="view" id="results" hidden></section>
+  </main>
+  <dialog id="dialog"></dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>Włącz JavaScript, aby zagrać w Sky Hunters.</noscript>
+</body>
+</html>
