@@ -516,18 +516,17 @@ with sync_playwright() as pw:
     page.locator('#placeSearch').wait_for()
     if page.locator('#atlasMode').count():
         page.select_option('#atlasMode','place')
+        expect(page.locator('.placeCard img').first).to_have_js_property('complete', True)
         page.locator('.placeCard img').first.evaluate('img=>img.decode()')
         if page.locator('#moreViews').is_visible():
             page.locator('#moreViews').click()
             assert page.locator('.placeCard').count()>36
         page.select_option('#atlasMode','frame')
     expect(page.locator('.atlasCard img')).to_have_count(30)
-    page.locator('.atlasCard img').evaluate_all('''async images=>{
-      for(const img of images){
-        img.scrollIntoView({block:'center',behavior:'instant'})
-        try{await img.decode()}catch(e){throw Error(img.src+" "+e)}
-      }
-    }''')
+    for photo in page.locator('.atlasCard img').all():
+        photo.scroll_into_view_if_needed()
+        expect(photo).to_have_js_property('complete', True)
+        photo.evaluate('img=>img.decode()')
     page.locator('#placeSearch').fill('Polska')
     assert page.locator('.atlasCard:visible').count()>=25
     page.locator('#placeSearch').fill('wroclaw')
@@ -610,5 +609,24 @@ with sync_playwright() as pw:
     page.locator('.atlasCard').first.wait_for()
     assert page.evaluate('atlasItems.length===atlas.length')
     print('Place validation, attribution, map pin, deep link and catalogue failure fallback OK')
+    # Simulate the local pilot without shipping its editor or drafts to the public server.
+    for file in ('review.html', 'review.css', 'review.js'):
+        page.route('**/'+file, lambda r: r.fulfill(path=Path(__file__).with_name(r.request.url.split('/')[-1])))
+    page.route('**/published.json', lambda r: r.fulfill(json=[]))
+    page.route('**/places/index.json', lambda r: r.fulfill(json=[place]))
+    def missing_photo(route):
+        route.fulfill(status=404)
+    page.route('**/places/*.webp', missing_photo)
+    page.goto(url+'review.html')
+    expect(page.locator('#picture')).to_contain_text('Nie udało się')
+    expect(page.locator('#checked')).to_be_disabled()
+    expect(page.locator('#approve')).to_be_disabled()
+    expect(page.locator('#picture img')).to_have_count(0)
+    page.unroute('**/places/*.webp', missing_photo)
+    page.locator('#queue button').first.click()
+    page.locator('#photo').evaluate('img=>img.decode()')
+    page.check('#checked')
+    expect(page.locator('#approve')).to_be_enabled()
+    print('Review photo failure, approval guard and retry OK')
     assert not errors, errors
     browser.close()

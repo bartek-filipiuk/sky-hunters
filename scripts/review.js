@@ -26,8 +26,19 @@ function selectPlace(p){
  get('credit').textContent='Fot. '+photo.author+' · '+photo.file;
  for(const [field,id] of [['name','name'],['kind','kind'],['text','caption']])get(id).value=record?.[field]??published.get(p.id)?.[field]??p[field];
  get('reason').value=record?.reason||'';
- get('photo').alt=displayName(p);
- get('photo').src='places/'+photo.sha1+'.webp';
+ const picture=get('picture'),image=new Image();
+ picture.textContent='Wczytuję zdjęcie…';
+ get('checked').disabled=true;
+ image.id='photo';image.alt=displayName(p);
+ image.onload=()=>{
+  if(current!==p)return;
+  picture.replaceChildren(image);
+  get('checked').disabled=false
+ };
+ image.onerror=()=>{
+  if(current===p)picture.textContent='Nie udało się wczytać zdjęcia. Wybierz miejsce ponownie, aby spróbować jeszcze raz.'
+ };
+ image.src='places/'+photo.sha1+'.webp';
  get('licence').textContent=photo.license;
  link('licence','https://creativecommons.org/'+photo.licensePath+'/');
  link('source','https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(photo.file));
@@ -51,7 +62,7 @@ function list(next){
  queue.replaceChildren();
  for(const p of matches){
   const button=document.createElement('button'),img=new Image(),label=document.createElement('span'),sub=document.createElement('small');
-  img.alt='';img.loading='lazy';img.src='places/'+p.photo.sha1+'-sm.webp';
+  img.alt='';img.onerror=()=>img.remove();img.loading='lazy';img.src='places/'+p.photo.sha1+'-sm.webp';
   label.textContent=displayName(p);sub.textContent=p.country+' · '+statusNames[decision(p)];
   label.append(sub);button.append(img,label);button.dataset.id=p.id;
   button.setAttribute('aria-current',String(p===current));
@@ -70,7 +81,7 @@ form.onsubmit=e=>{
  const status=e.submitter?.value,text=get('caption').value.trim(),reason=get('reason').value.trim();
  if(!status||!current)return;
  if(status==='approved'&&(!get('name').value.trim()||!get('kind').value.trim()))return notice('Uzupełnij nazwę i rodzaj miejsca.');
- if(status==='approved'&&(!get('checked').checked||!text||!get('photo').complete||!get('photo').naturalWidth))return notice('Sprawdź zdjęcie i opis przed zatwierdzeniem.');
+ if(status==='approved'&&(!get('checked').checked||!text||!get('photo')))return notice('Sprawdź zdjęcie i opis przed zatwierdzeniem.');
  if(['remove','fix','rejected'].includes(status)&&!reason)return notice('Wpisz powód w uwagach redakcji.');
  const entry={source:current,name:get('name').value.trim(),kind:get('kind').value.trim(),previous:published.get(current.id)||null,status,text,reason};
  const copy=new Map(saved);

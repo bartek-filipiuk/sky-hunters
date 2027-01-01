@@ -20,8 +20,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 small,p,label{font-size:14px;color:#bfccdd;margin:0;font-weight:500;display:block}
 #notice{color:var(--yellow)}
 #notice:not(:empty){margin-bottom:12px}
-.picture{background:#030408;border-radius:14px;overflow:hidden}
-#photo{display:block;width:100%;height:clamp(230px,38vh,510px);object-fit:contain}
+.picture{display:grid;place-items:center;text-align:center;height:clamp(230px,38vh,510px);background:#030408;border-radius:14px;overflow:hidden}
+#photo{display:block;width:100%;height:inherit;object-fit:contain}
 .details,.actions,.links,.check{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .details{justify-content:space-between;margin-top:16px;overflow-wrap:anywhere}
 #credit{max-width:42%}
@@ -34,6 +34,6 @@ label input,textarea{margin-top:4px;font-size:16px;color:white}
 .actions{margin:16px 0}
 @media(max-width:760px){
  h1{width:100%}main{display:block}aside{height:auto;position:static}#queue{display:flex;margin-bottom:12px}
- #queue button{min-width:245px}#photo{height:28dvh}#credit{max-width:100%}.links{gap:12px}.check{flex-wrap:nowrap}.check input{flex:none}
+ #queue button{min-width:245px}.picture{height:28dvh}#credit{max-width:100%}.links{gap:12px}.check{flex-wrap:nowrap}.check input{flex:none}
 }
 .fields{display:grid;grid-template-columns:3fr 2fr;gap:12px}.fields label{margin:0}.fields input{min-width:0}
