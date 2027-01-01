@@ -2,7 +2,7 @@
 
 Visitors can discover places without starting a round. A pin identifies the subject of the photo. A camera position needs separate evidence. A place may have a panorama, a quest, both or neither.
 
-**Current milestone** · The first static release contains 100 editorial selections from 300 candidates, ten per country. The remaining 200 are local drafts. The release includes 100 original Polish captions and a credit register. Check deployment separately. Next, measure exploration and test a daily featured place before scaling the catalogue.
+**Current milestone** · The static catalogue contains 200 sightseeing places across 30 countries. The first 100 came from the ten-country pilot. The next 100 cover 20 additional countries, with five selections per country. Each has a Polish visual clue, a credited photo and a thumbnail. The next geographic priorities are Central America, West Africa, the Middle East and Pacific islands.
 
 ## Milestones
 
@@ -11,6 +11,7 @@ Visitors can discover places without starting a round. A pin identifies the subj
 | Baseline | 30 practice frames | 30 frames | 60 | Existing albums, scores and camera positions remain usable |
 | Local pilot | 300 candidates | 300–500 | 60 | Reproducible import and a working globe, map and Atlas |
 | First release | Up to 100 approved | At least one per place | 60 | Every item checked, rollback rehearsed |
+| Geographic expansion | 200 | 200 | 60 | 30 countries represented on the globe, map and Atlas |
 | Global MVP | 2,000 | 3,000 | 100 | Regional coverage reviewed, viewport delivery and load tests pass |
 | Larger catalogue | 10,000 | 15,000 | 300 | Incremental imports, review capacity and delivery costs measured |
 | Long term | 50,000+ | 100,000+ | 1,000+ | Expand only while quality and operating costs stay acceptable |
@@ -67,7 +68,13 @@ npm run discover
 npm run pilot -- --port 49186
 ```
 
-Open [the Atlas](http://127.0.0.1:49186/#atlas) or [Gullfoss](http://127.0.0.1:49186/#atlas=Q38519). For a smaller trial, `npm run discover -- --country PL --limit 10` replaces the local preview with one country. Run the default command again to restore all ten. The limit is per country. An incomplete run leaves the previous index in place.
+Open [the Atlas](http://127.0.0.1:49186/#atlas) or [Gullfoss](http://127.0.0.1:49186/#atlas=Q38519). For a smaller trial, `npm run discover -- --country PL --limit 10` replaces the local preview with one country. Run the default command again to restore all ten. The limit is per country. An incomplete run leaves the previous index in place. The ten-country pilot remains the default. To explore selected countries from the expansion, pass one or more country codes and a smaller sample size.
+
+```sh
+npm run discover -- --country US KE IN MX ID PE MA CN NO AR TZ PH TR CO TH MG ES VN ET KZ --limit 5
+```
+
+This command builds a new local candidate list. Selection depends on source availability and the cache. The reviewed public catalogue is preserved across discovery runs. The preview supports up to 1,000 records. Large countries use a narrower category query to limit source processing.
 
 - `scripts/places-review.json` lists featured and excluded QIDs. Featuring a subject does not approve it for publication.
 - `.work/places/cache/` stores source snapshots and facts. For a fresh query, move the country's three JSON cache files together to a backup directory before rerunning. The snapshots have no automatic expiry.

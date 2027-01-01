@@ -1898,5 +1898,1905 @@
    "license": "CC BY-SA 3.0",
    "licensePath": "licenses/by-sa/3.0"
   }
+ },
+ {
+  "id": "Q351",
+  "name": "Park Narodowy Yellowstone",
+  "country": "Stany Zjednoczone",
+  "continent": "Ameryka Północna",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": 44.6,
+   "lon": -110.5
+  },
+  "text": "W Yellowstone kolory Grand Prismatic Spring układają się w pierścienie. Wypatrz miejsce, w którym turkusowa woda przechodzi w żółć i rdzawą czerwień.",
+  "photo": {
+   "file": "Grand Prismatic Spring 2013.jpg",
+   "sha1": "42e17332f628fa0e5cdfd323803f784fb6f43e63",
+   "author": "James St. John from Newark, Ohio",
+   "license": "CC BY 2.0",
+   "licensePath": "licenses/by/2.0"
+  }
+ },
+ {
+  "id": "Q458423",
+  "name": "Park Narodowy Amboseli",
+  "country": "Kenia",
+  "continent": "Afryka",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": -2.65,
+   "lon": 37.25
+  },
+  "text": "Tuż za stadem słoni na równinie Amboseli wyrasta Kilimandżaro. Spójrz ponad chmury, żeby dostrzec jego ośnieżoną kopułę.",
+  "photo": {
+   "file": "Elephants Kili 2.jpg",
+   "sha1": "37e1d8ff18d02939514a0b3e30df606984a14c3a",
+   "author": "M. Disdero",
+   "license": "CC BY-SA 2.5",
+   "licensePath": "licenses/by-sa/2.5"
+  }
+ },
+ {
+  "id": "Q189616",
+  "name": "Elura",
+  "country": "Indie",
+  "continent": "Azja",
+  "kind": "Jaskinia",
+  "point": {
+   "lat": 20.026389,
+   "lon": 75.179167
+  },
+  "text": "W wykutym w skale kompleksie Elury rząd kolumn prowadzi wzrok w głąb dziedzińca. Przyjrzyj się drobnym rzeźbieniom na ścianach.",
+  "photo": {
+   "file": "Ellora Caves, India, Kailasanatha Temple 2.jpg",
+   "sha1": "4b50de1cf2e73d7e475881f876d1908030ff77dc",
+   "author": "© Vyacheslav Argenberg",
+   "license": "CC BY 4.0",
+   "licensePath": "licenses/by/4.0"
+  }
+ },
+ {
+  "id": "Q1190524",
+  "name": "Kryształowa Jaskinia w Naica",
+  "country": "Meksyk",
+  "continent": "Ameryka Północna",
+  "kind": "Jaskinia",
+  "point": {
+   "lat": 27.850833,
+   "lon": -105.496389
+  },
+  "text": "W jaskini w Naica potężne kryształy przecinają się pod różnymi kątami. Światło przechodzi przez nie jak przez matowe szkło.",
+  "photo": {
+   "file": "Cristales cueva de Naica.JPG",
+   "sha1": "5a3f3058687329b0fcb1c5b9a5d2477c0a69e70b",
+   "author": "Alexander Van Driessche",
+   "license": "CC BY 3.0",
+   "licensePath": "licenses/by/3.0"
+  }
+ },
+ {
+  "id": "Q158470",
+  "name": "Agung",
+  "country": "Indonezja",
+  "continent": "Azja",
+  "kind": "Wulkan",
+  "point": {
+   "lat": -8.341944,
+   "lon": 115.507778
+  },
+  "text": "Na zdjęciu z listopada 2017 roku z krateru Agungu na Bali unosi się potężny pióropusz. Porównaj jego szerokość z podstawą góry.",
+  "photo": {
+   "file": "Mount Agung, November 2017 eruption - 27 Nov 2017 03.jpg",
+   "sha1": "16596d0a3f3a5af15761c0236cf97fd6d7365a5b",
+   "author": "Michael W. Ishak ( www.myreefsdiary.com )",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q572865",
+  "name": "El Misti",
+  "country": "Peru",
+  "continent": "Ameryka Południowa",
+  "kind": "Wulkan",
+  "point": {
+   "lat": -16.296389,
+   "lon": -71.410556
+  },
+  "text": "Na łące pasą się konie, a za nimi wyrasta wulkan El Misti. Nad samym wierzchołkiem śnieg zlewa się z białymi chmurami.",
+  "photo": {
+   "file": "Peaceful scenery with volcano Misti in the background - Peru.jpg",
+   "sha1": "1a733010e72387ea09b0f5d57a0d13fdf23bed60",
+   "author": "Inti Runa",
+   "license": "CC BY 2.0",
+   "licensePath": "licenses/by/2.0"
+  }
+ },
+ {
+  "id": "Q3302476",
+  "name": "Park Narodowy Khenifiss",
+  "country": "Maroko",
+  "continent": "Afryka",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": 27.972,
+   "lon": -12.37
+  },
+  "text": "W parku Khenifiss woda zatacza turkusowy łuk wokół piaszczystego brzegu. W oddali wąski pas lądu oddziela lagunę od oceanu.",
+  "photo": {
+   "file": "Parc National de Khenifiss.jpg",
+   "sha1": "ae0b73407d4008847a7c226d7fb145bc1f30e8a2",
+   "author": "ZAINEB HACHAMI",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q43286",
+  "name": "Jaskinie Mogao",
+  "country": "Chiny",
+  "continent": "Azja",
+  "kind": "Jaskinia",
+  "point": {
+   "lat": 40.037222,
+   "lon": 94.804167
+  },
+  "text": "Przed jasną ścianą skalną Mogao stoi czerwony pawilon. Porównaj szerokość jego najniższego i najwyższego dachu.",
+  "photo": {
+   "file": "Dunhuang Mogao Ku 2013.12.31 12-30-18.jpg",
+   "sha1": "074943415faa2c9a923279d2d28bb86d261d8df2",
+   "author": "Zhangzhugang",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q654352",
+  "name": "Jostedalsbreen",
+  "country": "Norwegia",
+  "continent": "Europa",
+  "kind": "Lodowiec",
+  "point": {
+   "lat": 61.710556,
+   "lon": 6.924167
+  },
+  "text": "Między dwiema skalnymi ścianami lodowiec Jostedalsbreen skręca jak rzeka. W cieniu jego powierzchnia nabiera niebieskiego odcienia.",
+  "photo": {
+   "file": "P1000290Jostedalsbreen.JPG",
+   "sha1": "2bc6931448f947ed32c88e02b72cf63bfb22af0a",
+   "author": "G.Lanting",
+   "license": "CC BY 3.0",
+   "licensePath": "licenses/by/3.0"
+  }
+ },
+ {
+  "id": "Q828291",
+  "name": "Park Narodowy Los Alerces",
+  "country": "Argentyna",
+  "continent": "Ameryka Południowa",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": -42.8075,
+   "lon": -71.898889
+  },
+  "text": "Nad jeziorem Menéndez zalesione zbocza tworzą ciemną ramę dla lodowca Torrecillas. Spróbuj wypatrzyć granicę między śniegiem a chmurami.",
+  "photo": {
+   "file": "Cerro y glaciar Torrecillas - Lago Menéndez - Parque Nacional Los Alerces - Chubut - Argentina - panoramio.jpg",
+   "sha1": "eda3adfb34fbe2d89db3b4abcbe5727abf882c8c",
+   "author": "littletroll",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q11812902",
+  "name": "Park Narodowy Serengeti",
+  "country": "Tanzania",
+  "continent": "Afryka",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": -2.4,
+   "lon": 34.6
+  },
+  "text": "Na równinie Serengeti jedno drzewo dominuje nad morzem traw. Tuż obok pnia widać ścieżkę znikającą w oddali.",
+  "photo": {
+   "file": "Serengeti-Landscape-2012.JPG",
+   "sha1": "13420c59e8c11a4fb44a387e40269928ccf76836",
+   "author": "Bjørn Christian Tørrissen",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q824602",
+  "name": "Podziemna rzeka Puerto Princesa",
+  "country": "Filipiny",
+  "continent": "Azja",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": 10.166667,
+   "lon": 118.916667
+  },
+  "text": "U podnóża skalnej ściany widać ciemne wejście do podziemnej rzeki. Długość łodzi daje wyobrażenie o rozmiarze jaskini.",
+  "photo": {
+   "file": "Puerto Princesa Underground River.jpg",
+   "sha1": "71273b3a1550713724292b66ec661335ecaf3728",
+   "author": "Mike Gonzalez",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q72303",
+  "name": "Ararat",
+  "country": "Turcja",
+  "continent": "Azja",
+  "kind": "Wulkan",
+  "point": {
+   "lat": 39.701944,
+   "lon": 44.298333
+  },
+  "text": "Za rozległą zieloną równiną wyrasta ośnieżony Ararat. Wypatrz niewielki budynek z czerwonym dachem na pierwszym planie.",
+  "photo": {
+   "file": "00 2399 Mount Ararat, Turkey.jpg",
+   "sha1": "0fd9d77925fe42dfe6f8819c6443ac3022a19542",
+   "author": "W. Bulach",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q1225209",
+  "name": "Park Narodowy Tayrona",
+  "country": "Kolumbia",
+  "continent": "Ameryka Południowa",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": 11.31,
+   "lon": -73.997
+  },
+  "text": "W parku Tayrona zielone stoki niemal dotykają morza. Białe grzbiety fal obrysowują małą grupę skał przy brzegu.",
+  "photo": {
+   "file": "2019 Santa Marta - Ensenadas en el Parque nacional natural Tayrona.jpg",
+   "sha1": "12473cda4ee7df898de678f27eeaa17cbe85bcfc",
+   "author": "Felipe Restrepo Acosta",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q525940",
+  "name": "Ko Tao",
+  "country": "Tajlandia",
+  "continent": "Azja",
+  "kind": "Wyspa",
+  "point": {
+   "lat": 10.09,
+   "lon": 99.838
+  },
+  "text": "Na Ko Tao droga prowadząca ku nabrzeżu jest pełna kolorowych straganów. Za dachami widać zieloną linię wzgórz.",
+  "photo": {
+   "file": "Ban Mae Haad Ko Tao.jpg",
+   "sha1": "27220a5096b3945e8b5e225a7dcd7be2545856f2",
+   "author": "kallerna",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q1147144",
+  "name": "Maromokotro",
+  "country": "Madagaskar",
+  "continent": "Afryka",
+  "kind": "Góra",
+  "point": {
+   "lat": -14.022778,
+   "lon": 48.965833
+  },
+  "text": "Ponad zalesionym grzbietem wznosi się Maromokotro. Wypatrz na zboczu jasne plamy skał, które wyłaniają się spod chmur.",
+  "photo": {
+   "file": "Maromokotro.jpg",
+   "sha1": "22cbc08548a5dbcd7a1c7d8ab11ef611cb4f61fb",
+   "author": "Yann Mayette",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q463141",
+  "name": "Park Narodowy Doñana",
+  "country": "Hiszpania",
+  "continent": "Europa",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": 37.02,
+   "lon": -6.44
+  },
+  "text": "W parku Doñana piaszczyste wydmy sąsiadują z mokradłami. Tuż za jasną krawędzią piasku zaczyna się gęsta zieleń.",
+  "photo": {
+   "file": "Vista de las marismas del Parque Doñana.jpg",
+   "sha1": "dff969b624f959256826fb1666d4d99a8e7285d8",
+   "author": "Gabriela Coronado Hernández",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q43171",
+  "name": "Thiên Đường",
+  "country": "Wietnam",
+  "continent": "Azja",
+  "kind": "Jaskinia",
+  "point": {
+   "lat": 17.519514,
+   "lon": 106.222972
+  },
+  "text": "W jaskini Thiên Đường kolorowe światło podkreśla kształty nacieków. Na dole po prawej widać pomost, który pomaga ocenić wysokość komory.",
+  "photo": {
+   "file": "ThienDuongCave1.jpg",
+   "sha1": "3ce9fcf4e1a31ae39748faea7f9bf2c250200343",
+   "author": "Genghiskhan",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q504315",
+  "name": "Park Narodowy Simien",
+  "country": "Etiopia",
+  "continent": "Afryka",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": 13.183333,
+   "lon": 38.066667
+  },
+  "text": "W górach Simien płaski teren urywa się na krawędzi głębokiej doliny. Na oświetlonym zboczu po prawej widać zarys kolejnego uskoku.",
+  "photo": {
+   "file": "Simienské hory.jpg",
+   "sha1": "82bcad9b1ca3f7423b3a950c89cf87a83cd595be",
+   "author": "I, Ondřej Žváček",
+   "license": "CC BY 2.5",
+   "licensePath": "licenses/by/2.5"
+  }
+ },
+ {
+  "id": "Q310547",
+  "name": "Ała-kol",
+  "country": "Kazachstan",
+  "continent": "Azja",
+  "kind": "Jezioro",
+  "point": {
+   "lat": 46.081111,
+   "lon": 81.764167
+  },
+  "text": "Przy brzegu jeziora Ała-kol błękit zmienia się w mleczny turkus. Z góry widać wąski pas lądu zakręcający w stronę otwartej wody.",
+  "photo": {
+   "file": "Озеро Алаколь возле Кабанбай (Жарбулак) сверху-1.jpg",
+   "sha1": "ccaa940ed05747f9f235fa7cc798d1f04e5b7a5a",
+   "author": "Coopypasted",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q180402",
+  "name": "Park Narodowy Yosemite",
+  "country": "Stany Zjednoczone",
+  "continent": "Ameryka Północna",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": 37.7425,
+   "lon": -119.5375
+  },
+  "text": "Pionowa ściana Half Dome urywa się nad doliną Yosemite. Porównaj ją z łagodnym łukiem skały po drugiej stronie wierzchołka.",
+  "photo": {
+   "file": "Half Dome with Eastern Yosemite Valley (50MP).jpg",
+   "sha1": "47fc99007114df89c34690489e66323c11ca3097",
+   "author": "Thomas Wolf, www.foto-tw.de",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q1365115",
+  "name": "Naivasha",
+  "country": "Kenia",
+  "continent": "Afryka",
+  "kind": "Jezioro",
+  "point": {
+   "lat": -0.768528,
+   "lon": 36.350644
+  },
+  "text": "Na jeziorze Naivasha pnie drzew wystają prosto z wody. Przyjrzyj się odbiciom gałęzi na pofalowanej tafli.",
+  "photo": {
+   "file": "Lake Naivasha Shoreline.jpg",
+   "sha1": "808a76257db8da02d7c46fd2658467706d12bc04",
+   "author": "Kenenock",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q192764",
+  "name": "Park Narodowy Kaziranga",
+  "country": "Indie",
+  "continent": "Azja",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": 26.666667,
+   "lon": 93.35
+  },
+  "text": "Nosorożec w parku Kaziranga stoi na granicy światła i cienia. Spójrz, jak grube fałdy skóry układają się na jego bokach.",
+  "photo": {
+   "file": "Indian Rhinoceros Rhinoceros unicornis by Dr. Raju Kasambe (5).JPG",
+   "sha1": "ff7a992c9b4df883ac02d1c0e9d12bdcb92a4deb",
+   "author": "Dr. Raju Kasambe",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q578799",
+  "name": "La Malinche",
+  "country": "Meksyk",
+  "continent": "Ameryka Północna",
+  "kind": "Wulkan",
+  "point": {
+   "lat": 19.230833,
+   "lon": -98.031944
+  },
+  "text": "Nad zielonym lasem wznosi się masyw La Malinche. Tuż pod wierzchołkiem widać jasne smugi na ciemnych zboczach.",
+  "photo": {
+   "file": "La Malinche (volcán).jpg",
+   "sha1": "3c4b1e166f5c7219e185e0b4f27e9e2d2d0c677b",
+   "author": "Luis Beltran",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q1738211",
+  "name": "Kelimutu",
+  "country": "Indonezja",
+  "continent": "Azja",
+  "kind": "Wulkan",
+  "point": {
+   "lat": -8.77,
+   "lon": 121.82
+  },
+  "text": "W kraterze wulkanu Kelimutu na wyspie Flores widać intensywnie turkusową wodę. Przy brzegu jaśniejsza skała tworzy cienką obwódkę.",
+  "photo": {
+   "file": "Kelimutu 2007-07-21.jpg",
+   "sha1": "2efade6c77b89f61eeb4dda9c3a0a31328b7eeab",
+   "author": "Rosino",
+   "license": "CC BY-SA 2.0",
+   "licensePath": "licenses/by-sa/2.0"
+  }
+ },
+ {
+  "id": "Q1761551",
+  "name": "Taquile",
+  "country": "Peru",
+  "continent": "Ameryka Południowa",
+  "kind": "Wyspa",
+  "point": {
+   "lat": -15.777222,
+   "lon": -69.684167
+  },
+  "text": "Z lotu ptaka dobrze widać, jak wąska jest wyspa Taquile na jeziorze Titicaca. Spróbuj wypatrzyć ścieżki przecinające jej zbocza.",
+  "photo": {
+   "file": "Aerial view of Taquile island in Lake Titicaca.jpg",
+   "sha1": "fd5e6535f671e541a6c6c1694e2c7487598b19e3",
+   "author": "H.dav.are",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q12244393",
+  "name": "Groty Herkulesa",
+  "country": "Maroko",
+  "continent": "Afryka",
+  "kind": "Jaskinia",
+  "point": {
+   "lat": 35.760278,
+   "lon": -5.939167
+  },
+  "text": "Światło wydobywa z mroku ściany Grot Herkulesa. Wypatrz na skale rzędy zaokrąglonych zagłębień.",
+  "photo": {
+   "file": "Cuevas de Hércules, Cabo Espartel, Marruecos, 2015-12-11, DD 22-24 HDR.JPG",
+   "sha1": "e519e700bf089dc3957fbf2412771a985a5d8e0d",
+   "author": "Diego Delso",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q4111",
+  "name": "Jiuzhaigou",
+  "country": "Chiny",
+  "continent": "Azja",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": 33.2,
+   "lon": 103.9
+  },
+  "text": "W dolinie Jiuzhaigou błękitne oczko wody niemal ginie wśród drzew. Niżej woda rozpada się na dziesiątki cienkich kaskad.",
+  "photo": {
+   "file": "1 nuorilang jiuzhaigou 2023.jpg",
+   "sha1": "b3dd2299fa60fa119b9c1eb83f8329a4b80a0d70",
+   "author": "Chensiyuan",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q644464",
+  "name": "Twierdza Akershus",
+  "country": "Norwegia",
+  "continent": "Europa",
+  "kind": "Twierdza",
+  "point": {
+   "lat": 59.906606,
+   "lon": 10.736248
+  },
+  "text": "Od strony portu w Oslo dobrze widać długi mur twierdzy Akershus. Ponad koronami drzew wyrasta smukła wieża.",
+  "photo": {
+   "file": "I12 095 Akershus Festning.jpg",
+   "sha1": "24fb2fb9033fb60d4080d13f335862603cd26854",
+   "author": "Falk2",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q3378140",
+  "name": "Latarnia Les Éclaireurs",
+  "country": "Argentyna",
+  "continent": "Ameryka Południowa",
+  "kind": "Latarnia morska",
+  "point": {
+   "lat": -54.871528,
+   "lon": -68.083333
+  },
+  "text": "Na skalistej wysepce stoi czerwono-biała latarnia Les Éclaireurs. Daleko za nią widać ośnieżone szczyty po drugiej stronie kanału.",
+  "photo": {
+   "file": "Les Eclaireurs Lighthouse.jpg",
+   "sha1": "101507b84ad0969af78a10a237312901b72b657a",
+   "author": "Ricardo Martins",
+   "license": "CC BY 2.0",
+   "licensePath": "licenses/by/2.0"
+  }
+ },
+ {
+  "id": "Q28122497",
+  "name": "Latarnia Ras Nungwi",
+  "country": "Tanzania",
+  "continent": "Afryka",
+  "kind": "Latarnia morska",
+  "point": {
+   "lat": -5.722306,
+   "lon": 39.303333
+  },
+  "text": "Biała wieża w Nungwi na Zanzibarze wyrasta ponad nadbrzeżne drzewa. Jej czerwona kopuła odcina się od jasnych chmur.",
+  "photo": {
+   "file": "Zanzibar Lighthouse 2.jpg",
+   "sha1": "d4dc09b102064ba803259ca5f5cba25b23c891fb",
+   "author": "Jarod Burns",
+   "license": "CC BY-SA 2.0",
+   "licensePath": "licenses/by-sa/2.0"
+  }
+ },
+ {
+  "id": "Q818475",
+  "name": "Wulkan Taal",
+  "country": "Filipiny",
+  "continent": "Azja",
+  "kind": "Wulkan",
+  "point": {
+   "lat": 14.01,
+   "lon": 120.9975
+  },
+  "text": "Na zdjęciu z 2013 roku widać jezioro w kraterze wulkanu Taal. Spróbuj wypatrzyć drugi brzeg wody, która otacza całą wyspę.",
+  "photo": {
+   "file": "Taal Volcano aerial 2013.jpg",
+   "sha1": "a3ba41dc5dfcc0a158ce332a011aa1e90458b6ce",
+   "author": "TheCoffee (Mike Gonzalez)",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q1062421",
+  "name": "Jaskinia Karain",
+  "country": "Turcja",
+  "continent": "Azja",
+  "kind": "Jaskinia",
+  "point": {
+   "lat": 37.077778,
+   "lon": 30.570833
+  },
+  "text": "Ciepłe światło w jaskini Karain uwydatnia załamania sklepienia. Porównaj ich rudy kolor z chłodną szarością skały przy wejściu.",
+  "photo": {
+   "file": "Karain - Cave Chamber.jpg",
+   "sha1": "6e8485cbdb2b40520beeb3ec4dfa260166092b7f",
+   "author": "Ingo Mehling",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q1552915",
+  "name": "Guatavita",
+  "country": "Kolumbia",
+  "continent": "Ameryka Południowa",
+  "kind": "Jezioro",
+  "point": {
+   "lat": 4.977222,
+   "lon": -73.775556
+  },
+  "text": "Gęsty las zamyka jezioro Guatavita w zielonym pierścieniu. Spójrz, jak gwałtownie stok opada ku turkusowej wodzie.",
+  "photo": {
+   "file": "Laguna Guatavita 06.jpg",
+   "sha1": "db062a4985594c8a0a696a5657f78acff5872946",
+   "author": "Burkhard Mücke",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q38225",
+  "name": "Wodospad Thi Lo Su",
+  "country": "Tajlandia",
+  "continent": "Azja",
+  "kind": "Wodospad",
+  "point": {
+   "lat": 15.927222,
+   "lon": 98.753333
+  },
+  "text": "Wodospad Thi Lo Su rozciąga się na kilku poziomach. Najwyższe strugi niemal znikają między koronami drzew.",
+  "photo": {
+   "file": "TheeLorSue-h.jpg",
+   "sha1": "cf0beb5d58184b30accf990dc77991fc9fa04bfe",
+   "author": "Yxejamir",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q120414",
+  "name": "Park Narodowy Isalo",
+  "country": "Madagaskar",
+  "continent": "Afryka",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": -22.4351,
+   "lon": 45.2884
+  },
+  "text": "W parku Isalo światło pada na złociste skały tuż pod ciemną chmurą. W ich ścianach widać pionowe szczeliny i niewielkie wnęki.",
+  "photo": {
+   "file": "IsaloRock.jpg",
+   "sha1": "4ef78e5434df7f88f05592c2ffda40af4a9ff77c",
+   "author": "Zigomar",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q1354033",
+  "name": "Pałac Aljafería",
+  "country": "Hiszpania",
+  "continent": "Europa",
+  "kind": "Pałac",
+  "point": {
+   "lat": 41.65649,
+   "lon": -0.89708
+  },
+  "text": "W Saragossie masywne wieże pałacu Aljafería rzucają długie cienie na mur. Wypatrz przejście prowadzące przez fosę.",
+  "photo": {
+   "file": "Aljafería Palace.jpg",
+   "sha1": "69ea81be56790e72494079d8e14fb2ea6f00b945",
+   "author": "Fernando",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q22278419",
+  "name": "Hang Én",
+  "country": "Wietnam",
+  "continent": "Azja",
+  "kind": "Jaskinia",
+  "point": {
+   "lat": 17.434566,
+   "lon": 106.300362
+  },
+  "text": "Z wnętrza jaskini Hang Én widać jasną zieleń na zewnątrz. Wypatrz strumień wijący się po dnie pomiędzy głazami.",
+  "photo": {
+   "file": "Hang Én Cave - 201505 - JB.jpg",
+   "sha1": "17c60d7fa9349d0c4041912d908815ed20fabd80",
+   "author": "Jérémie B.",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q3444339",
+  "name": "Jaskinie Sof Omar",
+  "country": "Etiopia",
+  "continent": "Afryka",
+  "kind": "Jaskinia",
+  "point": {
+   "lat": 6.9,
+   "lon": 40.85
+  },
+  "text": "W jaskiniach Sof Omar podziemna rzeka płynie między skalnymi filarami. Przy linii wody widać gładkie, jasne półki.",
+  "photo": {
+   "file": "Underground River, Sof Omer Cave, Ethiopia (11562528124).jpg",
+   "sha1": "c75b5c0e3c5aa2c580db8bc31098de791476a502",
+   "author": "Rod Waddington from Kergunyah, Australia",
+   "license": "CC BY-SA 2.0",
+   "licensePath": "licenses/by-sa/2.0"
+  }
+ },
+ {
+  "id": "Q447047",
+  "name": "Park Narodowy Ałtynemel",
+  "country": "Kazachstan",
+  "continent": "Azja",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": 44.0,
+   "lon": 78.8
+  },
+  "text": "Nad stepem w parku Ałtynemel zbierają się ciężkie chmury. Wypatrz na horyzoncie ciemne smugi padającego deszczu.",
+  "photo": {
+   "file": "Кербулакский район, дождь в степи.jpg",
+   "sha1": "5bdd726aef16ddf01a127b6d62c8e04ea86ea2db",
+   "author": "Nikolai Bulykin",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q219562",
+  "name": "Park Narodowy Bryce Canyon",
+  "country": "Stany Zjednoczone",
+  "continent": "Ameryka Północna",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": 37.64,
+   "lon": -112.17
+  },
+  "text": "Po obu stronach kadru z ziemi wyrastają pomarańczowe iglice. Spróbuj wypatrzyć między nimi wąskie przejście w głąb kanionu.",
+  "photo": {
+   "file": "USA 10654 Bryce Canyon Luca Galuzzi 2007.jpg",
+   "sha1": "f0540878720a3504bcc34b2c1d6a1ffcff48de80",
+   "author": "Luca Galuzzi",
+   "license": "CC BY-SA 2.5",
+   "licensePath": "licenses/by-sa/2.5"
+  }
+ },
+ {
+  "id": "Q1053880",
+  "name": "Wyspa Centralna",
+  "country": "Kenia",
+  "continent": "Afryka",
+  "kind": "Wyspa",
+  "point": {
+   "lat": 3.5,
+   "lon": 36.05
+  },
+  "text": "Z lotu ptaka widać małe jeziora zamknięte wewnątrz wyspy na jeziorze Turkana. Porównaj ich kolor z wodą wokół brzegów.",
+  "photo": {
+   "file": "Kenya Aerial 2009-08-27 14-27-32.JPG",
+   "sha1": "64e94cd9ab93fae4b0763fc705196a41a6fb2c45",
+   "author": "Hansueli Krapf",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q672241",
+  "name": "Wodospad Dźog",
+  "country": "Indie",
+  "continent": "Azja",
+  "kind": "Wodospad",
+  "point": {
+   "lat": 14.23,
+   "lon": 74.812778
+  },
+  "text": "Na skraju zielonej doliny woda spływa kilkoma oddzielnymi strumieniami. Poszukaj najwęższej kaskady na tle ciemnej skały.",
+  "photo": {
+   "file": "Jog Falls at Shimoga.jpg",
+   "sha1": "2a590b9297b4b150aad9e873c5276eb8985fc883",
+   "author": "Arkadeep Meta",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q577886",
+  "name": "Wodospady Agua Azul",
+  "country": "Meksyk",
+  "continent": "Ameryka Północna",
+  "kind": "Wodospad",
+  "point": {
+   "lat": 17.255703,
+   "lon": -92.11595
+  },
+  "text": "W Agua Azul turkusowa woda rozdziela się na kilka kaskad. Między nimi wyrastają niewielkie wysepki pokryte bujną roślinnością.",
+  "photo": {
+   "file": "Cascadas de Agua Azul 4.jpg",
+   "sha1": "5c70267f63ddf720fcef3906bff8f948b3b3b3c7",
+   "author": "© ProtoplasmaKid / Wikimedia Commons",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q4648",
+  "name": "Bali",
+  "country": "Indonezja",
+  "continent": "Azja",
+  "kind": "Wyspa",
+  "point": {
+   "lat": -8.356389,
+   "lon": 115.071944
+  },
+  "text": "W świątyni Taman Ayun na Bali dachy układają się w coraz mniejsze piętra. Spróbuj policzyć je na najwyższej wieży.",
+  "photo": {
+   "file": "Pura Taman Ayun terletak di Mengwi, Bali.jpg",
+   "sha1": "82750df79935e80da5add1f8295d0eae9a683334",
+   "author": "Cindi CGJ",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q829688",
+  "name": "Alpamayo",
+  "country": "Peru",
+  "continent": "Ameryka Południowa",
+  "kind": "Góra",
+  "point": {
+   "lat": -8.879167,
+   "lon": -77.653333
+  },
+  "text": "Alpamayo wygląda jak wykuta w lodzie piramida. Po lewej stronie szczytu cień wydobywa pionowe żebra śnieżnej ściany.",
+  "photo": {
+   "file": "Alpamayo 12.jpg",
+   "sha1": "24e4f2831859963a3e4bcf866fb612dd30809ebc",
+   "author": "Frank R 1981",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q1969097",
+  "name": "Park Narodowy Tubkalu",
+  "country": "Maroko",
+  "continent": "Afryka",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": 31.0833,
+   "lon": -7.83333
+  },
+  "text": "W dolinie Imlil u podnóża Tubkalu domy wtapiają się w brązowe zbocze. Zdradza je jasny pas tuż nad zielenią drzew.",
+  "photo": {
+   "file": "Village d'Imlil.JPG",
+   "sha1": "1b6cb57fd3762b87bfa72bca013fc1a12d10810e",
+   "author": "Fabrice Cadou",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q38432",
+  "name": "Wodospad Huangguoshu",
+  "country": "Chiny",
+  "continent": "Azja",
+  "kind": "Wodospad",
+  "point": {
+   "lat": 25.992,
+   "lon": 105.666
+  },
+  "text": "Na progu Huangguoshu rzekę rozdzielają ciemne skały. Tuż nad wodą wszystkie strugi znikają w jednej chmurze mgły.",
+  "photo": {
+   "file": "黄果树瀑布 2026-07-31 01.jpg",
+   "sha1": "95168eb8764969940a1b46b427900d4ac585cf08",
+   "author": "Kcx36",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q38588",
+  "name": "Vøringsfossen",
+  "country": "Norwegia",
+  "continent": "Europa",
+  "kind": "Wodospad",
+  "point": {
+   "lat": 60.426889,
+   "lon": 7.251139
+  },
+  "text": "Woda wpada do głębokiego wąwozu między zielonymi zboczami. Poszukaj w dole rzeki, która znika za kolejnym zakrętem.",
+  "photo": {
+   "file": "Vøringfossen.jpg",
+   "sha1": "834976a31c5dc31d86caa42b121bb00f144e0413",
+   "author": "Kenny Louie",
+   "license": "CC BY 2.0",
+   "licensePath": "licenses/by/2.0"
+  }
+ },
+ {
+  "id": "Q828709",
+  "name": "Park Narodowy Ziemi Ognistej",
+  "country": "Argentyna",
+  "continent": "Ameryka Południowa",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": -54.666944,
+   "lon": -68.5
+  },
+  "text": "Nad zatoką na Ziemi Ognistej zielony las dochodzi do samego brzegu. Tylko wysoko na grani po lewej widać jeszcze śnieg.",
+  "photo": {
+   "file": "PN Tierra del Fuego (View Costera).jpg",
+   "sha1": "96100f4d393ff81caadc356ad3fa59ab45a60997",
+   "author": "Butterfly voyages Serge Ouachée",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q118725778",
+  "name": "Wodospad Kimani",
+  "country": "Tanzania",
+  "continent": "Afryka",
+  "kind": "Wodospad",
+  "point": {
+   "lat": -8.9291,
+   "lon": 34.2101
+  },
+  "text": "Pomiędzy koronami drzew widać krótkie odcinki spienionej wody. Spróbuj połączyć je w jeden bieg wodospadu Kimani.",
+  "photo": {
+   "file": "Kimani Waterfalls 2.jpg",
+   "sha1": "ac576a6ea8dcf0f1960a2f6e3283c9b8fee63a0d",
+   "author": "Daniel Msirikale",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q37647",
+  "name": "Wodospad Tinuy-an",
+  "country": "Filipiny",
+  "continent": "Azja",
+  "kind": "Wodospad",
+  "point": {
+   "lat": 8.171111,
+   "lon": 126.229444
+  },
+  "text": "Na szerokim progu wodospadu Tinuy-an woda tworzy kilka równoległych zasłon. Jedna z nich jest tak cienka, że widać przez nią skałę.",
+  "photo": {
+   "file": "Tinuy-an Waterfalls of Bislig.jpg",
+   "sha1": "8a67c773b660ae503fa55b43764e3b991b6d0bf2",
+   "author": "Bro. Jeffrey Pioquinto, SJ",
+   "license": "CC BY 2.0",
+   "licensePath": "licenses/by/2.0"
+  }
+ },
+ {
+  "id": "Q218118",
+  "name": "Wieża Hıdırlık",
+  "country": "Turcja",
+  "continent": "Azja",
+  "kind": "Wieża",
+  "point": {
+   "lat": 36.881389,
+   "lon": 30.703611
+  },
+  "text": "W Antalyi okrągła wieża Hıdırlık stoi na prostokątnej podstawie. Po lewej między murem a drzewami widać morze.",
+  "photo": {
+   "file": "Antalya - Hidirlik Tower.jpg",
+   "sha1": "8c409f4c900ea82a52bd1d2653e95c15cdf04857",
+   "author": "Ingo Mehling",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q3470251",
+  "name": "Salto de Bordones",
+  "country": "Kolumbia",
+  "continent": "Ameryka Południowa",
+  "kind": "Wodospad",
+  "point": {
+   "lat": 2.013333,
+   "lon": -76.169167
+  },
+  "text": "Na tle ciemnej ściany lasu wodospad Bordones przypomina białą wstęgę. Przy dolnej krawędzi kadru strumień rozprasza się w mgiełce.",
+  "photo": {
+   "file": "Salto de Bordones, Isnos, Huila - panoramio.jpg",
+   "sha1": "a8c8f7a8fda5f8714a1e52ea58927394f2b1fb7f",
+   "author": "CarlosE Duarte",
+   "license": "CC BY 3.0",
+   "licensePath": "licenses/by/3.0"
+  }
+ },
+ {
+  "id": "Q19730761",
+  "name": "Jaskinia Phraya Nakhon",
+  "country": "Tajlandia",
+  "continent": "Azja",
+  "kind": "Jaskinia",
+  "point": {
+   "lat": 12.197483,
+   "lon": 100.011278
+  },
+  "text": "Przez otwór w sklepieniu jaskini Phraya Nakhon wpada snop światła. Pośrodku jasnej polany kryje się niewielki pawilon.",
+  "photo": {
+   "file": "01-พระที่นั่งคูหาคฤหาสน์.jpg",
+   "sha1": "bbfb683597557c564a58f79996d901e98db2a0fe",
+   "author": "BerryJ",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q1250102",
+  "name": "Tritriva",
+  "country": "Madagaskar",
+  "continent": "Afryka",
+  "kind": "Jezioro",
+  "point": {
+   "lat": -19.929,
+   "lon": 46.9247
+  },
+  "text": "Strome ściany otaczają ciemną taflę jeziora Tritriva. W szczelinach pomiędzy czerwonawymi skałami rosną drzewa.",
+  "photo": {
+   "file": "Lake Tritriva 02.jpg",
+   "sha1": "5c4cad5ea8b767a07ef1ee0a4bbd181b178bb0df",
+   "author": "Bernard Gagnon",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q33404874",
+  "name": "Latarnia w Laxe",
+  "country": "Hiszpania",
+  "continent": "Europa",
+  "kind": "Latarnia morska",
+  "point": {
+   "lat": 43.2325,
+   "lon": -9.011111
+  },
+  "text": "Na wybrzeżu Galicji biała wieża w Laxe odcina się od granatowego oceanu. Tuż pod lampą widać wąski balkon z balustradą.",
+  "photo": {
+   "file": "Faro Laxe (4063047823).jpg",
+   "sha1": "b9be5c1113285a4cd1fe7865b3ad78ebfff4bcbb",
+   "author": "amaianos from Galicia",
+   "license": "CC BY 2.0",
+   "licensePath": "licenses/by/2.0"
+  }
+ },
+ {
+  "id": "Q10825668",
+  "name": "Wodospad Pongour",
+  "country": "Wietnam",
+  "continent": "Azja",
+  "kind": "Wodospad",
+  "point": {
+   "lat": 11.6875,
+   "lon": 108.265
+  },
+  "text": "Wodospad Pongour rozciąga się na całą szerokość kadru. Tam, gdzie wody jest mniej, widać kolejne kamienne stopnie.",
+  "photo": {
+   "file": "Pongour Falls (6226122698).jpg",
+   "sha1": "23bf7a9d0b83736a1fb3a3161e33d9e022d13748",
+   "author": "Arian Zwegers",
+   "license": "CC BY 2.0",
+   "licensePath": "licenses/by/2.0"
+  }
+ },
+ {
+  "id": "Q30610871",
+  "name": "Wonchi",
+  "country": "Etiopia",
+  "continent": "Afryka",
+  "kind": "Wulkan",
+  "point": {
+   "lat": 8.8,
+   "lon": 37.9
+  },
+  "text": "W kraterze Wonchi błękitne jezioro wcina się między strome zbocza. Przyjrzyj się wąskim pasom pól na pierwszym planie.",
+  "photo": {
+   "file": "Lake wenchi crater.jpg",
+   "sha1": "d9407560d9c9bd7c46d918bd0daed7fcceaf582e",
+   "author": "DeDuijn",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q1280576",
+  "name": "Ałatau Tałaski",
+  "country": "Kazachstan",
+  "continent": "Azja",
+  "kind": "Pasmo górskie",
+  "point": {
+   "lat": 42.308928,
+   "lon": 71.027211
+  },
+  "text": "Pomiędzy zboczami Ałatau Tałaskiego biegnie głęboki wąwóz. Po prawej jasna skała wychodzi spod zielonej roślinności.",
+  "photo": {
+   "file": "Aksu Jabgly 3.JPG",
+   "sha1": "46352041aaa05a6d46ba3907ccc1ede6a859a00d",
+   "author": "Tomiris",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q220289",
+  "name": "Park Narodowy Wielkiego Kanionu",
+  "country": "Stany Zjednoczone",
+  "continent": "Ameryka Północna",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": 36.0553,
+   "lon": -112.122
+  },
+  "text": "Z tarasu na Navajo Point widać kolejne warstwy Wielkiego Kanionu. Cień podkreśla każdą skalną półkę.",
+  "photo": {
+   "file": "10 Grand Canyon Navajo Point viewpoint terrace, Grand Canyon National Park, USA - American nature.jpg",
+   "sha1": "c0d939135712c94c65a92a73d8d95b374feb5d2b",
+   "author": "Marek Slusarczyk",
+   "license": "CC BY 3.0",
+   "licensePath": "licenses/by/3.0"
+  }
+ },
+ {
+  "id": "Q6418650",
+  "name": "Jaskinia Kitum",
+  "country": "Kenia",
+  "continent": "Afryka",
+  "kind": "Jaskinia",
+  "point": {
+   "lat": 1.04914,
+   "lon": 34.5802
+  },
+  "text": "Wśród gęstej zieleni pod skalną półką kryje się wejście do jaskini Kitum. Zdradza je ciemna szczelina za jasnym głazem.",
+  "photo": {
+   "file": "KITUM - Entrance of Kitum Cave surrounded by montane forest, Kenya, 2012.jpg",
+   "sha1": "66688a04922f69f9084f9abd33289a151d5f91b3",
+   "author": "Josep M. Gracia",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q691557",
+  "name": "Lodowiec Gangotri",
+  "country": "Indie",
+  "continent": "Azja",
+  "kind": "Lodowiec",
+  "point": {
+   "lat": 30.983333,
+   "lon": 78.983333
+  },
+  "text": "Przy czole lodowca Gangotri góry znikają w szarej mgle. Wypatrz jasną krawędź lodu tuż ponad kamienistym dnem doliny.",
+  "photo": {
+   "file": "Gaumukh Gangotri glacier.jpg",
+   "sha1": "a22162beba8f9d4c0064abf8b8676cae15c5f36b",
+   "author": "Atarax42",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q1143225",
+  "name": "Cueva de la Olla",
+  "country": "Meksyk",
+  "continent": "Ameryka Północna",
+  "kind": "Jaskinia",
+  "point": {
+   "lat": 30.162578,
+   "lon": -108.321403
+  },
+  "text": "Pod naturalnym sklepieniem jaskini stoi budowla przypominająca wielki dzban. Zwróć uwagę na niewielki otwór w jej ścianie.",
+  "photo": {
+   "file": "CuevaOlla.jpg",
+   "sha1": "8274c1677ef294df148b008f8851a0905c43e71f",
+   "author": "HJPD",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q679590",
+  "name": "Bromo",
+  "country": "Indonezja",
+  "continent": "Azja",
+  "kind": "Wulkan",
+  "point": {
+   "lat": -7.943056,
+   "lon": 112.953889
+  },
+  "text": "Z góry zbocza Bromo przypominają pomarszczoną tkaninę. Przyjrzyj się głębokim żłobieniom biegnącym od krawędzi krateru.",
+  "photo": {
+   "file": "Mount Bromo closeup on sunrise 2.jpg",
+   "sha1": "8dd0285635ee260094b11bea64c4340a2c1a6ec5",
+   "author": "Hugo van den Bos",
+   "license": "CC BY 2.0",
+   "licensePath": "licenses/by/2.0"
+  }
+ },
+ {
+  "id": "Q2421160",
+  "name": "Pływające wyspy Uros",
+  "country": "Peru",
+  "continent": "Ameryka Południowa",
+  "kind": "Wyspy",
+  "point": {
+   "lat": -15.81895,
+   "lon": -69.96957
+  },
+  "text": "Na pływających wyspach Uros na jeziorze Titicaca dachy domów mają niemal ten sam kolor co podłoże. Przyjrzyj się wiązkom trzciny przy wejściu.",
+  "photo": {
+   "file": "00 1634 Titicacasee - Uros islands.jpg",
+   "sha1": "524a71af50c08913fff4047ab2aec626f67664fb",
+   "author": "W. Bulach",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q38704412",
+  "name": "Latarnia w Sidi Ifni",
+  "country": "Maroko",
+  "continent": "Afryka",
+  "kind": "Latarnia morska",
+  "point": {
+   "lat": 29.380141,
+   "lon": -10.178107
+  },
+  "text": "W Sidi Ifni kwadratowa wieża latarni wyrasta ponad różowymi murami. Między palmami a horyzontem widać skrawek oceanu.",
+  "photo": {
+   "file": "المنارة البحرية - سيدي إفني.jpg",
+   "sha1": "1a05649212bd4b9f012ad5656ad7dc5ed59138ef",
+   "author": "Talosa96",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q750102",
+  "name": "Jaskinie Kumtura",
+  "country": "Chiny",
+  "continent": "Azja",
+  "kind": "Jaskinia",
+  "point": {
+   "lat": 41.7117,
+   "lon": 82.6784
+  },
+  "text": "W jasnym urwisku jaskiń Kumtura widać ciemne otwory na kilku poziomach. Spróbuj wypatrzyć te położone najwyżej.",
+  "photo": {
+   "file": "Kuntula Grottoes 1, Kuqa.jpg",
+   "sha1": "630719b8327d3bd3977fe01f74b2784ccfa70bd2",
+   "author": "Yoshi Canopus",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q12718018",
+  "name": "Latarnia Rivingen",
+  "country": "Norwegia",
+  "continent": "Europa",
+  "kind": "Latarnia morska",
+  "point": {
+   "lat": 58.303542,
+   "lon": 8.583177
+  },
+  "text": "Na małej skalistej wysepce stoi biały budynek latarni Rivingen. Sprawdź, jak niewiele miejsca zostało między jego ścianami a brzegiem.",
+  "photo": {
+   "file": "Rivingen.jpg",
+   "sha1": "576da6fe4412185a2dd42fdc20b268918660edd3",
+   "author": "Colliekar",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q3378567",
+  "name": "Latarnia Cabo Vírgenes",
+  "country": "Argentyna",
+  "continent": "Ameryka Południowa",
+  "kind": "Latarnia morska",
+  "point": {
+   "lat": -52.333333,
+   "lon": -68.35
+  },
+  "text": "Pod latarnią Cabo Vírgenes widać ażurową konstrukcję podtrzymującą wieżę. Przyjrzyj się, jak jej ciemne belki przecinają białe pasy.",
+  "photo": {
+   "file": "Cabo Virgenes, Provincia de Santa Cruz, Argentina. - panoramio (1).jpg",
+   "sha1": "272323a481daa83c6cb667832e61053a0d5260d2",
+   "author": "Horacio_Fernandez",
+   "license": "CC BY 3.0",
+   "licensePath": "licenses/by/3.0"
+  }
+ },
+ {
+  "id": "Q716801",
+  "name": "Park Narodowy Aruszy",
+  "country": "Tanzania",
+  "continent": "Afryka",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": -3.25,
+   "lon": 36.833333
+  },
+  "text": "Żyrafy dobrze wtapiają się w ciepłe barwy sawanny. Ile długich szyi uda ci się wypatrzyć ponad zaroślami?",
+  "photo": {
+   "file": "Giraffes Arusha Tanzania.jpg",
+   "sha1": "bfefdeca3ad6bd63cad0a6ba0dc3f1ca5db76da8",
+   "author": "Geir Kiste",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q5034595",
+  "name": "Latarnia Cape Bojeador",
+  "country": "Filipiny",
+  "continent": "Azja",
+  "kind": "Latarnia morska",
+  "point": {
+   "lat": 18.51226,
+   "lon": 120.5979
+  },
+  "text": "Ceglana wieża na przylądku Bojeador góruje nad koronami drzew. Pod jej szczytem widać wąski balkon biegnący wokół latarni.",
+  "photo": {
+   "file": "Cape Bojeador Lighthouse 2012-09-09 23-09-51.jpg",
+   "sha1": "7140a08b3cce0099542ab606946eee1f72d21bfe",
+   "author": "jacapph",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q1433508",
+  "name": "Süphan Dağı",
+  "country": "Turcja",
+  "continent": "Azja",
+  "kind": "Wulkan",
+  "point": {
+   "lat": 38.92983,
+   "lon": 42.82959
+  },
+  "text": "Chmury rzucają cień na niższe partie wulkanu Süphan. Na oświetlonym stoku widać bruzdy zbiegające spod szczytu.",
+  "photo": {
+   "file": "Suphan 01.jpg",
+   "sha1": "ff7cf2592714dbed965d0e3baa3027b9dd04b46d",
+   "author": "EvgenyGenkin",
+   "license": "CC BY 2.5",
+   "licensePath": "licenses/by/2.5"
+  }
+ },
+ {
+  "id": "Q2648857",
+  "name": "Ritacuba Blanco",
+  "country": "Kolumbia",
+  "continent": "Ameryka Południowa",
+  "kind": "Góra",
+  "point": {
+   "lat": 6.494167,
+   "lon": -72.2975
+  },
+  "text": "Obłok zasłania środek masywu Ritacuba Blanco. Wypatrz oświetlony słońcem wierzchołek wystający ponad chmury.",
+  "photo": {
+   "file": "Sierra Nevada del Cocuy Ritacuba Blanco 23.01.2009.jpg",
+   "sha1": "054db4517e6a69e2838e5ccbea35652c71decaf2",
+   "author": "Martin Roca",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q25340864",
+  "name": "Park Narodowy Mae Wang",
+  "country": "Tajlandia",
+  "continent": "Azja",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": 18.526944,
+   "lon": 98.718889
+  },
+  "text": "W parku Mae Wang ścieżka prowadzi pomiędzy wysokie, rdzawe ściany. Wypatrz na nich poziome pasy jaśniejszego piasku.",
+  "photo": {
+   "file": "1112อุทยานแห่งชาติแม่วาง1.jpg",
+   "sha1": "818cda8031ca1bf38fbed91a55ec039b334f2c8d",
+   "author": "Krerkkait",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q19904453",
+  "name": "Jezioro Ravelobe",
+  "country": "Madagaskar",
+  "continent": "Afryka",
+  "kind": "Jezioro",
+  "point": {
+   "lat": -16.305917,
+   "lon": 46.814917
+  },
+  "text": "Nad jeziorem Ravelobe w parku Ankarafantsika unosi się stado białych ptaków. Najłatwiej wypatrzyć je na tle ciemnej linii lasu.",
+  "photo": {
+   "file": "Lake Ravelobe, Ankarafantsika National Park, Madagascar.jpg",
+   "sha1": "196bfff680b37aa71aa6c3db5790d8825241a912",
+   "author": "Frank Vassen from Brussels, Belgium",
+   "license": "CC BY 2.0",
+   "licensePath": "licenses/by/2.0"
+  }
+ },
+ {
+  "id": "Q741610",
+  "name": "Park Narodowy Ordesa y Monte Perdido",
+  "country": "Hiszpania",
+  "continent": "Europa",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": 42.671667,
+   "lon": 0.055556
+  },
+  "text": "Po obu stronach doliny Ordesa skalne ściany wznoszą się ponad las. Spójrz na oświetlone półki wysoko na prawym zboczu.",
+  "photo": {
+   "file": "Valley of Ordesa, Ordesa y Monte Perdido National Park, Spain.jpg",
+   "sha1": "16e8e158d2371d84124795c7c0559df58b6d3804",
+   "author": "Heparina1985",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q1137913",
+  "name": "Park Narodowy Hoàng Liên",
+  "country": "Wietnam",
+  "continent": "Azja",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": 22.303441,
+   "lon": 103.775139
+  },
+  "text": "Za koronami drzew ciągnie się pasmo niebieskawych gór. W prawym dolnym rogu wypatrz jasną budowlę z czerwonym dachem.",
+  "photo": {
+   "file": "Hoang Lien.jpg",
+   "sha1": "5852c3381af4732d7128f77c78aba9f59077e37f",
+   "author": "I, Ondřej Žváček",
+   "license": "CC BY 2.5",
+   "licensePath": "licenses/by/2.5"
+  }
+ },
+ {
+  "id": "Q791635",
+  "name": "Park Narodowy Auasz",
+  "country": "Etiopia",
+  "continent": "Afryka",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": 9.083333,
+   "lon": 40.0
+  },
+  "text": "W parku Auasz rzeka przelewa się przez szeroką skalną barierę. Zobacz, jak kolor wody zmienia się tuż pod progiem.",
+  "photo": {
+   "file": "Parc national d'Awash-Ethiopie-Chutes d'eau (2).jpg",
+   "sha1": "5bdf1c3861f45e959dcd5ce2366733ffcd9346e8",
+   "author": "Ji-Elle",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q1299817",
+  "name": "Marqaköl",
+  "country": "Kazachstan",
+  "continent": "Azja",
+  "kind": "Jezioro",
+  "point": {
+   "lat": 48.75,
+   "lon": 85.75
+  },
+  "text": "Na tle różowego nieba góry nad jeziorem Marqaköl mają kolor granatu. Na wodzie widać maleńką, samotną sylwetkę.",
+  "photo": {
+   "file": "Markakol 1.jpg",
+   "sha1": "a32c54cd111bdf05bd5e007d49d6f7558fffb996",
+   "author": "Dmitry A. Mottl",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q464004",
+  "name": "Park Narodowy Great Smoky Mountains",
+  "country": "Stany Zjednoczone",
+  "continent": "Ameryka Północna",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": 35.611111,
+   "lon": -83.425
+  },
+  "text": "Nad łąką w Cades Cove góry układają się w coraz jaśniejsze, niebieskie pasma. Ile grzbietów odróżnisz we mgle?",
+  "photo": {
+   "file": "Great Smoky Mountains Cades Cove View.jpg",
+   "sha1": "716bd4f3ad79a5d3ffb4d62fa9765e9a7cbe7919",
+   "author": "Vicpeters",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q790453",
+  "name": "Baringo",
+  "country": "Kenia",
+  "continent": "Afryka",
+  "kind": "Jezioro",
+  "point": {
+   "lat": 0.633333,
+   "lon": 36.083333
+  },
+  "text": "Nad jeziorem Baringo chmury rzucają cień na wodę. Przy brzegu ich odbicie przerywają suche gałęzie i pas roślinności.",
+  "photo": {
+   "file": "LakeBaringo.jpg",
+   "sha1": "e96f70ba3efafb81b7713945cbb8674d2d6d93b2",
+   "author": "User:Doron",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q222853",
+  "name": "Andaman Środkowy",
+  "country": "Indie",
+  "continent": "Azja",
+  "kind": "Wyspa",
+  "point": {
+   "lat": 12.5,
+   "lon": 92.833333
+  },
+  "text": "Na brzegu zatoki Rangat ciemne sylwetki drzew odcinają się od wieczornego nieba. Linia plaży zakręca w lewo i znika za cyplem.",
+  "photo": {
+   "file": "Sunset at Rangat Bay Andaman.jpg",
+   "sha1": "0607a621af2a712003eb6f973721c292d21a4cce",
+   "author": "Pralav2016",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q2500342",
+  "name": "Peña de Bernal",
+  "country": "Meksyk",
+  "continent": "Ameryka Północna",
+  "kind": "Góra",
+  "point": {
+   "lat": 20.74966,
+   "lon": -99.94564
+  },
+  "text": "Pomiędzy ostrymi liśćmi na pierwszym planie a niebem wyrasta Peña de Bernal. Jedna ze ścian skały jest niemal pionowa.",
+  "photo": {
+   "file": "La Peña de Bernal.JPG",
+   "sha1": "f13e4463ae53a9c5a070fa9f72af5daca13fc91e",
+   "author": "Arq. Carlos G. Calzada",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q7564",
+  "name": "Lombok",
+  "country": "Indonezja",
+  "continent": "Azja",
+  "kind": "Wyspa",
+  "point": {
+   "lat": -8.631111,
+   "lon": 116.3175
+  },
+  "text": "Nad wyspą Lombok wiszą ciężkie chmury. Wypatrz sylwetkę wulkanu Rinjani między ciemnym pasem lądu a rozświetlonym niebem.",
+  "photo": {
+   "file": "Lombok Island and Mount Rinjani under clouds, Gili Islands, Indonesia.jpg",
+   "sha1": "e493f066f287233b9a49bb2dcfed9390152ef3b6",
+   "author": "© Vyacheslav Argenberg / http://www.vascoplanet.com/",
+   "license": "CC BY 4.0",
+   "licensePath": "licenses/by/4.0"
+  }
+ },
+ {
+  "id": "Q578777",
+  "name": "Nevado Mismi",
+  "country": "Peru",
+  "continent": "Ameryka Południowa",
+  "kind": "Góra",
+  "point": {
+   "lat": -15.525278,
+   "lon": -71.690833
+  },
+  "text": "U stóp Nevado Mismi ukryło się niewielkie jezioro. Spójrz na linię śniegu wysoko ponad suchą, brązową doliną.",
+  "photo": {
+   "file": "Nevado Mismi.jpg",
+   "sha1": "1f4f012f5fe830405df2422a0eea59f2ecc40284",
+   "author": "Daniel Stein",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q1438561",
+  "name": "Park Narodowy Ifrane",
+  "country": "Maroko",
+  "continent": "Afryka",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": 33.431756,
+   "lon": -5.130161
+  },
+  "text": "Na płaskowyżu w parku Ifrane niemal nic nie przysłania horyzontu. Wypatrz jasną linię nieba oddzielającą wzgórza od chmur.",
+  "photo": {
+   "file": "Altiplà d'Ifrane.JPG",
+   "sha1": "ef47e818ad49bab7c33547f6c2d2dd6b21d2f6c3",
+   "author": "Josep Renalias",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q3895620",
+  "name": "Park leśny Zhangjiajie",
+  "country": "Chiny",
+  "continent": "Azja",
+  "kind": "Park leśny",
+  "point": {
+   "lat": 29.3274,
+   "lon": 110.416
+  },
+  "text": "W Zhangjiajie drzewa rosną na szczytach wąskich skalnych filarów. Mgła niemal całkowicie ukrywa dno doliny.",
+  "photo": {
+   "file": "Yangjiajie.jpg",
+   "sha1": "49a45d7c57a3e62cb202ffcb9997353ea3a8e5c0",
+   "author": "Yoo Chung",
+   "license": "CC BY-SA 2.5",
+   "licensePath": "licenses/by-sa/2.5"
+  }
+ },
+ {
+  "id": "Q1545368",
+  "name": "Svartisen",
+  "country": "Norwegia",
+  "continent": "Europa",
+  "kind": "Lodowiec",
+  "point": {
+   "lat": 66.633333,
+   "lon": 14.0
+  },
+  "text": "Z lotu ptaka lodowiec Svartisen wygląda jak białe morze. Z jego powierzchni wystają ciemne skalne grzbiety.",
+  "photo": {
+   "file": "Svartisen glaciers aerial 2.jpg",
+   "sha1": "c478379c4cfc61234dba5a74bd2be6ec5fc19b6d",
+   "author": "kallerna",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q829474",
+  "name": "Park Narodowy Los Cardones",
+  "country": "Argentyna",
+  "continent": "Ameryka Południowa",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": -25.125333,
+   "lon": -66.181667
+  },
+  "text": "Na suchych zboczach w Los Cardones stoją wysokie kaktusy. Z daleka ich pionowe sylwetki przypominają słupy.",
+  "photo": {
+   "file": "Los Cardones National Park 04.jpg",
+   "sha1": "9b3d76c366ce2c7feb1f27e91b3a0c34e0973ad9",
+   "author": "Bernard Gagnon",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q607533",
+  "name": "Park Narodowy Jeziora Manyara",
+  "country": "Tanzania",
+  "continent": "Afryka",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": -3.5,
+   "lon": 35.833333
+  },
+  "text": "Na skraju lasu pasą się zebry. Przyjrzyj się, jak czarno-białe pasy sąsiednich zwierząt zlewają się w jeden wzór.",
+  "photo": {
+   "file": "Lake Manyara Wildlife.jpg",
+   "sha1": "b9200682fa1043ad52f857032515fb4eed88b94a",
+   "author": "Gaurav Pandit",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q1582571",
+  "name": "Wulkan Parker",
+  "country": "Filipiny",
+  "continent": "Azja",
+  "kind": "Wulkan",
+  "point": {
+   "lat": 6.114167,
+   "lon": 124.889722
+  },
+  "text": "Gęsty las na pierwszym planie otwiera się na jezioro Holon. Po przeciwnej stronie tafli widać strome ściany krateru.",
+  "photo": {
+   "file": "Lake Holon.jpg",
+   "sha1": "8aaaf970620321e7cca9fcc441a25f0d02332dda",
+   "author": "Noriah Jane Lambayan",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q5626513",
+  "name": "Wodospad Göksu",
+  "country": "Turcja",
+  "continent": "Azja",
+  "kind": "Wodospad",
+  "point": {
+   "lat": 39.305814,
+   "lon": 35.946731
+  },
+  "text": "Zza drzew wodospad spływa po szerokim skalnym stopniu. Wypatrz pośrodku ciemny klin rozdzielający dwie kurtyny wody.",
+  "photo": {
+   "file": "SIZIR SELALESI 2009 04 18.JPG",
+   "sha1": "2d900f1dbad8681b15c06f0bd5aa8d7101ccc6bc",
+   "author": "Kasım GÖKSU",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q1472808",
+  "name": "Isla Fuerte",
+  "country": "Kolumbia",
+  "continent": "Ameryka Południowa",
+  "kind": "Wyspa",
+  "point": {
+   "lat": 9.388889,
+   "lon": -76.179167
+  },
+  "text": "Z cienia drzew na Isla Fuerte widać łodzie kołyszące się przy brzegu. Na pierwszym planie między pniami rozpięto hamak.",
+  "photo": {
+   "file": "Puerto Limon- isla fuerte.jpg",
+   "sha1": "63f8341540d7a6204cccb204e878655e129cdc22",
+   "author": "Ulughmuztagh",
+   "license": "CC BY 3.0",
+   "licensePath": "licenses/by/3.0"
+  }
+ },
+ {
+  "id": "Q1073840",
+  "name": "Ko Samet",
+  "country": "Tajlandia",
+  "continent": "Azja",
+  "kind": "Wyspa",
+  "point": {
+   "lat": 12.567778,
+   "lon": 101.454722
+  },
+  "text": "Na wyspie Ko Samet jasna plaża oddziela gęsty las od morza. Między drzewami można dostrzec dachy niewielkich zabudowań.",
+  "photo": {
+   "file": "Beach Sea Breeze Koh Samet.jpg",
+   "sha1": "e6aae7bd5c51324a3e31b3e1a5d48ed1051d0184",
+   "author": "Bjørn Erik Pedersen",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q18088636",
+  "name": "Nosy Sakatia",
+  "country": "Madagaskar",
+  "continent": "Afryka",
+  "kind": "Wyspa",
+  "point": {
+   "lat": -13.30055,
+   "lon": 48.16329
+  },
+  "text": "Od strony morza wyspa Nosy Sakatia wygląda jak ciemny grzbiet. Porównaj drobne fale na wodzie z pasmami chmur nad horyzontem.",
+  "photo": {
+   "file": "Nosy Sakatia photographed from the sea (14).jpg",
+   "sha1": "b58f7d6de084ef4401a094c496cb1db1609360f9",
+   "author": "Hanay",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q1049259",
+  "name": "Zamek Loarre",
+  "country": "Hiszpania",
+  "continent": "Europa",
+  "kind": "Zamek",
+  "point": {
+   "lat": 42.325556,
+   "lon": -0.611944
+  },
+  "text": "Zamek Loarre stoi na skalistym wzniesieniu. Prześledź linię muru od niższych wież aż do najwyższej części warowni.",
+  "photo": {
+   "file": "Castillo de Loarre 2.jpg",
+   "sha1": "fce86c7e331e77089568c5477f9b370086925bb8",
+   "author": "Josue Mendivil",
+   "license": "CC BY-SA 2.0",
+   "licensePath": "licenses/by-sa/2.0"
+  }
+ },
+ {
+  "id": "Q10825643",
+  "name": "Wodospad Datanla",
+  "country": "Wietnam",
+  "continent": "Azja",
+  "kind": "Wodospad",
+  "point": {
+   "lat": 11.901583,
+   "lon": 108.44875
+  },
+  "text": "Woda w Datanla rozdziela się na skale i łączy ponownie tuż pod nią. Spróbuj znaleźć najszerszą ze strug.",
+  "photo": {
+   "file": "Datanla Waterfall 1.jpg",
+   "sha1": "c33dcd928025533343ec4456a9b92e2c55adbdd2",
+   "author": "Du Tran",
+   "license": "CC BY 2.0",
+   "licensePath": "licenses/by/2.0"
+  }
+ },
+ {
+  "id": "Q867835",
+  "name": "Abuna Josef",
+  "country": "Etiopia",
+  "continent": "Afryka",
+  "kind": "Góra",
+  "point": {
+   "lat": 12.140833,
+   "lon": 39.181667
+  },
+  "text": "Na szczycie Abuna Josef skalna ściana wyrasta ponad łagodnym grzbietem. Jedna jej strona jest w słońcu, druga pozostaje w głębokim cieniu.",
+  "photo": {
+   "file": "Abuna Yosef Peak.JPG",
+   "sha1": "b714a3488556349d02edcdc2ca9649d729a1680e",
+   "author": "Eliza Richman",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q4507523",
+  "name": "Park Narodowy Szaryn",
+  "country": "Kazachstan",
+  "continent": "Azja",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": 43.35015,
+   "lon": 79.06963
+  },
+  "text": "W kanionie Szarynu poziome pasy skał przecinają głębokie szczeliny. Przyjrzyj się skalnym wieżom, które przypominają fragmenty murów.",
+  "photo": {
+   "file": "Весенний Чарынский каньон.jpg",
+   "sha1": "ce3f7dab803aa466be4bec91f6d7bd6e4ae5911d",
+   "author": "MariSimonova",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
  }
 ]

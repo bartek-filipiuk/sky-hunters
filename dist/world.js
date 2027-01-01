@@ -95,7 +95,7 @@ function createGlobe(sites,onSelect){
  }
  sites.forEach(addMarker);
  function addCountries(countries){
-  for(const site of countries){
+  for(const site of countries.sort((a,b)=>a.frames.length-b.frames.length)){
    countriesFirst.unshift(markers.length);addMarker(site,markers.length);
    markers.push(site)
   }
@@ -113,30 +113,33 @@ function createGlobe(sites,onSelect){
   if(render)render(Math.min(moving?(scale>1.3?580:850):1680,Math.ceil(D*Math.min(2,Math.max(1.3,devicePixelRatio)))),[a,b,lon*rad],lighting(a,b),mode,moving);
   const taken=[],mobile=small(),controls=by('globeControl').getBoundingClientRect();
   const deckTop=by('deck').getBoundingClientRect().top;
+  const bottom=mobile?by('mission').getBoundingClientRect().top:deckTop;
   let label=null;
   const order=[selected,...countriesFirst.filter(i=>i!==selected)];
   for(let i of order){
    const el=nodes[i],site=markers[i],v=project(site.lat,site.lon,a,b);
    if(site.city&&i!==(sites[selected].city?selected:sites.findIndex(m=>m.city))){el.hidden=true;continue}
    let posX=v[0]*D/2,posY=-v[1]*D/2;
-   let dx=0,dy=-(mobile?24:36),gap=mobile?42:64,near=mobile?36:55;
+   // Reserve rectangular hit areas for the wide Atlas badges and the round mission pins.
+   const w=site.frames?(mobile?25:32):(mobile?17:23)+(i===selected?7:0);
+   const h=site.frames?(mobile?17:19):w;
+   let dx=0,dy=site.frames?0:-(mobile?24:36),near=mobile?41:57;
    if(i==selected)dy-=mobile?20:28;
-   if(site.frames){dy=0;gap=mobile?35:53}
    if(v[2]<.095||posY+box.top+D/2>(mobile?deckTop-110:deckTop+90)||posX+box.left+D/2>innerWidth+75){el.hidden=true;continue}
    const occupied=()=>{
-    const sx=posX+dx+D/2+box.left,sy=posY+dy+D/2+box.top,r=mobile?21:28;
+    const sx=posX+dx+D/2+box.left,sy=posY+dy+D/2+box.top,r=w+4;
     if(sx>controls.left-r&&sy>controls.top-r&&sy<controls.bottom+r)return true;
-    if(sy<(mobile?73:93)||sy>deckTop-12||(!mobile&&sx<innerWidth*.372))return true;
+    if(sy<(mobile?73:93)||sy+h>bottom-6||sx<r||sx>innerWidth-r||(!mobile&&sx<innerWidth*.372))return true;
     if(label&&sx>label.start-r&&sx<label.end+r&&Math.abs(sy-label.y)<r+18)return true;
-    return taken.some(([x,y])=>Math.hypot(x-posX-dx,y-posY-dy)<gap)
+    return taken.some(([x,y,hw,hh])=>Math.abs(x-posX-dx)<w+hw+4&&Math.abs(y-posY-dy)<h+hh+4)
    };
-   for(let j=0;j<20&&i!==selected&&occupied();j++){
+   for(let j=0;j<(site.frames?14:20)&&i!==selected&&occupied();j++){
     dx=near*Math.cos((j*50+195)*rad)*(1+Math.floor(j/7)*.4);dy=near*Math.sin((j*50+195)*rad)*(1+Math.floor(j/7)*.4);
    }
    let x=posX+dx,y=posY+dy;let sx=x+D/2+box.left,sy=y+D/2+box.top;
-   el.hidden=sx<13||sx>innerWidth-15||sy<48||sy>(mobile?deckTop-220:deckTop-7)||(!mobile&&sx<innerWidth*.372);
+   el.hidden=i===selected?sx<13||sx>innerWidth-15||sy<48||sy>bottom-7||(!mobile&&sx<innerWidth*.372):occupied();
    if(el.hidden)continue;
-   taken.push([x,y]);el.style.left=(50+100*x/D)+'%';el.style.top=(50+100*y/D)+'%';el.style.opacity=clamp((v[2]-.095)*7,.36,1);
+   taken.push([x,y,w,h]);el.style.left=(50+100*x/D)+'%';el.style.top=(50+100*y/D)+'%';el.style.opacity=clamp((v[2]-.095)*7,.36,1);
    const labelSize=site.name.length*(mobile?7.4:9.5)+(mobile?16:30),labelGap=mobile?30:42;
    const left= sx+labelGap+labelSize+6>controls.left && sx>labelGap+labelSize+10;
    if(i===selected){let start=sx+(left?-labelGap-labelSize:labelGap);label={start,end:start+labelSize,y:sy}}

@@ -397,6 +397,12 @@ with sync_playwright() as pw:
     page.set_viewport_size({'width':390,'height':844})
     page.goto(url+'?pinch#ostrow')
     page.wait_for_selector('.spot.current')
+    page.locator('.photoGroup[aria-label^="Polska"]').wait_for()
+    assert page.evaluate("""()=>{
+      const boxes=[...document.querySelectorAll('#globeControl,#pins .spot:not([hidden])')].map(e=>e.getBoundingClientRect());
+      return boxes.every((a,i)=>boxes.slice(i+1).every(b=>
+        a.right<=b.left || b.right<=a.left || a.bottom<=b.top || b.bottom<=a.top))
+    }""")
     # The midpoint may land directly on a pin. It still selects geography.
     page.evaluate("""() => {
       const pin=document.querySelector('.spot.current').getBoundingClientRect();

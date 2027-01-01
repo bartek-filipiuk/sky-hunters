@@ -28,6 +28,11 @@ assert not d.locate({'coord': 'Point(0 0)'})
 assert not d.locate({'coord': 'Point(... -5)'})
 assert not d.in_area(d.locate({'coord': 'Point(25.97 48.7)'}), 'PL')
 
+assert set(d.COUNTRIES) == set(d.WINDOWS)
+assert len(d.COUNTRIES) == len({row[0] for row in d.COUNTRIES.values()})
+for code, (_, _, _, _, lat, lon) in d.COUNTRIES.items():
+    assert d.in_area(dict(lat=lat, lon=lon), code), code
+
 data = BytesIO()
 Image.new('RGB', (1600, 900)).save(data, 'JPEG')
 source = 'https://upload.wikimedia.org/wikipedia/commons/thumb/test.jpg'
