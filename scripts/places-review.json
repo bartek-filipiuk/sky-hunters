@@ -1,0 +1,25 @@
+{
+  "featured": {
+    "Q38519": "Gullfoss",
+    "Q37580": "Kegon",
+    "Q71279": "Zamek w Malborku",
+    "Q1194022": "Tekapo",
+    "Q4777": "Roraima",
+    "Q828404": "Park Narodowy Yoho",
+    "Q1718867": "Lion's Head",
+    "Q445369": "Lago di Braies",
+    "Q498671": "Jezioro Hillier",
+    "Q255010": "Parinacota"
+  },
+  "exclude": {
+    "Q2666846": "Industrial pipes dominate the island view",
+    "Q1052532": "Amber specimen instead of Cedar Lake",
+    "Q16899337": "Group portrait instead of cave",
+    "Q733645": "Sazan is in Albania",
+    "Q367943": "Perito Moreno is in Argentina",
+    "Q1510574": "Road signs dominate the landscape",
+    "Q742315": "Country conflicts with the Polish description",
+    "Q1306110": "Check La Campana area units before displaying the measurement",
+    "Q87172": "Confirm current designation before listing it as a national park"
+  }
+}

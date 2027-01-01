@@ -63,6 +63,7 @@ try {
   if(current==='verify'){
     run(root,python,'scripts/terrain/validate.py');
     run(root,node,'scripts/test-vistas.cjs');
+    run(root,python,'scripts/test-discover.py');
   }else if(current==='rebuild'){
     rebuild();
   }else throw new Error('Wybierz npm run test:full albo npm run terrain.');

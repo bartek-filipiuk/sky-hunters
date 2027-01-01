@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redakcja Atlasu · Sky Hunters</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="review.css">
+<script defer src="atlas.js"></script>
+<script defer src="review.js"></script>
+<header><h1>Redakcja Atlasu</h1><a href="/#atlas" target="_blank" rel="noopener">Podgląd gry</a><button id="save" disabled>Pobierz decyzje</button></header>
+<main>
+<aside>
+ <input type="search" id="search" placeholder="Szukaj miejsca lub kraju" aria-label="Szukaj miejsca lub kraju">
+ <select id="filter" aria-label="Filtr decyzji">
+  <option value="">Wszystkie miejsca</option><option value="pending">Do oceny</option><option value="approved">Zatwierdzone</option>
+  <option value="fix">Do poprawy</option><option value="rejected">Odrzucone</option><option value="remove">Do wycofania</option>
+ </select>
+ <p id="count"></p>
+ <div id="queue" role="group" aria-label="Miejsca"></div>
+</aside>
+<section>
+ <p role="status" id="notice">Wczytuję katalog…</p>
+ <form hidden>
+ <div class="picture"><img id="photo" alt=""></div>
+ <div class="details">
+ <div><h2 id="title"></h2><p id="location"></p></div>
+ <p id="credit"></p>
+ </div>
+ <div class="links"><a id="source">Zdjęcie w Commons</a><a id="licence"></a><a id="wiki">Wikidata</a><a id="map">Mapa</a></div>
+ <div class="fields"><label>Nazwa<input id="name" maxlength="60" required></label><label>Rodzaj miejsca<input id="kind" maxlength="42" required></label></div>
+ <label>Opis w grze<textarea id="caption" rows="3" maxlength="350" required></textarea></label>
+ <label>Uwagi redakcji<input id="reason" placeholder="Powód odrzucenia lub potrzebna poprawka" maxlength="240"></label>
+ <label class="check"><input type="checkbox" id="checked">Sprawdziłem miejsce, kadr, opis, autora i licencję.</label>
+ <div class="actions">
+ <button value="approved" id="approve" disabled>Zatwierdź</button><button value="fix">Do poprawy</button><button value="rejected" id="reject">Odrzuć</button><button value="remove" id="remove" hidden>Wycofaj z gry</button><button value="pending">Cofnij decyzję</button>
+ </div>
+ <small>Decyzje zapisują się w tej przeglądarce. Pobierz plik, aby przygotować wydanie. Sama decyzja nie zmienia gry.</small>
+ </form>
+</section>
+</main>
+</html>

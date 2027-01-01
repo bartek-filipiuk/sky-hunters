@@ -10,6 +10,9 @@
     "dev": "node scripts/serve.cjs",
     "test": "node scripts/check.cjs && node scripts/test.cjs && node scripts/lint-security.mjs --selftest",
     "test:full": "npm test && node scripts/media.cjs verify",
+    "discover": "python3 scripts/discover.py",
+    "release:places": "python3 scripts/release_places.py",
+    "pilot": "node scripts/serve.cjs --pilot",
     "terrain": "node scripts/media.cjs rebuild",
     "icons": "node scripts/icons.cjs",
     "online": "node scripts/api.cjs"

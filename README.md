@@ -4,11 +4,11 @@ Wybierz szczyt na globie, znajdź stanowisko z odpowiednim azymutem i zrób jedn
 
 Kod gry leży bezpośrednio w [dist/](dist/). Tutaj `dist` to źródła, które edytujesz. Po zapisaniu pliku odśwież kartę przeglądarki. Cały katalog da się wystawić jako statyczną stronę.
 
-[Play Sky Hunters](https://skyhunters.67projects.app) · [Deployment and local setup](docs/BETA.md) · [Credits](dist/credits.txt)
+[World Atlas roadmap](docs/WORLD-ATLAS.md) · [Play Sky Hunters](https://skyhunters.67projects.app) · [Deployment and local setup](docs/BETA.md) · [Credits](dist/credits.txt)
 
 ## Playable MVP
 
-20 locations, 60 quests and 60 virtual viewpoints. Use the Wrocław button for eight city landmarks. The three tracks have separate records. The first daily viewfinder entry consumes the UTC attempt. Albums, XP and 25 badges are local.
+The Atlas includes 100 sightseeing places and 30 practice frames. The main game has 20 locations, 60 quests and 60 virtual viewpoints. Use the Wrocław button for eight city landmarks. The three tracks have separate records. The first daily viewfinder entry consumes the UTC attempt. Albums, XP and 25 badges are local.
 
 - Run `npm start` to play as a guest. Serve only `dist/`.
 - Open `/#wroclaw` for the campaign or `/editor.html` to test and export a quest. Load its JSON under the help button in the game.

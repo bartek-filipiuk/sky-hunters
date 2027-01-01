@@ -84,9 +84,13 @@ function createGlobe(sites,onSelect){
   const el=document.createElement('button'),group=site.frames;
   const name=site.city?'Wrocław':site.name;
   el.className=group?'spot photoGroup':'spot';
-  el.setAttribute('aria-label',group?name+' · kadry Atlasu: '+group.length:site.name+', '+site.country);
-  el.innerHTML='<span class="stem"></span><span class="badge">'+(group?icon('Camera')+group.length:site.city?'8':icon(site.icon))+'</span><span class="label">'+name+'</span>';
-  el.onclick=()=>group?openPlan(true,false,null,{bounds:site.bounds}):site.city?cityGuide():onSelect(i);
+  el.setAttribute('aria-label',group?name+' · widoki Atlasu: '+group.length:site.name+', '+site.country);
+  el.innerHTML='<span class="stem"></span><span class="badge">'+(group?icon('Camera')+group.length:site.city?'8':icon(site.icon))+'</span><span class="label">'+safe(name)+'</span>';
+  el.onclick=()=>{
+   if(!group)return site.city?cityGuide():onSelect(i);
+   if(group.length===1)return previewFrame(group[0]);
+   openPlan(true,false,null,{bounds:site.bounds})
+  };
   pins.append(el);nodes.push(el)
  }
  sites.forEach(addMarker);

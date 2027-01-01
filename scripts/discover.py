@@ -1,0 +1,367 @@
+"""Build a local, unapproved World Atlas batch from Wikidata and Commons."""
+import argparse
+from collections import Counter, defaultdict
+from html.parser import HTMLParser
+from io import BytesIO
+import json
+import math
+from pathlib import Path
+import re
+import time
+from urllib.error import HTTPError, URLError
+from urllib.parse import unquote, urlencode, urlsplit
+from urllib.request import build_opener, HTTPRedirectHandler, Request
+
+from PIL import Image, ImageOps
+
+ROOT = Path(__file__).resolve().parents[1]
+WORK = ROOT / '.work' / 'places'
+CACHE = WORK / 'cache'
+OUT = WORK / 'preview'
+REVIEW = json.loads(Path(__file__).with_name('places-review.json').read_text(encoding='utf8'))
+COUNTRIES = {
+    'IS': ('Q189', 'Islandia', 'Europa', 'Reykjavíku', 64.15, -21.94),
+    'JP': ('Q17', 'Japonia', 'Azja', 'Tokio', 35.68, 139.69),
+    'PL': ('Q36', 'Polska', 'Europa', 'Warszawy', 52.23, 21.01),
+    'NZ': ('Q664', 'Nowa Zelandia', 'Oceania', 'Wellington', -41.29, 174.78),
+    'BR': ('Q155', 'Brazylia', 'Ameryka Południowa', 'Brasílii', -15.79, -47.88),
+    'CA': ('Q16', 'Kanada', 'Ameryka Północna', 'Ottawy', 45.42, -75.7),
+    'ZA': ('Q258', 'RPA', 'Afryka', 'Pretorii', -25.75, 28.19),
+    'IT': ('Q38', 'Włochy', 'Europa', 'Rzymu', 41.9, 12.5),
+    'AU': ('Q408', 'Australia', 'Oceania', 'Canberry', -35.28, 149.13),
+    'CL': ('Q298', 'Chile', 'Ameryka Południowa', 'Santiago', -33.45, -70.67),
+}
+KINDS = {'Q34038': 'Wodospad', 'Q8502': 'Góra', 'Q23397': 'Jezioro', 'Q8072': 'Wulkan',
+         'Q23413': 'Zamek', 'Q39715': 'Latarnia morska', 'Q46169': 'Park narodowy',
+         'Q23442': 'Wyspa', 'Q35509': 'Jaskinia', 'Q35666': 'Lodowiec'}
+
+
+# Coarse pilot windows reject geographic outliers, not border disputes.
+WINDOWS = {
+    'IS': (63, 67, -25, -13), 'JP': (24, 46, 122, 146), 'PL': (49, 55, 14, 24.2),
+    'NZ': (-48, -34, 166, 179), 'BR': (-34, 5.4, -74, -34), 'CA': (41, 84, -141, -52),
+    'ZA': (-35, -22, 16, 33), 'IT': (35, 47.2, 6, 19), 'AU': (-44, -10, 112, 154),
+    'CL': (-56, -17, -76, -66),
+}
+
+
+def in_area(point, code):
+    south, north, west, east = WINDOWS[code]
+    return south <= point['lat'] <= north and west <= point['lon'] <= east
+
+
+def measurements(records):
+    # Only use preferred or normal statements with explicit units.
+    ids = ' '.join('wd:'+p['id'] for p in records)
+    query = """SELECT ?place ?elevation ?height ?area WHERE {
+ VALUES ?place { %s }
+ OPTIONAL { ?place p:P2044 ?s . ?s a wikibase:BestRank; psv:P2044 ?e .
+            ?e wikibase:quantityUnit wd:Q11573; wikibase:quantityAmount ?elevation }
+ OPTIONAL { ?place p:P2048 ?t . ?t a wikibase:BestRank; psv:P2048 ?h .
+            ?h wikibase:quantityUnit wd:Q11573; wikibase:quantityAmount ?height }
+ OPTIONAL { ?place p:P2046 ?v . ?v a wikibase:BestRank; psv:P2046 ?a .
+            ?a wikibase:quantityUnit wd:Q712226; wikibase:quantityAmount ?area }
+}""" % ids
+    url = 'https://query.wikidata.org/sparql?' + urlencode(dict(format='json', query=query))
+    values = defaultdict(lambda: defaultdict(set))
+    for row in json.loads(fetch(url))['results']['bindings']:
+        qid = row.pop('place')['value'].split('/')[-1]
+        for field, cell in row.items():
+            values[qid][field].add(float(cell['value']))
+    return {p['id']: {k: min(v) for k,v in values[p['id']].items() if len(v)==1} for p in records}
+
+
+def enrich(records, code):
+    path = CACHE / (code+'-facts.json')
+    facts = json.loads(path.read_text(encoding='utf8')) if path.exists() else {}
+    new = [r for r in records if r['id'] not in facts]
+    for i in range(0, len(new), 30):
+        facts.update(measurements(new[i:i+30]))
+        save(path, facts)
+    for place in records:
+        data = facts[place['id']]
+        kind = place['kind']
+        if kind in ('Góra','Wulkan') and 0 < data.get('elevation', 0) < 9000:
+            place['text'] += f" Szczyt sięga {round(data['elevation'])} m n.p.m."
+        elif kind in ('Wodospad','Latarnia morska') and 1 <= data.get('height', 0) <= 1000:
+            place['text'] += f" Wysokość wynosi {round(data['height'])} m."
+        elif kind in ('Wyspa','Jezioro','Lodowiec','Park narodowy') and 0.1 <= data.get('area', 0) < 1_000_000:
+            area = str(round(data['area'])) if data['area']>=10 else f"{data['area']:.1f}".replace('.', ',')
+            place['text'] += f' Powierzchnia to około {area} km².'
+
+
+def save(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_suffix('.tmp')
+    temp.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf8')
+    temp.replace(path)
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None
+
+
+opener = build_opener(NoRedirect)
+last_request = 0
+
+
+def fetch(url, mime='application/json'):
+    global last_request
+    for attempt in range(3):
+        time.sleep(max(0, last_request + 1 - time.monotonic()))
+        last_request = time.monotonic()
+        req = Request(url, headers={'User-Agent': 'SkyHunters/0.1 (https://devince.dev/contact; photo atlas pilot)'})
+        try:
+            with opener.open(req, timeout=40) as res:
+                if res.headers.get_content_type() not in (mime, 'application/sparql-results+json' if mime=='application/json' else mime):
+                    raise ValueError('Unexpected response type')
+                data = res.read(8000001)
+                if len(data) > 8000000:
+                    raise ValueError('Response too large')
+                return data
+        except HTTPError as exc:
+            if exc.code not in (429, 502, 503, 504) or attempt == 2:
+                raise
+            delay = exc.headers.get('Retry-After', '')
+            time.sleep(int(delay) if delay.isdigit() else 10 * (attempt+1))
+        except (URLError, TimeoutError):
+            if attempt == 2:
+                raise
+            time.sleep(3 * (attempt+1))
+
+
+def candidates(code):
+    path = CACHE / (code+'.json')
+    if path.exists():
+        return json.loads(path.read_text(encoding='utf8'))
+    query = """SELECT ?place ?placeLabel ?image ?coord ?type ?links ?description WHERE {
+ { SELECT ?place ?image ?coord ?type ?links WHERE {
+ VALUES ?type {%s}
+ ?place wdt:P17 wd:%s; wdt:P31 ?type; wdt:P625 ?coord; wdt:P18 ?image; wikibase:sitelinks ?links.
+ FILTER(?links>=2)
+ } ORDER BY DESC(?links) LIMIT 240 }
+ OPTIONAL { ?place schema:description ?description FILTER(LANG(?description)="pl") }
+ SERVICE wikibase:label { bd:serviceParam wikibase:language "pl,en". }
+}""" % (' '.join('wd:'+k for k in KINDS), COUNTRIES[code][0])
+    url = 'https://query.wikidata.org/sparql?' + urlencode(dict(format='json', query=query))
+    results = json.loads(fetch(url))['results']['bindings']
+    rows = [{k: v['value'] for k, v in row.items()} for row in results]
+    if not rows:
+        raise ValueError('No candidates for '+code)
+    save(path, rows)
+    return rows
+
+
+def commons(rows):
+    titles = sorted({unquote(r['image'].split('/')[-1]).replace('_', ' ') for r in rows})
+    return image_info(titles)
+
+
+def image_info(titles):
+    pages = {}
+    for i in range(0, len(titles), 40):
+        names = titles[i:i+40]
+        args = dict(format='json', action='query', prop='imageinfo',
+                    titles='|'.join('File:'+t for t in names), iiurlwidth=1280,
+                    iiprop='url|size|sha1|mime|extmetadata',
+                    iiextmetadatafilter='Artist|Attribution|LicenseShortName|LicenseUrl|Restrictions')
+        url = 'https://commons.wikimedia.org/w/api.php?' + urlencode(args)
+        response = json.loads(fetch(url))
+        for page in response['query']['pages'].values():
+            if 'imageinfo' in page:
+                pages[page['title'][5:]] = page['imageinfo'][0]
+    return pages
+
+
+class PlainText(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+
+    def handle_data(self, text):
+        self.parts.append(text)
+
+
+def plain(html):
+    parser = PlainText()
+    parser.feed(html)
+    parser.close()
+    return ' '.join(' '.join(parser.parts).split())
+
+
+def credit(info):
+    meta = info.get('extmetadata', {})
+
+    def field(key):
+        return plain(meta.get(key, {}).get('value', ''))
+
+    author = field('Attribution') or field('Artist')
+    author = author.removesuffix(' This file was uploaded with Commonist .')
+    if not author or len(author) > 160 or field('Restrictions') or re.search('unknown|anonymous|assumed|machine-readable|@', author, re.I):
+        return
+    license_name = field('LicenseShortName')
+    if license_name == 'CC0':
+        path = 'publicdomain/zero/1.0'
+    elif re.fullmatch(r'CC BY(-SA)? (2\.0|2\.5|3\.0|4\.0)', license_name):
+        path = 'licenses/'+license_name[3:].lower().replace(' ', '/')
+    else:
+        return
+    if not re.fullmatch(r'https?://creativecommons\.org/'+re.escape(path)+r'/?(?:deed\.[a-z-]+)?', field('LicenseUrl')):
+        return
+    return dict(author=author, license=license_name, licensePath=path)
+
+
+def locate(row):
+    coord = re.fullmatch(r'Point\((-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)\)', row['coord'])
+    if coord:
+        lon, lat = map(float, coord.groups())
+        if -85 <= lat <= 85 and -180 <= lon <= 180 and (lat or lon):
+            return dict(lat=round(lat, 6), lon=round(lon, 6))
+
+
+def describe(row, kind, point, country):
+    _, _, _, city, lat, lon = country
+    a, b, diff = map(math.radians, [lat, point['lat'], point['lon']-lon])
+    distance = round(6371 * math.acos(min(1, max(-1, math.sin(a)*math.sin(b) +
+                                                math.cos(a)*math.cos(b)*math.cos(diff)))))
+    bearing = math.atan2(math.sin(diff)*math.cos(b), math.cos(a)*math.sin(b) -
+                         math.sin(a)*math.cos(b)*math.cos(diff))
+    directions = ['północ', 'północny wschód', 'wschód', 'południowy wschód',
+                  'południe', 'południowy zachód', 'zachód', 'północny zachód']
+    direction = directions[round(bearing * 4 / math.pi) % 8]
+    fact = row.get('description', '').strip().rstrip('.')
+    if not 10 <= len(fact) <= 180:
+        fact = kind
+    fact = fact[:1].upper() + fact[1:]
+    return f'{fact}, około {distance} km na {direction} od {city} w linii prostej.' if distance else fact+'.'
+
+
+def shortlist(code):
+    country = COUNTRIES[code]
+    rows = candidates(code)
+    path = CACHE / (code+'-commons.json')
+    if not path.exists():
+        save(path, commons(rows))
+    pages = json.loads(path.read_text(encoding='utf8'))
+    pool = defaultdict(list)
+    excluded = Counter()
+    seen = set()
+    for row in sorted(rows, key=lambda x: -int(x['links'])):
+        qid = row['place'].split('/')[-1]
+        name = row['placeLabel']
+        kind = KINDS[row['type'].split('/')[-1]]
+        file = unquote(row['image'].split('/')[-1]).replace('_', ' ')
+        point = locate(row)
+        if not point or not in_area(point, code) or not re.fullmatch('Q[1-9][0-9]+', qid) or name == qid or len(name)>52:
+            excluded['location_or_label'] += 1
+            continue
+        if qid in REVIEW['exclude']:
+            excluded['editorial'] += 1
+            continue
+        if qid in seen or name in ('Ślęża','Kirkjufell','Fudżi','Mount Fuji'):
+            excluded['duplicate'] += 1
+            continue
+        info = pages.get(file, {})
+        if (info.get('mime') != 'image/jpeg' or info['width'] < 1600 or info['height'] <= 0 or
+                not 1.08 <= info['width']/info['height'] <= 2.8 or not info.get('thumburl')):
+            excluded['format_or_size'] += 1
+            continue
+        attribution = credit(info)
+        if not attribution:
+            excluded['rights_review'] += 1
+            continue
+        seen.add(qid)
+        place = dict(id=qid, name=name, country=country[1], continent=country[2],
+                     kind=kind, point=point, text=describe(row, kind, point, country),
+                     photo=dict(file=file, sha1=info['sha1'], **attribution))
+        pool[kind].append((place, info))
+    # Round-robin categories, with popular subjects first within each one.
+    ranked = [pair for i in range(len(rows)) for group in pool.values() for pair in group[i:i+1]]
+    ranked.sort(key=lambda pair: pair[0]['id'] not in REVIEW['featured'])
+    print(code, len(rows), 'rows,', len(ranked), 'eligible, exclusions', dict(excluded), flush=True)
+    return ranked, excluded
+
+
+def photo(info):
+    digest = info['sha1']
+    if not re.fullmatch('[a-f0-9]{40}', digest):
+        raise ValueError('Invalid source fingerprint')
+    src = info['thumburl']
+    url = urlsplit(src)
+    if (url.scheme != 'https' or url.netloc not in ('upload.wikimedia.org','thumb.wikimedia.org')
+            or not url.path.startswith('/wikipedia/commons/thumb/')):
+        raise ValueError('Untrusted image source')
+    target = OUT / (digest+'.webp')
+    thumb = OUT / (digest+'-sm.webp')
+    if target.is_file() and thumb.is_file():
+        try:
+            for path, width in [(target, 1280), (thumb, 420)]:
+                with Image.open(path, formats=['WEBP']) as cached:
+                    if cached.width > width or cached.height > width:
+                        raise ValueError('Invalid cached dimensions')
+                    cached.load()
+            return
+        except (OSError, ValueError):
+            pass  # Rebuild a corrupt pair from its source.
+    data = fetch(src, 'image/jpeg')
+    with Image.open(BytesIO(data), formats=['JPEG']) as raw:
+        if not (950 <= raw.width <= 3200 and 370 <= raw.height <= raw.width):
+            raise ValueError('Invalid thumbnail dimensions')
+        image = ImageOps.exif_transpose(raw).convert('RGB')
+        image.info.clear()
+        for dest, size, quality in [(target, (1280, 1200), 83), (thumb, (420, 400), 76)]:
+            image.thumbnail(size, Image.Resampling.LANCZOS)
+            tmp = dest.with_suffix('.tmp')
+            image.save(tmp, 'WEBP', quality=quality)
+            tmp.replace(dest)
+
+
+def batch(code, limit, used):
+    OUT.mkdir(parents=True, exist_ok=True)
+    ranked, excluded = shortlist(code)
+    records = []
+    for place, info in ranked:
+        if len(records) >= limit:
+            break
+        if info['sha1'] in used or place['id'] in used:
+            excluded['duplicate'] += 1
+            continue
+        try:
+            photo(info)
+        except (OSError, ValueError) as exc:
+            if isinstance(exc, HTTPError) and exc.code == 429:
+                raise
+            print(code, place['id'], str(exc)[:100], flush=True)
+            excluded['download'] += 1
+            continue
+        records.append(place)
+        used.update([info['sha1'], place['id']])
+        if len(records)%10 == 0:
+            print(code, len(records), 'photos', flush=True)
+    enrich(records, code)
+    save(WORK / (code+'-batch.json'), dict(places=records, excluded=excluded))
+    return records
+
+
+if __name__ == '__main__':
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--country', choices=COUNTRIES)
+    cli.add_argument('--limit', type=int, default=30)
+    args = cli.parse_args()
+    if not 1 <= args.limit <= 100:
+        cli.error('Choose 1 to 100 places per country')
+    used = set()
+    all_places = []
+    codes = [args.country] if args.country else list(COUNTRIES)
+    for code in codes:
+        try:
+            all_places.extend(batch(code, args.limit, used))
+        except (OSError, ValueError, KeyError) as exc:
+            raise SystemExit(f'{code} failed: {exc}') from exc
+    if len(all_places) != len(codes)*args.limit:
+        raise SystemExit('Incomplete batch. Check the per-country reports and retry.')
+    # Alternate countries so the first screen already spans the world.
+    groups = [[p for p in all_places if p['country']==COUNTRIES[code][1]] for code in codes]
+    save(OUT / 'index.json', [p for row in zip(*groups) for p in row])
+    print(len(all_places), 'places staged at', OUT)

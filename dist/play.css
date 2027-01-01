@@ -201,3 +201,11 @@ dialog.atlasDialog{width:min(575px,94vw);padding:0}
  .authors figure img{aspect-ratio:2}
  .authorStory p{font-size:15px}
 }
+
+.placeCard .atlasPhoto img{visibility:visible;height:100%;object-fit:cover}
+.placeCard .atlasCaption strong{font-size:clamp(20px,1.9vw,32px);line-height:1.13;overflow-wrap:anywhere}
+.placeCard .atlasCaption{max-width:88%}
+.placeImage{display:block;width:100%;max-height:48dvh;object-fit:contain;background:#05080e}
+.atlasBrief :is(h2,.photoCredit){overflow-wrap:anywhere}
+.atlasBrief a.textlink{color:var(--yellow);text-decoration:underline;text-underline-offset:3px}
+#moreViews{margin:0 auto 22px;display:flex}

@@ -1,6 +1,6 @@
 # Co rozwijać dalej
 
-[Stan obecny](STAN.md) · [Testy](TESTY.md) · [Plan gry](../dist/plan.html)
+[World Atlas roadmap](WORLD-ATLAS.md) · [Stan obecny](STAN.md) · [Testy](TESTY.md) · [Plan gry](../dist/plan.html)
 
 Proponowana kolejność zakłada małe wydania. Każdy punkt można ocenić oddzielnie. Poniższe funkcje i mierniki są planem.
 

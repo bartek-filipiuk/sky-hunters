@@ -25,8 +25,8 @@ function destroyMap(){if(leaflet){leaflet.remove();leaflet=null}}
 // Keep geographic groups stable while panning. A projected grid limits comparisons to nearby pins.
 function cameraGroups(level){
  const groups=[],cells=new Map();
- for(const frame of atlas){
-  const camera=atlasCamera(frame);
+ for(const frame of atlasItems){
+  const camera=atlasPoint(frame);
   if(!camera)continue;
   const p=L.CRS.EPSG3857.latLngToPoint(L.latLng(coords(camera)),level);
   const x=Math.floor(p.x/56),y=Math.floor(p.y/56);
@@ -55,9 +55,9 @@ function cameraGroups(level){
 function mapPlaces(){
  const bounds=leaflet.getBounds();
  const visible=point=>point&&bounds.contains(coords(point));
- const rows=atlas.map((a,i)=>visible(atlasCamera(a))?`<button data-act="frame" data-index="${i}"><img loading="lazy" src="${atlasSource(a).url}" alt=""><span><strong>${a.name}</strong><small>${a.station}</small></span>${icon('Camera')}</button>`:'').join('');
+ const rows=atlasItems.map((a,i)=>visible(atlasPoint(a))?`<button data-act="frame" data-index="${i}"><img loading="lazy" src="${atlasSource(a).url}" alt=""><span><strong>${safe(a.name)}</strong><small>${safe(a.kind||a.station)}</small></span>${icon(a.photo?'MapPin':'Camera')}</button>`:'').join('');
  const sites=missions.map(n=>`<button data-act="fromlist" data-index="${n.i}"><img loading="lazy" src="assets/${n.id}.webp" alt=""><span><strong>${n.name}</strong><small>${n.country}</small></span>${icon(n.icon)}</button>`).join('');
- modal(`${rows?'<h2>Kadry w widoku</h2><div class="worldlist">'+rows+'</div>':''}<h2>Wszystkie misje</h2><div class="worldlist">${sites}</div>`)
+ modal(`${rows?'<h2>Widoki w okolicy</h2><div class="worldlist">'+rows+'</div>':''}<h2>Wszystkie misje</h2><div class="worldlist">${sites}</div>`)
 }
 function mountMap(el,overview,savePick,entry,start){
  const map=L.map(el,{zoomControl:false,worldCopyJump:true,minZoom:2,maxZoom:19,attributionControl:true,zoomSnap:0,scrollWheelZoom:false,touchZoom:false,keyboard:false,doubleClickZoom:false,zoomAnimation:false,fadeAnimation:true});
@@ -149,7 +149,7 @@ function mountMap(el,overview,savePick,entry,start){
      const pin=setPin(point,html,style,38,label);
      group.addLayer(pin);
      pin.getElement().setAttribute('aria-label',label);
-     pin.bindTooltip(label,{direction:'top',offset:[0,-20]});
+     pin.bindTooltip(safe(label),{direction:'top',offset:[0,-20]});
      pin.on('click',click)
     }
     for(const m of missions){
@@ -159,9 +159,9 @@ function mountMap(el,overview,savePick,entry,start){
     }
     for(const g of cameraGroups(level)){
      const a=g.frames[0],count=g.frames.length;
-     if(count===1)add(g,icon('Camera'),'atlasPin','Atlas · '+a.station,()=>previewFrame(a));
+     if(count===1)add(g,icon(a.photo?'MapPin':'Camera'),'atlasPin','Atlas · '+(a.photo?a.name:a.station),()=>previewFrame(a));
      else{
-      const label=(level<5?g.name:'Atlas')+' · kadry: '+count;
+      const label=(level<5?g.name:'Atlas')+' · widoki: '+count;
       add(g,count,'atlasPin photoCluster',label,()=>travel.expand(g.bounds))
      }
     }
@@ -169,6 +169,9 @@ function mountMap(el,overview,savePick,entry,start){
    spread(group.getLayers(),45)
   }
   locationsOnMap();map.on('zoom moveend',locationsOnMap);
+  if(atlasItems.length===atlas.length)atlasReady.then(()=>{
+   if(map===leaflet&&atlasItems.length>atlas.length){level=null;locationsOnMap()}
+  });
  }else{
   const area=terrain(),views=area.views,m=chosen();
   if(m.area){

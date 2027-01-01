@@ -123,11 +123,52 @@ const atlas=[
    ridge:[[0,452],[66,448],[174,430],[226,422],[368,408],[438,400],[460,402],[648,400],[822,418],[960,390]]}}
 ];
 
+// Keep photographic practice indices stable. Places never enter the scoring model.
+const atlasItems=atlas.slice();
+function validPlace(p){
+ const text=v=>typeof v==='string'&&v.trim().length>0&&v.length<=350;
+ return text(p?.id)&&/^Q[1-9]\d{0,14}$/.test(p.id)&&
+  [p.name,p.country,p.continent,p.kind,p.text,p.photo?.author,p.photo?.file,p.photo?.license].every(text)&&
+  text(p.photo.sha1)&&/^[a-f0-9]{40}$/.test(p.photo.sha1)&&text(p.photo.licensePath)&&
+  /^(?:publicdomain\/zero\/1\.0|licenses\/by(?:-sa)?\/(?:2\.0|2\.5|3\.0|4\.0))$/.test(p.photo.licensePath)&&
+  p.photo.license===(p.photo.licensePath==='publicdomain/zero/1.0'?'CC0':'CC '+p.photo.licensePath.slice(9).replace('/',' ').toUpperCase())&&
+  Number.isFinite(p.point?.lat)&&Math.abs(p.point.lat)<=85&&Number.isFinite(p.point.lon)&&Math.abs(p.point.lon)<=180
+}
+async function loadPlaces(){
+ try{
+  const response=await fetch('places/index.json',{signal:AbortSignal.timeout(6000)});
+  if(!response.ok)throw Error();
+  const rows=await response.json(),seen=new Set();
+  if(!Array.isArray(rows)||rows.length>1000)throw Error();
+  for(const p of rows){
+   if(!validPlace(p)||seen.has(p.id))continue;
+   seen.add(p.id);
+   const {id,name,country,continent,kind,text,point,photo}=p;
+   atlasItems.push({id,name,country,continent,kind,text,point,photo})
+  }
+ }catch{console.warn('Place catalogue unavailable. Using built-in frames.')}
+}
+function atlasPoint(a){return a.point||atlasCamera(a)}
+function placePreview(a){
+ const {file,author,license,licensePath}=a.photo;
+ const source='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file);
+ modal(`<img class="placeImage" src="places/${a.photo.sha1}.webp" alt="${safe(a.name)}">
+ <div class="atlasBrief"><h2>${safe(a.name)}</h2>
+ <strong>${safe(a.country)} · ${safe(a.kind)}</strong>
+ <p>${safe(a.text)}</p>
+ <div class="atlasLinks">${actionButton('atlasMap','MapPin','Pokaż miejsce na mapie','textlink',indexAttr(atlasItems.indexOf(a)))}
+ <a class="textlink" target="_blank" rel="noopener" href="https://www.wikidata.org/wiki/${a.id}">Wikidata</a></div>
+ <small class="photoCredit">Fot. ${safe(author)} · <a target="_blank" rel="noopener" href="${source}">Wikimedia Commons · ${safe(file)}</a>
+ · <a target="_blank" rel="noopener" href="https://creativecommons.org/${licensePath}/">${safe(license)}</a> · WebP po zmianie rozmiaru na podanej licencji · <a target="_blank" rel="noopener" href="https://devince.dev/contact">Zgłoś błąd</a></small></div>`,'atlasDialog');
+ by('dialog').querySelector('.placeImage').onerror=e=>e.target.alt='Zdjęcie niedostępne'
+}
+
 function atlasCamera(a){
  const point=a.panorama?localPhotos[a.id][0]:a.camera;
  if(Number.isFinite(point?.lat)&&Number.isFinite(point.lon))return point
 }
 function atlasSource(a){
+ if(a.photo)return {url:'places/'+a.photo.sha1+'-sm.webp'};
  if(a.panorama){
   const pic=localPhotos[a.id][0];
   return {...pic,url:'assets/real/'+pic.src,credit:ground.byline(pic)}
@@ -154,39 +195,60 @@ function frameImage(img,a){
  img.style.visibility='visible';
  return true
 }
+function atlasCard(a,i){
+ const photo=a.photo;
+ const image=photo?`<span class="atlasPhoto"><img loading="lazy" decoding="async" src="${atlasSource(a).url}" alt=""></span>`:atlasImage(a);
+ const label=photo?a.kind:a.line;
+ const symbol=photo?'MapPin':events[a.type][0];
+ return `<button data-act="frame" data-index="${i}" class="atlasCard${photo?' placeCard':''}">
+ ${image}<span class="atlasCaption"><small>${safe(a.country)} · ${safe(a.region||a.continent)}</small><strong>${safe(a.name)}</strong>
+ <span>${icon(symbol)}${safe(label)}</span></span>${a.panorama?'<b>360°</b>':''}</button>`
+}
 function showAtlas(el){
  sendUmami('atlas');
- const continents=[...new Set(atlas.map(a=>a.continent))];
+ const continents=[...new Set(atlasItems.map(a=>a.continent))];
+ const places=atlasItems.length>atlas.length;
  el.innerHTML=`<div class="shelftitle"><div><h2>Atlas widoków</h2><p>Oglądaj zdjęcia i panoramy 360° bez limitu czasu. W wizjerze możesz fotografować symulowane zjawiska poza rankingiem.</p></div>
  ${actionButton('home','X','','round','aria-label="Zamknij atlas"')}</div>
- <div class="atlasFilters"><select id="continent" aria-label="Kontynent"><option value="">Wszystkie kontynenty</option>${continents.map(c=>'<option>'+c+'</option>').join('')}</select>
+ <div class="atlasFilters"><select id="continent" aria-label="Kontynent"><option value="">Wszystkie kontynenty</option>${continents.map(c=>'<option>'+safe(c)+'</option>').join('')}</select>
+ ${places?'<select id="atlasMode" aria-label="Rodzaj widoku"><option value="">Wszystkie widoki</option><option value="place">Zwiedzanie</option><option value="frame">Ćwiczenia fotograficzne</option></select>':''}
  <input id="placeSearch" type="search" aria-label="Szukaj miejsca" placeholder="Kraj, region lub miejsce" maxlength="80">
  <span id="placeCount" role="status"></span></div>
- <div class="atlasGrid">${atlas.map((a,i)=>`<button data-act="frame" data-index="${i}" class="atlasCard">
- ${atlasImage(a)}<span class="atlasCaption"><small>${a.country} · ${a.region}</small><strong>${a.name}</strong>
- <span>${icon(events[a.type][0])}${a.line}</span></span>${a.panorama?'<b>360°</b>':''}</button>`).join('')}</div>
- <a class="textlink" href="photos.txt" target="_blank" rel="noopener">Autorzy zdjęć i licencje</a>`;
- const cards=el.querySelectorAll('.atlasCard');
- cards.forEach((card,i)=>{
-  const img=card.querySelector('img');
-  img.onload=()=>frameImage(img,atlas[i]);
-  img.onerror=()=>card.querySelector('small').textContent='Zdjęcie niedostępne';
-  if(img.complete)img.onload()
- });
+ <div class="atlasGrid"></div>
+ <button class="secondary" id="moreViews" hidden>Pokaż więcej widoków</button>
+ <a class="textlink" href="photos.txt" target="_blank" rel="noopener">Autorzy zdjęć i licencje</a>
+ ${places?'<a class="textlink" href="places/credits.txt" target="_blank" rel="noopener">Źródła zdjęć miejsc</a>':''}`;
+ const grid=el.querySelector('.atlasGrid'),more=by('moreViews');
  const normalize=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ł','l').replaceAll('æ','ae');
- function filter(){
-  const q=normalize(by('placeSearch').value.trim()),c=by('continent').value;
-  let count=0;
-  cards.forEach((card,i)=>{
-   const a=atlas[i];
-   card.hidden=!!(c&&c!==a.continent)||!normalize([a.country,a.region,a.name,a.station,a.subjectCountry,a.line].join(' ')).includes(q);
-   if(!card.hidden)count++
+ const items=atlasItems.map((a,i)=>({a,i,order:a.photo?i-atlas.length:i*2,
+  terms:normalize([a.country,a.region,a.name,a.station,a.subjectCountry,a.line,a.kind].join(' '))}));
+ items.sort((a,b)=>a.order-b.order);
+ let results;
+ function append(){
+  const batch=results.splice(0,36);
+  const old=grid.childElementCount;
+  grid.insertAdjacentHTML('beforeend',batch.map(({a,i})=>atlasCard(a,i)).join(''));
+  batch.forEach(({a},i)=>{
+   const card=grid.children[old+i],img=card.querySelector('img');
+   if(!a.photo)img.onload=()=>frameImage(img,a);
+   img.onerror=()=>card.querySelector('small').textContent='Zdjęcie niedostępne';
+   if(img.complete&&img.naturalWidth)img.onload?.()
   });
-  by('placeCount').textContent=count?'Widoki · '+count:'Brak wyników. Zmień filtr.'
+  more.hidden=!results.length;
+  if(old)grid.children[old].focus()
  }
+ function filter(){
+  const q=normalize(by('placeSearch').value.trim()),c=by('continent').value,mode=by('atlasMode')?.value;
+  results=items.filter(({a,terms})=>(!mode||mode===(a.photo?'place':'frame'))&&(!c||c===a.continent)&&terms.includes(q));
+  by('placeCount').textContent=results.length?'Widoki · '+results.length:'Brak wyników. Zmień filtr.';
+  grid.replaceChildren();append()
+ }
+ more.onclick=append;
+ if(places)by('atlasMode').onchange=filter;
  by('placeSearch').oninput=by('continent').onchange=filter;filter()
 }
 async function previewFrame(a){
+ if(a.photo)return placePreview(a);
  const src=atlasSource(a);
  const pin=atlasCamera(a)?actionButton('atlasMap','MapPin','Pozycja aparatu','textlink',indexAttr(atlas.indexOf(a))):'';
  modal(`${atlasImage(a)}<div class="atlasBrief"><div class="eyebrow">${icon(events[a.type][0])} ${a.region} · ${a.country}</div>

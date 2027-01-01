@@ -513,10 +513,19 @@ with sync_playwright() as pw:
     assert not page.locator('[data-act=share]:visible').count()
     print('Editor photo, JSON export, invalid import and unranked custom round OK')
     page.goto(url+'?test=atlas#atlas=__proto__')
+    page.locator('#placeSearch').wait_for()
+    if page.locator('#atlasMode').count():
+        page.select_option('#atlasMode','place')
+        page.locator('.placeCard img').first.evaluate('img=>img.decode()')
+        if page.locator('#moreViews').is_visible():
+            page.locator('#moreViews').click()
+            assert page.locator('.placeCard').count()>36
+        page.select_option('#atlasMode','frame')
+    expect(page.locator('.atlasCard img')).to_have_count(30)
     page.locator('.atlasCard img').evaluate_all('''async images=>{
       for(const img of images){
         img.scrollIntoView({block:'center',behavior:'instant'})
-        await img.decode()
+        try{await img.decode()}catch(e){throw Error(img.src+" "+e)}
       }
     }''')
     page.locator('#placeSearch').fill('Polska')
@@ -577,5 +586,29 @@ with sync_playwright() as pw:
     click(page,'home')
     assert page.evaluate("!draft&&scene==='explore'&&!game")
     print('Atlas search, real drag, single start, score isolation, replay, timeout and 360 return OK')
+    place = dict(id='Q987654321', country='Polska', continent='Europa', kind='Jezioro',
+                 name='Test <img src=x>', text='Opis', point=dict(lat=53, lon=19),
+                 photo=dict(file='Lake.jpg', sha1='a'*40, author='A <b>B</b>',
+                            license='CC BY 4.0', licensePath='licenses/by/4.0'))
+    rows = [place, place, None, dict(place, id='../data'),
+            dict(place, id='Q123', photo=dict(place['photo'], license='CC0')),
+            dict(place, id='Q124', photo=dict(place['photo'], sha1='../secret'))]
+    page.route('**/places/index.json', lambda r: r.fulfill(json=rows))
+    page.route('**/places/*.webp', lambda r: r.fulfill(path=Path(__file__).resolve().parents[1]/'dist/assets/sleza.webp'))
+    page.goto(url+'?test=place#atlas=Q987654321')
+    expect(page.locator('.atlasBrief h2')).to_have_text(place['name'])
+    assert not page.locator('.atlasBrief :is(b,img), [data-act=atlasStart]').count()
+    assert page.evaluate("atlasItems.length===atlas.length+1 && !atlasCamera(atlasItems.at(-1))")
+    click(page,'atlasMap')
+    pin = page.locator('.atlasPin[title*="Test"]')
+    pin.wait_for()
+    assert page.evaluate('leaflet.getCenter().distanceTo([53,19])<10')
+    pin.click()
+    expect(page.locator('.atlasBrief h2')).to_have_text(place['name'])
+    page.route('**/places/index.json', lambda r: r.fulfill(status=503))
+    page.goto(url+'?test=offline#atlas')
+    page.locator('.atlasCard').first.wait_for()
+    assert page.evaluate('atlasItems.length===atlas.length')
+    print('Place validation, attribution, map pin, deep link and catalogue failure fallback OK')
     assert not errors, errors
     browser.close()

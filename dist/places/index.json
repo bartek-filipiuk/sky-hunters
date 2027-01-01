@@ -1,0 +1,1902 @@
+[
+ {
+  "id": "Q38519",
+  "name": "Gullfoss",
+  "country": "Islandia",
+  "continent": "Europa",
+  "kind": "Wodospad",
+  "point": {
+   "lat": 64.326111,
+   "lon": -20.121111
+  },
+  "text": "Spójrz na linię wody po lewej. Rzeka skręca na skalnym progu i znika w wąskiej szczelinie między zielonymi zboczami.",
+  "photo": {
+   "file": "GullfossOverview.jpg",
+   "sha1": "9ebc304f2b66b28bf8bf3e1399b83a6734d5173c",
+   "author": "Andreas Tille",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q37580",
+  "name": "Kegon",
+  "country": "Japonia",
+  "continent": "Azja",
+  "kind": "Wodospad",
+  "point": {
+   "lat": 36.737889,
+   "lon": 139.502
+  },
+  "text": "Główny strumień spada z wysokiej skalnej półki w Nikkō. Po obu stronach widać znacznie cieńsze nitki wody.",
+  "photo": {
+   "file": "Kegon Taki.jpg",
+   "sha1": "5b3d93e2f76a3a55be036132b44e040bd0f68fac",
+   "author": "Jordy Meow",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q71279",
+  "name": "Zamek w Malborku",
+  "country": "Polska",
+  "continent": "Europa",
+  "kind": "Zamek",
+  "point": {
+   "lat": 54.039722,
+   "lon": 19.027778
+  },
+  "text": "Popatrz na zamek od strony Nogatu. Nad ciągłą linią ceglanego muru dachy piętrzą się aż do najwyższej wieży.",
+  "photo": {
+   "file": "Panorama of Malbork Castle, part 4.jpg",
+   "sha1": "761072a35b06796ba9aa8353658e405697233b8e",
+   "author": "DerHexer ; derivate work: Carschten",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q1194022",
+  "name": "Tekapo",
+  "country": "Nowa Zelandia",
+  "continent": "Oceania",
+  "kind": "Jezioro",
+  "point": {
+   "lat": -43.9,
+   "lon": 170.525
+  },
+  "text": "Turkusowa zatoka zwęża się między dwoma brzegami. W głębi kadru błękit wody spotyka się z łańcuchem ośnieżonych gór.",
+  "photo": {
+   "file": "LakeTekapoNov242024 01.jpg",
+   "sha1": "77b56e5d285a78a5ad9f6d8ae7b22db8f5d80ba9",
+   "author": "Hagai Agmon-Snir حچاي اچمون-سنير חגי אגמון-שניר",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q2608119",
+  "name": "Wodospad Caracol",
+  "country": "Brazylia",
+  "continent": "Ameryka Południowa",
+  "kind": "Wodospad",
+  "point": {
+   "lat": -29.311186,
+   "lon": -50.854444
+  },
+  "text": "Wśród lasu niedaleko Canela otwiera się skalny uskok. Jasny strumień spada z jego krawędzi wprost w gęstą zieleń.",
+  "photo": {
+   "file": "Caracol falls (2 April 2008).jpg",
+   "sha1": "5fb227a847f4755c756231102e91426e328fd73f",
+   "author": "Tiago Fioreze",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q828404",
+  "name": "Park Narodowy Yoho",
+  "country": "Kanada",
+  "continent": "Ameryka Północna",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": 51.3953,
+   "lon": -116.487
+  },
+  "text": "W Emerald Lake odbijają się strome ściany gór i ciemne świerki. Poszukaj miejsca, w którym odbicie styka się z brzegiem.",
+  "photo": {
+   "file": "Emerald Lake - Yoho National Park.JPG",
+   "sha1": "2f44b53a47dfbfc68877250e61a1003a6f758ff6",
+   "author": "JZ85",
+   "license": "CC BY 3.0",
+   "licensePath": "licenses/by/3.0"
+  }
+ },
+ {
+  "id": "Q1718867",
+  "name": "Lion's Head",
+  "country": "RPA",
+  "continent": "Afryka",
+  "kind": "Góra",
+  "point": {
+   "lat": -33.934722,
+   "lon": 18.389167
+  },
+  "text": "Z Góry Stołowej szczyt Lion’s Head wygląda jak fala. Biała chmura przewala się przez jego grzbiet, a daleko w dole widać statki.",
+  "photo": {
+   "file": "Lion's Head, South Africa 2011-02-06 16-11-16.jpg",
+   "sha1": "7a2651552daa4f01e739de5e2abf22839f2eba72",
+   "author": "Hansueli Krapf",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q445369",
+  "name": "Lago di Braies",
+  "country": "Włochy",
+  "continent": "Europa",
+  "kind": "Jezioro",
+  "point": {
+   "lat": 46.693611,
+   "lon": 12.085
+  },
+  "text": "Między świerkami otwiera się widok na jezioro w Dolomitach. Jasna skała po drugiej stronie wody odbija się tuż przy brzegu.",
+  "photo": {
+   "file": "Pragser Wildsee Seekofel von Bucht.jpg",
+   "sha1": "90c63d0c1b4a365b25b96b7cd26bbfa00fa395e8",
+   "author": "I, STirol",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q498671",
+  "name": "Jezioro Hillier",
+  "country": "Australia",
+  "continent": "Oceania",
+  "kind": "Jezioro",
+  "point": {
+   "lat": -34.095833,
+   "lon": 123.202778
+  },
+  "text": "Na tym zdjęciu jezioro Hillier ma intensywnie różowy kolor. Od ciemnego błękitu oceanu oddziela je wąski pas drzew.",
+  "photo": {
+   "file": "Lake Hillier 2 Middle Island Recherche Archipelago NR IV-2011.JPG",
+   "sha1": "c7d1fc5fd355ff3e1cc98e83aa3540a6208d1be2",
+   "author": "Aussie Oc",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q255010",
+  "name": "Parinacota",
+  "country": "Chile",
+  "continent": "Ameryka Południowa",
+  "kind": "Wulkan",
+  "point": {
+   "lat": -18.162922,
+   "lon": -69.145775
+  },
+  "text": "W wodzie jeziora Chungará odbija się stożek Parinacoty. Spójrz na pojedyncze kamienie, które przerywają idealną symetrię.",
+  "photo": {
+   "file": "Parinacota.jpg",
+   "sha1": "f685dd20ee99c49ef79d01064c38cedbd77cdc41",
+   "author": "Gerd Breitenbach",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q210280",
+  "name": "Dettifoss",
+  "country": "Islandia",
+  "continent": "Europa",
+  "kind": "Wodospad",
+  "point": {
+   "lat": 65.8143,
+   "lon": -16.384611
+  },
+  "text": "Na krawędzi Dettifoss szara rzeka rozdziela się na setki strug. Najlepiej widać to tam, gdzie woda odcina się od czarnej skały.",
+  "photo": {
+   "file": "Dettifoss Panorama 03.jpg",
+   "sha1": "502ca97e36d64ee9211e6bdf4cab8e4904703657",
+   "author": "Spike",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q242176",
+  "name": "Yakushima",
+  "country": "Japonia",
+  "continent": "Azja",
+  "kind": "Wyspa",
+  "point": {
+   "lat": 30.358611,
+   "lon": 130.528611
+  },
+  "text": "Z pokładu promu wyspa wygląda jak długi, górzysty cień. Wypatrz jej najwyższy punkt na tle jasnego nieba.",
+  "photo": {
+   "file": "Yakushima from Ferry Amami 20121116.jpg",
+   "sha1": "937086d8f65b4c0e93c5d2f28e1b8a7cb96847a7",
+   "author": "tsuda from Tsushima, Aichi, Japan",
+   "license": "CC BY-SA 2.0",
+   "licensePath": "licenses/by-sa/2.0"
+  }
+ },
+ {
+  "id": "Q617511",
+  "name": "Śnieżka",
+  "country": "Polska",
+  "continent": "Europa",
+  "kind": "Góra",
+  "point": {
+   "lat": 50.736111,
+   "lon": 15.740278
+  },
+  "text": "Na zachodnim zboczu Śnieżki ścieżka wije się między płatami kosodrzewiny. Na szczycie widać charakterystyczne dyski obserwatorium.",
+  "photo": {
+   "file": "Śnieżka z zachodu.jpg",
+   "sha1": "4404aaf55e8471ed9cf7b39aa905124254ee8e5f",
+   "author": "I, Derbeth",
+   "license": "CC BY 2.5",
+   "licensePath": "licenses/by/2.5"
+  }
+ },
+ {
+  "id": "Q5059",
+  "name": "Aoraki / Góra Cooka",
+  "country": "Nowa Zelandia",
+  "continent": "Oceania",
+  "kind": "Góra",
+  "point": {
+   "lat": -43.595,
+   "lon": 170.141944
+  },
+  "text": "Z lotu ptaka dobrze widać ostre granie Aoraki. Cień na lewej ścianie wydobywa kształt szczytu z otaczającego go śniegu.",
+  "photo": {
+   "file": "00 0985 Mount Cook - New Zealand Alps.jpg",
+   "sha1": "309231153b22141c7de6131c7653af5bebcdf9d5",
+   "author": "W. Bulach",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q3327565",
+  "name": "Pico do Cabugi",
+  "country": "Brazylia",
+  "continent": "Ameryka Południowa",
+  "kind": "Wulkan",
+  "point": {
+   "lat": -5.706111,
+   "lon": -36.320833
+  },
+  "text": "Nad niskimi wzgórzami wyrasta wyraźny stożek Pico do Cabugi. Wzrok prowadzi do niego łagodna linia stoku po prawej.",
+  "photo": {
+   "file": "Pico-do-Cabugi.jpg",
+   "sha1": "a3af0af665ac7b6e39589bc586092b0c59a0b79c",
+   "author": "Patrick - Patrick",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q503429",
+  "name": "Park Narodowy Jasper",
+  "country": "Kanada",
+  "continent": "Ameryka Północna",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": 52.8,
+   "lon": -117.9
+  },
+  "text": "Z dna doliny widać jęzor lodowca Athabasca. Biały lód zwęża się między dwoma ciemnymi zboczami.",
+  "photo": {
+   "file": "Athabasca Glacier from the valley floor, Jasper National Park, Alberta, Canada.jpg",
+   "sha1": "35940ced6bf8a1c47873fda4a07eea23f81e6deb",
+   "author": "Ethan Sahagun",
+   "license": "CC BY 4.0",
+   "licensePath": "licenses/by/4.0"
+  }
+ },
+ {
+  "id": "Q213360",
+  "name": "Góra Stołowa",
+  "country": "RPA",
+  "continent": "Afryka",
+  "kind": "Góra",
+  "point": {
+   "lat": -33.96216,
+   "lon": 18.41352
+  },
+  "text": "Z plaży Bloubergstrand widać niemal poziomą krawędź Góry Stołowej. Porównaj ją z liniami fal na pierwszym planie.",
+  "photo": {
+   "file": "Table Mountain DanieVDM.jpg",
+   "sha1": "44129d016a786df51413b6c98c674f9538c8b7a0",
+   "author": "Danie van der Merwe from Cape Town, South Africa",
+   "license": "CC BY 2.0",
+   "licensePath": "licenses/by/2.0"
+  }
+ },
+ {
+  "id": "Q524",
+  "name": "Wezuwiusz",
+  "country": "Włochy",
+  "continent": "Europa",
+  "kind": "Wulkan",
+  "point": {
+   "lat": 40.82261,
+   "lon": 14.42919
+  },
+  "text": "Nad zabudowaniami nadmorskiego miasta wyrasta Wezuwiusz. Wypatrz obniżenie między dwoma wyraźnymi wierzchołkami masywu.",
+  "photo": {
+   "file": "Il cratere del Vulcano - panoramio.jpg",
+   "sha1": "e186dc6f902c1e6cdfb3f49881c2102f0bfb080c",
+   "author": "pietro scerrato",
+   "license": "CC BY 3.0",
+   "licensePath": "licenses/by/3.0"
+  }
+ },
+ {
+  "id": "Q210371",
+  "name": "Wyspa Kangura",
+  "country": "Australia",
+  "continent": "Oceania",
+  "kind": "Wyspa",
+  "point": {
+   "lat": -35.8,
+   "lon": 137.3
+  },
+  "text": "Pod rozłożystymi drzewami na Wyspie Kangura pasą się kangury. Ile sylwetek dostrzeżesz wśród suchych traw?",
+  "photo": {
+   "file": "Kangaroo Island kangaroos.jpg",
+   "sha1": "6b84a62fb4262eb0138d5f23a0f87fed2bd04da2",
+   "author": "Paul Asman and Jill Lenoble",
+   "license": "CC BY 2.0",
+   "licensePath": "licenses/by/2.0"
+  }
+ },
+ {
+  "id": "Q901646",
+  "name": "Torres del Paine",
+  "country": "Chile",
+  "continent": "Ameryka Południowa",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": -50.983056,
+   "lon": -72.966389
+  },
+  "text": "Nad zielonymi wzgórzami i Laguna Azul wystają granitowe wieże. Ich ostre wierzchołki wyraźnie odcinają się od śniegu.",
+  "photo": {
+   "file": "Torres del Paine, Laguna Azul 09.jpg",
+   "sha1": "c578a856908af77b287cb053aed617ca82ce6fa1",
+   "author": "LBM1948",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q212051",
+  "name": "Mývatn",
+  "country": "Islandia",
+  "continent": "Europa",
+  "kind": "Jezioro",
+  "point": {
+   "lat": 65.600278,
+   "lon": -16.985
+  },
+  "text": "Na pierwszym planie wyrastają zielone stożki Skútustaðir. Spróbuj wypatrzyć, gdzie kończą się ich zbocza, a zaczyna tafla jeziora.",
+  "photo": {
+   "file": "Myvatn-Skutustathagigar-26-2018-gje.jpg",
+   "sha1": "e6ec4fe49f536c7c3fb4fa61eba4be21492aa56d",
+   "author": "Gerd Eichmann",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q2859566",
+  "name": "Arashiyama",
+  "country": "Japonia",
+  "continent": "Azja",
+  "kind": "Góra",
+  "point": {
+   "lat": 35.009583,
+   "lon": 135.666389
+  },
+  "text": "W Kioto rzeka oddziela punkt obserwacji od zalesionego zbocza. Pozioma linia mostu podkreśla falujący grzbiet Arashiyamy.",
+  "photo": {
+   "file": "Arashiyama (8741759830).jpg",
+   "sha1": "df029bc8110ff74a14bcea782e52d30ffba6453d",
+   "author": "Takeshi Kuboki from Amagasaki, Japan",
+   "license": "CC BY 2.0",
+   "licensePath": "licenses/by/2.0"
+  }
+ },
+ {
+  "id": "Q6870388",
+  "name": "Białowieski Park Narodowy",
+  "country": "Polska",
+  "continent": "Europa",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": 52.766667,
+   "lon": 23.866667
+  },
+  "text": "W białowieskim lesie powalone drzewo tworzy tunel porośnięty mchem. Spójrz przez pusty środek pnia na zieleń w głębi.",
+  "photo": {
+   "file": "Bialowieza National Park in Poland0029.JPG",
+   "sha1": "648ce39351d00870a23db7d2af8413c64ee8701c",
+   "author": "Jacek Karczmarz",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q207284",
+  "name": "Ruapehu",
+  "country": "Nowa Zelandia",
+  "continent": "Oceania",
+  "kind": "Wulkan",
+  "point": {
+   "lat": -39.281667,
+   "lon": 175.568611
+  },
+  "text": "Wulkaniczny masyw Ruapehu wznosi się za pasem zieleni. Śnieg pozostał głównie w zagłębieniach pod granią.",
+  "photo": {
+   "file": "00 1100 Ruapehu volcano.jpg",
+   "sha1": "261c957572e74314e9a2654f10e111f758a49873",
+   "author": "W. Bulach",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q629824",
+  "name": "Ilha do Mel",
+  "country": "Brazylia",
+  "continent": "Ameryka Południowa",
+  "kind": "Wyspa",
+  "point": {
+   "lat": -25.511667,
+   "lon": -48.338889
+  },
+  "text": "Wzdłuż wybrzeża Ilha do Mel ciągną się równoległe grzbiety fal. Dalej piaszczysta plaża znika pod zielonym cyplem.",
+  "photo": {
+   "file": "Ilha do Mel Paranaguá Paraná Brasil.jpg",
+   "sha1": "dde5f3ee5bf059604a44b1b5718285575c2c5c15",
+   "author": "Deyvid Setti e Eloy Olindo Setti",
+   "license": "CC BY 3.0",
+   "licensePath": "licenses/by/3.0"
+  }
+ },
+ {
+  "id": "Q1161258",
+  "name": "Mount Robson",
+  "country": "Kanada",
+  "continent": "Ameryka Północna",
+  "kind": "Góra",
+  "point": {
+   "lat": 53.110556,
+   "lon": -119.156667
+  },
+  "text": "Na ścianie Mount Robson śnieg układa się w wąskie poziome pasy. W dolnej części kadru widać spływający między skałami lód.",
+  "photo": {
+   "file": "Mount Robson 08122005.jpg",
+   "sha1": "be8a90ccc6d315c1b811073f2dfdf6e23809ddd1",
+   "author": "Airj1012 at English Wikipedia",
+   "license": "CC BY 3.0",
+   "licensePath": "licenses/by/3.0"
+  }
+ },
+ {
+  "id": "Q3057783",
+  "name": "Wodospad Mac-Mac",
+  "country": "RPA",
+  "continent": "Afryka",
+  "kind": "Wodospad",
+  "point": {
+   "lat": -25.000278,
+   "lon": 30.816389
+  },
+  "text": "W prowincji Mpumalanga woda spada wąskim pasmem między pionowymi ścianami. Na dole niknie w obłoku jasnej mgły.",
+  "photo": {
+   "file": "Mac-Mac Falls.jpg",
+   "sha1": "771152effd77982ab20de9a6096d76f841457e5a",
+   "author": "A G",
+   "license": "CC BY-SA 2.0",
+   "licensePath": "licenses/by-sa/2.0"
+  }
+ },
+ {
+  "id": "Q165069",
+  "name": "Zamek Miramare",
+  "country": "Włochy",
+  "continent": "Europa",
+  "kind": "Zamek",
+  "point": {
+   "lat": 45.702454,
+   "lon": 13.712318
+  },
+  "text": "Od strony ogrodu widać jasną fasadę zamku Miramare. W tle, za szeregiem drzew po lewej, rozciąga się morze.",
+  "photo": {
+   "file": "Castello di Miramare (Trieste) (7).jpg",
+   "sha1": "c0e2c88ef423272d3e8936bcfeec9b1f4c73fe8e",
+   "author": "Michał Bulsa",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q679568",
+  "name": "Park Narodowy Purnululu",
+  "country": "Australia",
+  "continent": "Oceania",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": -17.448789,
+   "lon": 128.546055
+  },
+  "text": "Z góry formacje skalne Purnululu przypominają skupisko kopuł. Przyjrzyj się rdzawym i ciemnym pasom na ich zboczach.",
+  "photo": {
+   "file": "1 Purnululu Nationalpark - Australien.jpg",
+   "sha1": "02abf2ff8bf40a86fd077969017c91e922f76945",
+   "author": "W. Bulach",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q164121",
+  "name": "Llaima",
+  "country": "Chile",
+  "continent": "Ameryka Południowa",
+  "kind": "Wulkan",
+  "point": {
+   "lat": -38.697407,
+   "lon": -71.730445
+  },
+  "text": "Pojedyncze drzewo na tle błękitnego nieba wyznacza lewy brzeg kadru. Za jeziorem Conguillío wyrasta ośnieżony wulkan Llaima.",
+  "photo": {
+   "file": "Volcán Llaima y Laguna Conguillío, desde Sierra Nevada.jpg",
+   "sha1": "1a940276665da2521355f598aa12db0f3c18b014",
+   "author": "Mpazmarzolo",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q907049",
+  "name": "Breiðamerkurjökull",
+  "country": "Islandia",
+  "continent": "Europa",
+  "kind": "Lodowiec",
+  "point": {
+   "lat": 64.138915,
+   "lon": -16.364515
+  },
+  "text": "W oddali biel lodowca niemal zlewa się z chmurami. Wzrok prowadzi do niego błękitny pas wody po prawej.",
+  "photo": {
+   "file": "Breiðamerkurjökull @ Nýgræðuöldur 06.jpg",
+   "sha1": "b8ee558040f400e21b53817576887cf18a8c6908",
+   "author": "Rémih",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q714339",
+  "name": "Ishigaki",
+  "country": "Japonia",
+  "continent": "Azja",
+  "kind": "Wyspa",
+  "point": {
+   "lat": 24.403333,
+   "lon": 124.193611
+  },
+  "text": "Na wodzie w zatoce Kabira widać przejście od mlecznego błękitu do turkusu. Małe łodzie zdradzają rozmiar zatoki.",
+  "photo": {
+   "file": "Kabira Bay Ishigaki Island41s3s4500.jpg",
+   "sha1": "e4b5ea13069217f7a54f44fdd3e5dacf8f46d2a2",
+   "author": "663highland",
+   "license": "CC BY 2.5",
+   "licensePath": "licenses/by/2.5"
+  }
+ },
+ {
+  "id": "Q21051929",
+  "name": "Stawa Młyny",
+  "country": "Polska",
+  "continent": "Europa",
+  "kind": "Znak nawigacyjny",
+  "point": {
+   "lat": 53.926204,
+   "lon": 14.277409
+  },
+  "text": "Na końcu falochronu w Świnoujściu stoi biały znak nawigacyjny w kształcie wiatraka. Z tej perspektywy jego skrzydła przecinają linię horyzontu.",
+  "photo": {
+   "file": "Beacon Stawa Młyny, Świnoujście.jpg",
+   "sha1": "c1d1f5f5c4f59ce12c9e9577d68094b0f4ef29f8",
+   "author": "Radomianin",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q1140440",
+  "name": "Lodowiec Tasmana",
+  "country": "Nowa Zelandia",
+  "continent": "Oceania",
+  "kind": "Lodowiec",
+  "point": {
+   "lat": -43.616667,
+   "lon": 170.2
+  },
+  "text": "W górnej części Lodowca Tasmana ciemne smugi biegną równolegle do krawędzi lodu. Z góry przypominają pasy na zakręcie drogi.",
+  "photo": {
+   "file": "Upper Tasman Glacier.jpg",
+   "sha1": "edde267ceffd7110804ac03244c6ee6a4d089ab5",
+   "author": "Avenue",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q210722",
+  "name": "Głowa Cukru",
+  "country": "Brazylia",
+  "continent": "Ameryka Południowa",
+  "kind": "Góra",
+  "point": {
+   "lat": -22.949444,
+   "lon": -43.156667
+  },
+  "text": "Z punktu widokowego Dona Marta widać dachy Rio i zaokrąglony wierzchołek Głowy Cukru. Zobacz, jak zatoka oplata skałę.",
+  "photo": {
+   "file": "Vista do Morro Dona Marta.jpg",
+   "sha1": "b8b5fe1d406ced229295f47aaaf1a04372de2750",
+   "author": "Ccarelo",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q1112319",
+  "name": "Columbia Icefield",
+  "country": "Kanada",
+  "continent": "Ameryka Północna",
+  "kind": "Lodowiec",
+  "point": {
+   "lat": 52.157222,
+   "lon": -117.313889
+  },
+  "text": "Z obozu na polu lodowym Columbia widać daleki rząd szczytów. Niski kąt padania światła wydobywa drobne nierówności śniegu.",
+  "photo": {
+   "file": "Columbia icefield view.jpg",
+   "sha1": "f1195f9b8784ccc9057525dd54ff49187a9d1f0b",
+   "author": "Rufus Hawthorne at English Wikipedia",
+   "license": "CC0",
+   "licensePath": "publicdomain/zero/1.0"
+  }
+ },
+ {
+  "id": "Q3642870",
+  "name": "Latarnia Seal Point",
+  "country": "RPA",
+  "continent": "Afryka",
+  "kind": "Latarnia morska",
+  "point": {
+   "lat": -34.21253,
+   "lon": 24.83617
+  },
+  "text": "W Cape St. Francis biała wieża wyrasta ponad niskie zabudowania. Przyjrzyj się małym oknom rozmieszczonym na różnych wysokościach.",
+  "photo": {
+   "file": "Seal Point Lighthouse-001.jpg",
+   "sha1": "402e759f20ed5ec64880f4a1da111bdd5bb4442f",
+   "author": "NJR ZA",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q38580",
+  "name": "Cascata delle Marmore",
+  "country": "Włochy",
+  "continent": "Europa",
+  "kind": "Wodospad",
+  "point": {
+   "lat": 42.551056,
+   "lon": 12.715222
+  },
+  "text": "Z góry widać, jak woda pokonuje kolejne skalne progi. Dolny odcinek wodospadu niemal znika w gęstym lesie.",
+  "photo": {
+   "file": "Aerial image of Cascata delle Marmore (view from the northwest).jpg",
+   "sha1": "7495e61dd9b9a6cf45a4c06fe2e336a066190413",
+   "author": "Carsten Steger",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q107036018",
+  "name": "Wodospad Erskine",
+  "country": "Australia",
+  "continent": "Oceania",
+  "kind": "Wodospad",
+  "point": {
+   "lat": -38.506986,
+   "lon": 143.913493
+  },
+  "text": "W gęstym lesie wodospad Erskine wygląda jak pionowa smuga światła. Liście paproci tworzą wokół niej ciemną ramę.",
+  "photo": {
+   "file": "Erskine Falls.jpg",
+   "sha1": "25f212456de3b10497ae7d8ea91ecb4f486a4991",
+   "author": "Ari Moore",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q391146",
+  "name": "Laja",
+  "country": "Chile",
+  "continent": "Ameryka Południowa",
+  "kind": "Wodospad",
+  "point": {
+   "lat": -37.215556,
+   "lon": -72.383333
+  },
+  "text": "Na rzece Laja woda spada z szerokiej skalnej półki. Spójrz, jak pojedyncze strugi łączą się w jasną kurtynę.",
+  "photo": {
+   "file": "Salto del Laja 2019 (2).jpg",
+   "sha1": "958fa600fa9beb1b6d60aee27c14d4f5ccd90c2c",
+   "author": "Yordan Garrido González",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q966241",
+  "name": "Grjótagjá",
+  "country": "Islandia",
+  "continent": "Europa",
+  "kind": "Jaskinia",
+  "point": {
+   "lat": 65.558248,
+   "lon": -16.880869
+  },
+  "text": "W tej islandzkiej jaskini tafla wody odbija poszarpane sklepienie. Otwór po lewej jest głównym źródłem światła w kadrze.",
+  "photo": {
+   "file": "Grjotagja cave Iceland 1.JPG",
+   "sha1": "fca2a949ad67a8dcdf4ca9e9bb712a43b5832106",
+   "author": "Chris 73 / Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q38411",
+  "name": "Shiraito",
+  "country": "Japonia",
+  "continent": "Azja",
+  "kind": "Wodospad",
+  "point": {
+   "lat": 35.3125,
+   "lon": 138.588889
+  },
+  "text": "Zamiast jednego progu widać całą ścianę drobnych kaskad. Po lewej łączą się w jeden jasny wachlarz.",
+  "photo": {
+   "file": "N2 Shiraito Falls 2.jpg",
+   "sha1": "117b1f5962749f9db7af467b2059626604f92236",
+   "author": "InvictusOU812 from USA",
+   "license": "CC BY 2.0",
+   "licensePath": "licenses/by/2.0"
+  }
+ },
+ {
+  "id": "Q3507405",
+  "name": "Siklawa",
+  "country": "Polska",
+  "continent": "Europa",
+  "kind": "Wodospad",
+  "point": {
+   "lat": 49.214156,
+   "lon": 20.043961
+  },
+  "text": "W Tatrach woda rozdziela się na kilka strumieni, które spływają po pochyłych płytach skalnych. Spróbuj policzyć je u góry kadru.",
+  "photo": {
+   "file": "Siklawa a2.jpg",
+   "sha1": "608f6758ec5c9cba6434e709a313c6df1560289a",
+   "author": "Opioła Jerzy",
+   "license": "CC BY 2.5",
+   "licensePath": "licenses/by/2.5"
+  }
+ },
+ {
+  "id": "Q38477",
+  "name": "Wodospady Huka",
+  "country": "Nowa Zelandia",
+  "continent": "Oceania",
+  "kind": "Wodospad",
+  "point": {
+   "lat": -38.650917,
+   "lon": 176.089972
+  },
+  "text": "Na rzece Waikato spieniona woda wpada do wąskiego skalnego koryta. W samym środku białej piany prześwituje turkus.",
+  "photo": {
+   "file": "Huka Falls.jpg",
+   "sha1": "8b5201aa38d94ded7bb30b483f54b096f8c6466b",
+   "author": "Avenue",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q5055052",
+  "name": "Caverna de Santana",
+  "country": "Brazylia",
+  "continent": "Ameryka Południowa",
+  "kind": "Jaskinia",
+  "point": {
+   "lat": -24.5334,
+   "lon": -48.7061
+  },
+  "text": "Zielona woda odbija oświetlone sklepienie jaskini Santana. Tuż nad taflą wypatrz cienkie nacieki zwisające ze skały.",
+  "photo": {
+   "file": "Caverna Santana por Luan Alves Chaves 19.jpg",
+   "sha1": "13ca11b425906591bc3b8261a8391579a3364fc0",
+   "author": "Luan Alves Chaves",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q257598",
+  "name": "Park Narodowy Gros Morne",
+  "country": "Kanada",
+  "continent": "Ameryka Północna",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": 49.689444,
+   "lon": -57.738056
+  },
+  "text": "Nad Western Brook Pond w Nowej Fundlandii skalne ściany opadają do wody. Na pierwszym planie ich odbicia rozbijają wystające kamienie.",
+  "photo": {
+   "file": "Western Brook Pond Newfoundland Canada DSC 6405.jpg",
+   "sha1": "e9e9e6631fb6e26c5ab98520fdb5357b4c423837",
+   "author": "Adavyd",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q16894502",
+  "name": "Wodospad Magwa",
+  "country": "RPA",
+  "continent": "Afryka",
+  "kind": "Wodospad",
+  "point": {
+   "lat": -31.44596,
+   "lon": 29.63877
+  },
+  "text": "Na zielonej krawędzi urwiska strumień rozpada się na kilka wstęg. Spróbuj dostrzec najcieńszą z nich po prawej stronie.",
+  "photo": {
+   "file": "Magwa Falls.jpg",
+   "sha1": "be5351d8005556963dcab95f1b606924789e3c70",
+   "author": "Ryanj93",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q207323",
+  "name": "Vulcano",
+  "country": "Włochy",
+  "continent": "Europa",
+  "kind": "Wyspa",
+  "point": {
+   "lat": 38.4042,
+   "lon": 14.9658
+  },
+  "text": "Z lotu ptaka dobrze widać zarys wyspy Vulcano. Na pierwszym planie skaliste zbocza opadają prosto do morza.",
+  "photo": {
+   "file": "Aerial image of Vulcano (view from the east).jpg",
+   "sha1": "4454510ab927f5f6e19b547c1cf48c16e4866c2a",
+   "author": "Carsten Steger",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q3089832",
+  "name": "Wodospad Hopetoun",
+  "country": "Australia",
+  "continent": "Oceania",
+  "kind": "Wodospad",
+  "point": {
+   "lat": -38.657222,
+   "lon": 143.579722
+  },
+  "text": "Między dwoma pniami widać szeroką wstęgę wodospadu Hopetoun. U jego stóp leży powalone drzewo porośnięte mchem.",
+  "photo": {
+   "file": "Hopetoun falls.jpg",
+   "sha1": "78c530e9535a9ab359120548ddb3c979412a5f24",
+   "author": "Photo by DAVID ILIFF",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q935435",
+  "name": "Park Narodowy Lauca",
+  "country": "Chile",
+  "continent": "Ameryka Południowa",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": -18.244444,
+   "lon": -69.353889
+  },
+  "text": "Na kamienistej równinie parku Lauca stoi guanako. W oddali za jego sylwetką widać rozległe zbocze wulkanu.",
+  "photo": {
+   "file": "Guanaco, Lauca National Park.jpg",
+   "sha1": "c83c20875f6b024da08c34886c1c20f1eba2def4",
+   "author": "Bernard Gagnon",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q1315012",
+  "name": "Snæfellsjökull",
+  "country": "Islandia",
+  "continent": "Europa",
+  "kind": "Wulkan",
+  "point": {
+   "lat": 64.80712,
+   "lon": -23.776228
+  },
+  "text": "Biały wierzchołek wulkanu odbija się w spokojnej wodzie. Między dwiema sylwetkami góry biegnie wąski pas złotych traw.",
+  "photo": {
+   "file": "Snæfellsjökull in the Morning (7622876302) (cropped).jpg",
+   "sha1": "08ebed48fbaa968abe57e5be2534b3de981fa128",
+   "author": "Axel Kristinsson from Reykjavík, Iceland",
+   "license": "CC BY 2.0",
+   "licensePath": "licenses/by/2.0"
+  }
+ },
+ {
+  "id": "Q875301",
+  "name": "Itsukushima",
+  "country": "Japonia",
+  "continent": "Azja",
+  "kind": "Wyspa",
+  "point": {
+   "lat": 34.275556,
+   "lon": 132.307778
+  },
+  "text": "Przyjrzyj się linii brzegu. U stóp zalesionych wzgórz wyspy Miyajima, tuż przy wodzie, stoi czerwona brama.",
+  "photo": {
+   "file": "Miyajima Island.jpg",
+   "sha1": "31387a716c732874e68faa538cc6ff517515c710",
+   "author": "Bernard Gagnon",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q595780",
+  "name": "Babia Góra",
+  "country": "Polska",
+  "continent": "Europa",
+  "kind": "Góra",
+  "point": {
+   "lat": 49.573056,
+   "lon": 19.530556
+  },
+  "text": "Widok z Małej Babiej Góry prowadzi przez ciemny pas lasu na rozległy grzbiet. Najwyższa część masywu wystaje ponad drzewa.",
+  "photo": {
+   "file": "Babia Gora.jpg",
+   "sha1": "fd6c04ac56913d4bf8b6d57c017a29c5c1253e39",
+   "author": "Rafał Kozubek",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q1049465",
+  "name": "Latarnia Castlepoint",
+  "country": "Nowa Zelandia",
+  "continent": "Oceania",
+  "kind": "Latarnia morska",
+  "point": {
+   "lat": -40.900474,
+   "lon": 176.231475
+  },
+  "text": "Biała wieża w Castlepoint stoi nad urwistym brzegiem. Po lewej wyrasta samotna skała o zupełnie innym kształcie.",
+  "photo": {
+   "file": "Castlepoint lighthouse 1.jpg",
+   "sha1": "68c6f475a0b69ef098f5058b166ce27b788701b9",
+   "author": "Ari Bakker",
+   "license": "CC BY 2.0",
+   "licensePath": "licenses/by/2.0"
+  }
+ },
+ {
+  "id": "Q387866",
+  "name": "Lagoa do Peri",
+  "country": "Brazylia",
+  "continent": "Ameryka Południowa",
+  "kind": "Jezioro",
+  "point": {
+   "lat": -27.7314,
+   "lon": -48.5222
+  },
+  "text": "Na jeziorze Lagoa do Peri spokojna tafla odbija jasny pas nieba. Ciemne gałęzie po lewej nadają widokowi głębi.",
+  "photo": {
+   "file": "HDR Lagoa do Peri.jpg",
+   "sha1": "50ef1a91df23276c7d260fa2d5db4c3ad2b139aa",
+   "author": "João Felipe Garbers",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q739181",
+  "name": "Wodospad Athabasca",
+  "country": "Kanada",
+  "continent": "Ameryka Północna",
+  "kind": "Wodospad",
+  "point": {
+   "lat": 52.664437,
+   "lon": -117.883767
+  },
+  "text": "Rzeka Athabasca przeciska się pomiędzy skałami. Tuż nad progiem woda jest turkusowa, a chwilę później cała biała.",
+  "photo": {
+   "file": "Athabasca Falls -- Alberta (CA) September 2019 (50090615423).jpg",
+   "sha1": "60b6f69266d4729b7ea1c6745e4189c420af6410",
+   "author": "Ron Cogswell from Arlington, Virginia, USA",
+   "license": "CC BY 2.0",
+   "licensePath": "licenses/by/2.0"
+  }
+ },
+ {
+  "id": "Q192493",
+  "name": "Wyspa Robben",
+  "country": "RPA",
+  "continent": "Afryka",
+  "kind": "Wyspa",
+  "point": {
+   "lat": -33.805,
+   "lon": 18.37
+  },
+  "text": "Z lotu ptaka widać cały zarys wyspy Robben. Na drugim planie, po drugiej stronie wody, rysuje się sylwetka Góry Stołowej.",
+  "photo": {
+   "file": "Robben Island - Cape Town, South Africa (3883849594).jpg",
+   "sha1": "a0e0a6c53a3e7f0f5079a0646a60edee023ac10e",
+   "author": "South African Tourism from South Africa",
+   "license": "CC BY 2.0",
+   "licensePath": "licenses/by/2.0"
+  }
+ },
+ {
+  "id": "Q131148",
+  "name": "Stromboli",
+  "country": "Włochy",
+  "continent": "Europa",
+  "kind": "Wyspa",
+  "point": {
+   "lat": 38.804,
+   "lon": 15.2233
+  },
+  "text": "Stożek Stromboli wyrasta bezpośrednio z wody. Tuż przy brzegu po prawej stronie widać wąski pas jasnej zabudowy.",
+  "photo": {
+   "file": "Aerial image of Stromboli (view from the northeast).jpg",
+   "sha1": "63d6baf65f78b08296f7cf263e79b78a6b970354",
+   "author": "Carsten Steger",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q1757739",
+  "name": "Argyle",
+  "country": "Australia",
+  "continent": "Oceania",
+  "kind": "Jezioro",
+  "point": {
+   "lat": -16.335485,
+   "lon": 128.743509
+  },
+  "text": "Z lotu ptaka brzegi jeziora Argyle wyglądają jak labirynt. Niebieskie zatoki wcinają się głęboko w rude wzgórza.",
+  "photo": {
+   "file": "00 2098 Western Australia - Lake Argyle.jpg",
+   "sha1": "74e826c3a26478e231daf77ee1f42c66152ab99a",
+   "author": "W. Bulach",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q858808",
+  "name": "Osorno",
+  "country": "Chile",
+  "continent": "Ameryka Południowa",
+  "kind": "Wulkan",
+  "point": {
+   "lat": -41.104528,
+   "lon": -72.495844
+  },
+  "text": "Nad rwącą rzeką Petrohué wznosi się biały stożek Osorno. Jasna piana na pierwszym planie powtarza kolor śniegu.",
+  "photo": {
+   "file": "Petrohué, 2019 (10).jpg",
+   "sha1": "b3a632fe37ef8d1b8294c84e15fa294d9adef47b",
+   "author": "Draceane",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q777882",
+  "name": "Seljalandsfoss",
+  "country": "Islandia",
+  "continent": "Europa",
+  "kind": "Wodospad",
+  "point": {
+   "lat": 63.615833,
+   "lon": -19.992778
+  },
+  "text": "Za kurtyną wody widać ciemną wnękę w skale. Spójrz na maleńkie sylwetki u stóp wodospadu, żeby ocenić jego skalę.",
+  "photo": {
+   "file": "Seljalandsfoss - panoramio (7).jpg",
+   "sha1": "69b48cd296e6b4b97bc42d2787a3ad1f2b24b8bf",
+   "author": "Zoran Kurelić Rabko",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q713619",
+  "name": "Yōtei",
+  "country": "Japonia",
+  "continent": "Azja",
+  "kind": "Wulkan",
+  "point": {
+   "lat": 42.827222,
+   "lon": 140.806389
+  },
+  "text": "Śnieg na zboczach Yōtei układa się w promieniste smugi. Po ich przebiegu można odczytać kształt niemal symetrycznego stożka.",
+  "photo": {
+   "file": "Yotei-zan-from-hirafu.jpg",
+   "sha1": "2a1fa20342ecd3b52f4fa71ae61c30d3fdb5a87e",
+   "author": "Oga",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q139934",
+  "name": "Wodospad Kamieńczyka",
+  "country": "Polska",
+  "continent": "Europa",
+  "kind": "Wodospad",
+  "point": {
+   "lat": 50.813956,
+   "lon": 15.496692
+  },
+  "text": "Strumień znika między ciemnymi skałami i wraca kilka metrów niżej. Korony drzew tworzą nad nim zieloną ramę.",
+  "photo": {
+   "file": "Wodospadkamienczyka june 2010.jpg",
+   "sha1": "78a931fcd4e3eff9f61e4e5c8d8b84e39a44b094",
+   "author": "Andrzej19",
+   "license": "CC BY 3.0",
+   "licensePath": "licenses/by/3.0"
+  }
+ },
+ {
+  "id": "Q127469",
+  "name": "Wakatipu",
+  "country": "Nowa Zelandia",
+  "continent": "Oceania",
+  "kind": "Jezioro",
+  "point": {
+   "lat": -45.085,
+   "lon": 168.561
+  },
+  "text": "Przy brzegu jeziora Wakatipu droga zakręca pod stromym zboczem. Po drugiej stronie wody góry niemal znikają w deszczu.",
+  "photo": {
+   "file": "00 1348 Lake Wakatipu - New Zealand.jpg",
+   "sha1": "42b7f4f56ffe1e3a2cf40153338f0c45deb368ea",
+   "author": "W. Bulach",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q332381",
+  "name": "Park Narodowy Jaú",
+  "country": "Brazylia",
+  "continent": "Ameryka Południowa",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": -2.170278,
+   "lon": -62.617222
+  },
+  "text": "W amazońskim parku Jaú linia lasu dzieli zdjęcie niemal na pół. Spróbuj rozpoznać, które chmury są odbiciem.",
+  "photo": {
+   "file": "Jau National Park.jpg",
+   "sha1": "63ce9f43292e98174096e2a7cbcb5797e562efeb",
+   "author": "Diego Lezama",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q1373778",
+  "name": "Wodospad Podkowa",
+  "country": "Kanada",
+  "continent": "Ameryka Północna",
+  "kind": "Wodospad",
+  "point": {
+   "lat": 43.077305,
+   "lon": -79.07562
+  },
+  "text": "Spójrz na zakrzywiony próg Niagary. W środku podkowy chmura rozpylonej wody zasłania dno wodospadu.",
+  "photo": {
+   "file": "Niagara-Falls-Horseshoe-Falls-view.jpg",
+   "sha1": "7317c9a41e7bee51abc4b439ce24647b56ef981f",
+   "author": "Photo (c)2007 Helen Filatova",
+   "license": "CC BY 2.0",
+   "licensePath": "licenses/by/2.0"
+  }
+ },
+ {
+  "id": "Q476745",
+  "name": "Champagne Castle",
+  "country": "RPA",
+  "continent": "Afryka",
+  "kind": "Góra",
+  "point": {
+   "lat": -29.093658,
+   "lon": 29.331262
+  },
+  "text": "Na pierwszym planie widać Cathkin Peak. Za nim, w chmurach, chowa się kolejny szczyt Gór Smoczych, Champagne Castle.",
+  "photo": {
+   "file": "Champagne Castle.jpg",
+   "sha1": "60968ef1bf3a03f4937b885df85d5b9357e8df2f",
+   "author": "Lithium81",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q1891711",
+  "name": "Park Narodowy Stelvio",
+  "country": "Włochy",
+  "continent": "Europa",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": 46.466,
+   "lon": 10.506
+  },
+  "text": "Wąwóz Braulio rozcina strome zbocza parku Stelvio. Cienka linia drogi znika za zakrętem w głębi doliny.",
+  "photo": {
+   "file": "Nationalpark Stelvio Braulioschlucht.jpg",
+   "sha1": "974781b691c601b6af0daf8344c48a4ec4f22731",
+   "author": "Elch33",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q638699",
+  "name": "Dove Lake",
+  "country": "Australia",
+  "continent": "Oceania",
+  "kind": "Jezioro",
+  "point": {
+   "lat": -41.658056,
+   "lon": 145.961944
+  },
+  "text": "Nad tasmańskim jeziorem Dove Lake chmury zasłaniają szczyt Cradle Mountain. Wypatrz jasne skały przy samej wodzie.",
+  "photo": {
+   "file": "Misty cradle mountain and lake - tasmania.jpg",
+   "sha1": "ee0e60b067bd0a479fb546bf7ea5083bba4433b4",
+   "author": "Peripitus",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q859718",
+  "name": "Cerro Paranal",
+  "country": "Chile",
+  "continent": "Ameryka Południowa",
+  "kind": "Góra",
+  "point": {
+   "lat": -24.627222,
+   "lon": -70.404722
+  },
+  "text": "O wschodzie słońca pustynne wzgórza w okolicy obserwatorium Paranal rzucają długie cienie. Poszukaj granicy między światłem a cieniem.",
+  "photo": {
+   "file": "Sunrise at Paranal.jpg",
+   "sha1": "a112e77c53406122f53a5f2fe34908513ed81305",
+   "author": "ESO",
+   "license": "CC BY 4.0",
+   "licensePath": "licenses/by/4.0"
+  }
+ },
+ {
+  "id": "Q1405353",
+  "name": "Sólheimajökull",
+  "country": "Islandia",
+  "continent": "Europa",
+  "kind": "Lodowiec",
+  "point": {
+   "lat": 63.551,
+   "lon": -19.312
+  },
+  "text": "Ciemne pasy na powierzchni lodowca układają się wzdłuż jego biegu. Spróbuj prześledzić jeden z nich aż do czoła lodu.",
+  "photo": {
+   "file": "Solheimajokul04(js).jpg",
+   "sha1": "01c27e9050e6b7a591722fbf769ef8e275c5ef98",
+   "author": "Jerzystrzelecki",
+   "license": "CC BY 3.0",
+   "licensePath": "licenses/by/3.0"
+  }
+ },
+ {
+  "id": "Q37321",
+  "name": "Fukuroda",
+  "country": "Japonia",
+  "continent": "Azja",
+  "kind": "Wodospad",
+  "point": {
+   "lat": 36.764194,
+   "lon": 140.407361
+  },
+  "text": "Na każdym stopniu woda rozchodzi się w inną stronę. Na dolnym progu tworzy szeroką, niemal jednolitą zasłonę.",
+  "photo": {
+   "file": "Fukuroda Falls - 袋田の滝(ふくろだのたき).jpg",
+   "sha1": "fafd094ba3f2b26ff4b01dc878ac9151c442938c",
+   "author": "TANAKA Juuyoh (田中十洋)",
+   "license": "CC BY 2.0",
+   "licensePath": "licenses/by/2.0"
+  }
+ },
+ {
+  "id": "Q1014312",
+  "name": "Zamek Czocha",
+  "country": "Polska",
+  "continent": "Europa",
+  "kind": "Zamek",
+  "point": {
+   "lat": 51.030556,
+   "lon": 15.303611
+  },
+  "text": "Za kamiennym murem widać okrągłą wieżę i strome czerwone dachy. Wypatrz drugą, znacznie smuklejszą wieżyczkę.",
+  "photo": {
+   "file": "2021-08 Zamek Czocha (1).jpg",
+   "sha1": "a2b52c9ebe48c85425132891a3bcb042c449c6d9",
+   "author": "Marek Mróz",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q934019",
+  "name": "Park Narodowy Nelson Lakes",
+  "country": "Nowa Zelandia",
+  "continent": "Oceania",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": -42.042,
+   "lon": 172.608
+  },
+  "text": "Ostatnie światło barwi na różowo tylko czubki ośnieżonych gór. W dole stoki są już w niebieskim cieniu.",
+  "photo": {
+   "file": "Peaks between Hukere Stream and Shift Creek valley, Nelson Lakes National Park, New Zealand.jpg",
+   "sha1": "54f2f2b11c99345bf475b827708909f36d23bb8d",
+   "author": "Michal Klajban",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q1753496",
+  "name": "Park Narodowy Serra dos Órgãos",
+  "country": "Brazylia",
+  "continent": "Ameryka Południowa",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": -22.48211,
+   "lon": -43.05679
+  },
+  "text": "W porannym świetle kolejne granie tracą ostrość i kolor. Na ich tle wyróżnia się wąska skalna iglica Dedo de Deus.",
+  "photo": {
+   "file": "Amanhecer no Hercules --.jpg",
+   "sha1": "34d648f405157051c8c6f656d531e714566623cc",
+   "author": "Carlos Perez Couto",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q3850429",
+  "name": "Spotted Lake",
+  "country": "Kanada",
+  "continent": "Ameryka Północna",
+  "kind": "Jezioro",
+  "point": {
+   "lat": 49.078056,
+   "lon": -119.566667
+  },
+  "text": "Z tej perspektywy jezioro przypomina mozaikę okrągłych oczek. Przyjrzyj się, jak różnią się odcieniami zieleni i błękitu.",
+  "photo": {
+   "file": "Spotted Lake close-up.jpg",
+   "sha1": "af4491594caa9eb82f2c1a30b9a302c88c8f6d01",
+   "author": "AndrewEnns",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q917040",
+  "name": "Devil's Peak",
+  "country": "RPA",
+  "continent": "Afryka",
+  "kind": "Góra",
+  "point": {
+   "lat": -33.954753,
+   "lon": 18.439264
+  },
+  "text": "Ze zbocza Lion’s Head widać zabudowania Kapsztadu pod stromą górą. Spójrz, jak daleko cień grani sięga w stronę miasta.",
+  "photo": {
+   "file": "Devils Peak from Lions Head.jpg",
+   "sha1": "046f990bf6a0ce3ae806d2eeea0abd842e17693a",
+   "author": "Warrickball",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q1249840",
+  "name": "Lago di Resia",
+  "country": "Włochy",
+  "continent": "Europa",
+  "kind": "Jezioro",
+  "point": {
+   "lat": 46.801,
+   "lon": 10.531
+  },
+  "text": "Zielone zbocze schodzi aż do brzegu jeziora Resia. W oddali kolejne górskie grzbiety stopniowo znikają w błękitnej mgle.",
+  "photo": {
+   "file": "LagoResiadanord2.jpg",
+   "sha1": "b440b88e25410d975920b40f787194e09d6e7af4",
+   "author": "Llorenzi",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q1362815",
+  "name": "Park Narodowy Nambung",
+  "country": "Australia",
+  "continent": "Oceania",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": -30.576111,
+   "lon": 115.17
+  },
+  "text": "Z piasku w parku Nambung wyrastają wapienne iglice Pinnacles. Ich krótkie cienie pomagają odróżnić kolejne rzędy skał.",
+  "photo": {
+   "file": "00 1719 Australien - Nambung Nationalpark.jpg",
+   "sha1": "4eede364291bc614834e17d968d41bfff138bb03",
+   "author": "W. Bulach",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q1142015",
+  "name": "Salar de Atacama",
+  "country": "Chile",
+  "continent": "Ameryka Południowa",
+  "kind": "Solnisko",
+  "point": {
+   "lat": -23.416667,
+   "lon": -68.266667
+  },
+  "text": "Na powierzchni solniska Salar de Atacama jasne osady otaczają błękitne oczka wody. Na horyzoncie ciągnie się pasmo wulkanów.",
+  "photo": {
+   "file": "Salar de Atacama.jpg",
+   "sha1": "494f9232958fd9f454863bb5fc0d98a7c2123b48",
+   "author": "Francesco Mocellin",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q1137629",
+  "name": "Goðafoss",
+  "country": "Islandia",
+  "continent": "Europa",
+  "kind": "Wodospad",
+  "point": {
+   "lat": 65.68313,
+   "lon": -17.550377
+  },
+  "text": "Woda opada szerokim łukiem po obu stronach czarnych skał. W samym środku kotła unosi się biała mgła.",
+  "photo": {
+   "file": "Goðafoss Island.jpg",
+   "sha1": "44f3e94405d986efc4b8498a539dcf6db3b52f6e",
+   "author": "Superbass",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q37814",
+  "name": "Wodospad Ryūzu",
+  "country": "Japonia",
+  "continent": "Azja",
+  "kind": "Wodospad",
+  "point": {
+   "lat": 36.758822,
+   "lon": 139.451258
+  },
+  "text": "W Nikkō skała porośnięta drzewami rozdziela wodospad na dwa ramiona. Które z nich łatwiej dostrzec w cieniu lasu?",
+  "photo": {
+   "file": "200731 Ryuzu Falls Nikko Japan01s3.jpg",
+   "sha1": "deb474dcf44c6f7b6797dbcf10762ca235b1588d",
+   "author": "663highland",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q1735189",
+  "name": "Kasprowy Wierch",
+  "country": "Polska",
+  "continent": "Europa",
+  "kind": "Góra",
+  "point": {
+   "lat": 49.231667,
+   "lon": 19.981667
+  },
+  "text": "Zielone zbocze na pierwszym planie przecina linia tatrzańskiej grani. Przyjrzyj się drobnym zabudowaniom na jej szczycie.",
+  "photo": {
+   "file": "Kasprowy Wierch a1.jpg",
+   "sha1": "41a28d7d2542d458ba87890af3e8b899c203a1d8",
+   "author": "Opioła Jerzy",
+   "license": "CC BY 2.5",
+   "licensePath": "licenses/by/2.5"
+  }
+ },
+ {
+  "id": "Q1347588",
+  "name": "Pukaki",
+  "country": "Nowa Zelandia",
+  "continent": "Oceania",
+  "kind": "Jezioro",
+  "point": {
+   "lat": -44.116667,
+   "lon": 170.166667
+  },
+  "text": "Droga na pierwszym planie obrysowuje brzeg Pukaki. Za intensywnie błękitną wodą widać jasną linię odległych szczytów.",
+  "photo": {
+   "file": "LakePukakiNov232024 01.jpg",
+   "sha1": "8a8933a962cea5fd239eb742bd1e3f5633a54d7d",
+   "author": "Hagai Agmon-Snir حچاي اچمون-سنير חגי אגמון-שניר",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q9009740",
+  "name": "Wyspa Boipeba",
+  "country": "Brazylia",
+  "continent": "Ameryka Południowa",
+  "kind": "Wyspa",
+  "point": {
+   "lat": -13.6233,
+   "lon": -38.9064
+  },
+  "text": "Na piaszczystym brzegu wyspy Boipeba rośnie samotne drzewo namorzynowe. Wygięty pień tworzy nad piaskiem niemal zamknięty łuk.",
+  "photo": {
+   "file": "Mangle solitario. Bahia, Brasil.jpg",
+   "sha1": "27b13f08313bf351d1ca01418a8b796b8fbfc3ec",
+   "author": "Fatura",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q902778",
+  "name": "Park Narodowy Waterton Lakes",
+  "country": "Kanada",
+  "continent": "Ameryka Północna",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": 49.05,
+   "lon": -113.933333
+  },
+  "text": "Z góry widać miasteczko Waterton Park na wąskim skrawku lądu. Po obu stronach zabudowań rozciąga się niebieska woda.",
+  "photo": {
+   "file": "Waterton Park - Alberta CA.jpg",
+   "sha1": "9a7c2d6bd9ffbdecd7d07050476126bac4ab8287",
+   "author": "Kenneth Hynek from Edmonton, Canada",
+   "license": "CC BY 2.0",
+   "licensePath": "licenses/by/2.0"
+  }
+ },
+ {
+  "id": "Q501723",
+  "name": "Chapman's Peak",
+  "country": "RPA",
+  "continent": "Afryka",
+  "kind": "Góra",
+  "point": {
+   "lat": -34.0872,
+   "lon": 18.3606
+  },
+  "text": "Wąska droga Chapman’s Peak Drive zakręca między skalną ścianą a oceanem. Spróbuj prześledzić jej bieg do ostatniego widocznego zakrętu.",
+  "photo": {
+   "file": "ChapmansPeakDrive.jpg",
+   "sha1": "1a2a5c435d687f41e22a1265054a5f5914ca3c2a",
+   "author": "Martinvl",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q636540",
+  "name": "Corno Grande",
+  "country": "Włochy",
+  "continent": "Europa",
+  "kind": "Góra",
+  "point": {
+   "lat": 42.469167,
+   "lon": 13.565556
+  },
+  "text": "Z płaskowyżu Campo Imperatore dobrze widać skalne żebra Corno Grande. Chmury rzucają na ich dolną część szerokie cienie.",
+  "photo": {
+   "file": "Corno grande da campo imperatore.jpg",
+   "sha1": "920db8938e28a238f3bbcfc54e4641e89ccfaabd",
+   "author": "Fiat 500e",
+   "license": "CC BY 4.0",
+   "licensePath": "licenses/by/4.0"
+  }
+ },
+ {
+  "id": "Q1729357",
+  "name": "Park Narodowy Karijini",
+  "country": "Australia",
+  "continent": "Oceania",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": -22.2506,
+   "lon": 117.976
+  },
+  "text": "W parku Karijini pomarańczowa ziemia prześwituje między kępami kwiatów. W tle widać ciemną linię drzew.",
+  "photo": {
+   "file": "Karijini1.jpg",
+   "sha1": "72769a1cd4e0791852f9d998acb4a0027b26341b",
+   "author": "Bäras",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q1800412",
+  "name": "Villarrica",
+  "country": "Chile",
+  "continent": "Ameryka Południowa",
+  "kind": "Jezioro",
+  "point": {
+   "lat": -39.25,
+   "lon": -72.083333
+  },
+  "text": "Z brzegu w mieście Villarrica widać jezioro i ośnieżony stożek wulkanu po drugiej stronie wody. Oba noszą tę samą nazwę.",
+  "photo": {
+   "file": "Villarrica, Lago Villarrica, 2019 (02).jpg",
+   "sha1": "cdf4dacaaf612d51c8b61bfb1a4564dd20e6e6b1",
+   "author": "Draceane",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q1130718",
+  "name": "Skógafoss",
+  "country": "Islandia",
+  "continent": "Europa",
+  "kind": "Wodospad",
+  "point": {
+   "lat": 63.529722,
+   "lon": -19.513889
+  },
+  "text": "Pionową ścianę wody otaczają strome zielone zbocza. Przy dolnej krawędzi kadru wypatrz ludzi stojących na ciemnym żwirze.",
+  "photo": {
+   "file": "Skogafoss-02-2018-gje.jpg",
+   "sha1": "c198c62ae3288187931dcb0056241b261d30881a",
+   "author": "Gerd Eichmann",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q2154758",
+  "name": "Rishiri",
+  "country": "Japonia",
+  "continent": "Azja",
+  "kind": "Wulkan",
+  "point": {
+   "lat": 45.17865,
+   "lon": 141.241922
+  },
+  "text": "Szczyt Rishiri wyłania się z nisko wiszących chmur. Na ciemnym zboczu zostało jeszcze kilka białych smug śniegu.",
+  "photo": {
+   "file": "Mt Rishiri.jpg",
+   "sha1": "94769d70a469f290e11a45b70491c35d501a1486",
+   "author": "Japanexperterna",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q1133188",
+  "name": "Pałac w Mosznej",
+  "country": "Polska",
+  "continent": "Europa",
+  "kind": "Pałac",
+  "point": {
+   "lat": 50.441389,
+   "lon": 17.769444
+  },
+  "text": "Na tle chmur wyrastają strzeliste wieże pałacu. Porównaj ich ciemne hełmy z czerwonym dachem głównego skrzydła.",
+  "photo": {
+   "file": "Zamek w Mosznej 2024.jpg",
+   "sha1": "9e8c78f97cf8f30893afe15218e44a359fc81093",
+   "author": "Christinagrabelusshaikh",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q1075151",
+  "name": "Park Narodowy Paparoa",
+  "country": "Nowa Zelandia",
+  "continent": "Oceania",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": -42.0833,
+   "lon": 171.5
+  },
+  "text": "W Punakaiki ocean wciska się między ułożone warstwami skały Pancake Rocks. Na pionowych ścianach widać ich cienkie, poziome półki.",
+  "photo": {
+   "file": "Pancake Rocks 06.jpg",
+   "sha1": "8bbab393a3ecbbdd0c83a7b74105ce832a57f03b",
+   "author": "Krzysztof Golik",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
+  }
+ },
+ {
+  "id": "Q2266463",
+  "name": "Park Narodowy Chapada Diamantina",
+  "country": "Brazylia",
+  "continent": "Ameryka Południowa",
+  "kind": "Park narodowy",
+  "point": {
+   "lat": -12.880278,
+   "lon": -41.372222
+  },
+  "text": "Ponad kwitnącymi roślinami wznosi się masyw Morrão. Spójrz na jego niemal płaski wierzchołek pod ciemnymi chmurami.",
+  "photo": {
+   "file": "Morrão - Parque Nacional da Chapada Diamantina - Bahia 03.jpg",
+   "sha1": "49b8df700d76d6456920e17f627c7306fc506791",
+   "author": "Jeilsonandrade",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q429646",
+  "name": "Jezioro Maligne",
+  "country": "Kanada",
+  "continent": "Ameryka Północna",
+  "kind": "Jezioro",
+  "point": {
+   "lat": 52.661864,
+   "lon": -117.530494
+  },
+  "text": "Na tle wysokich gór nad Maligne Lake wyróżnia się niewielka grupa drzew. To charakterystyczna sylwetka Spirit Island.",
+  "photo": {
+   "file": "Spirit Island, Maligne Lake, Jasper NP.jpg",
+   "sha1": "7a83d9c8d8d7bfdae158c479e3af4eecb5e550fd",
+   "author": "Christian Abend from Laufen /, Bayern / Deutschland",
+   "license": "CC BY-SA 2.0",
+   "licensePath": "licenses/by-sa/2.0"
+  }
+ },
+ {
+  "id": "Q13035112",
+  "name": "Latarnia Cape Recife",
+  "country": "RPA",
+  "continent": "Afryka",
+  "kind": "Latarnia morska",
+  "point": {
+   "lat": -34.028881,
+   "lon": 25.701083
+  },
+  "text": "Na przylądku Recife czarne i białe pasy wyróżniają latarnię na tle nieba. Nad nimi widać czerwony dach.",
+  "photo": {
+   "file": "Cape Recife Lighthouse 01.jpg",
+   "sha1": "ff920b702fbe6b5d0e6410861a9295016566dade",
+   "author": "Mwgielink",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q1177961",
+  "name": "Lago di Misurina",
+  "country": "Włochy",
+  "continent": "Europa",
+  "kind": "Jezioro",
+  "point": {
+   "lat": 46.581944,
+   "lon": 12.253889
+  },
+  "text": "W spokojnej wodzie odbijają się góry i zabudowania nad jeziorem Misurina. Spróbuj odnaleźć w odbiciu jasny budynek z prawego brzegu.",
+  "photo": {
+   "file": "Lago di misurina.jpg",
+   "sha1": "f725748b09ceb1112f6f03e290cc1981170c3320",
+   "author": "User Giampaolo.Trapasso on it.wikipedia ; Improved Version: User ThomasKloiber",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q808400",
+  "name": "Barn Bluff",
+  "country": "Australia",
+  "continent": "Oceania",
+  "kind": "Góra",
+  "point": {
+   "lat": -41.724061,
+   "lon": 145.923042
+  },
+  "text": "Z doliny Waterfall Valley nad niską roślinnością wyrasta Barn Bluff. Po prawej zbocze góry znika w jasnej mgle.",
+  "photo": {
+   "file": "Barn Bluff from Waterfall Valley.jpg",
+   "sha1": "0588806ff5a695582a9f71be2ea7f7706f4dac20",
+   "author": "JJ Harrison ( https://www.jjharrison.com.au/ )",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ },
+ {
+  "id": "Q287760",
+  "name": "Jezioro Chungará",
+  "country": "Chile",
+  "continent": "Ameryka Południowa",
+  "kind": "Jezioro",
+  "point": {
+   "lat": -18.2425,
+   "lon": -69.1525
+  },
+  "text": "Po południu biała Parinacota odbija się w jeziorze Chungará. W ciemnej tafli można dostrzec niemal cały zarys wulkanu.",
+  "photo": {
+   "file": "Chile lauca parinacota2.jpg",
+   "sha1": "ec49393bd760bdff6b23f9b6cbdd826bcb24da69",
+   "author": "Fabolu",
+   "license": "CC BY-SA 3.0",
+   "licensePath": "licenses/by-sa/3.0"
+  }
+ }
+]

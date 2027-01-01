@@ -394,7 +394,11 @@ async function shelf(kind){
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.act===kind));
  clearAlbum();
  el.dataset.kind=kind;el.textContent='Wczytuję…';
- if(kind==='atlas')return showAtlas(el);
+ if(kind==='atlas'){
+  await atlasReady;
+  if(!el.hidden&&el.dataset.kind===kind)showAtlas(el);
+  return
+ }
  if(kind==='authors')return showAuthors(el);
  if(album){
   const rows=await loadPlayerData('shots');
@@ -441,9 +445,9 @@ async function playAction(a,el){
  case 'atlas':case 'authors':
   if(scene!=='explore')goHome();
   shelf(a);break;
- case 'frame':previewFrame(atlas[i]);break;
+ case 'frame':previewFrame(atlasItems[i]);break;
  case 'atlasMap':{
-  const camera=atlasCamera(atlas[i]);
+  const camera=atlasPoint(atlasItems[i]);
   if(!camera)return;
   closeDialog();by('shelf').hidden=true;
   openPlan(true,false,null,{center:coords(camera),z:13});break
@@ -515,7 +519,9 @@ async function openPanorama(id){
  if(current===i&&scene==='planner')travel.look(!!localPhotos[id])
 }
 
-globe.addCountries(cameraGroups(2).filter(g=>g.frames.length>1));
+const atlasReady=loadPlaces().then(()=>{
+ globe.addCountries(cameraGroups(2).filter(g=>g.frames.length>1||g.frames[0].photo))
+});
 
 // Optional direct links for a road view or a position on the public map.
 (async function startAtLocation(){
@@ -531,8 +537,9 @@ globe.addCountries(cameraGroups(2).filter(g=>g.frames.length>1));
  }else if(hash.startsWith('#360='))await openPanorama(hash.slice(5));
  else if(hash==='#autorzy')shelf('authors');
  else if(hash==='#atlas'||hash.startsWith('#atlas=')){
-  shelf('atlas');
-  const a=atlas.find(a=>a.id===hash.slice(7));
+  await shelf('atlas');
+  if(by('shelf').hidden||by('shelf').dataset.kind!=='atlas')return;
+  const a=atlasItems.find(a=>a.id===hash.slice(7));
   if(a)previewFrame(a)
  }
 })();

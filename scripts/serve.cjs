@@ -1,9 +1,11 @@
 'use strict';
-// A dependency-free local preview. Only regular files under dist/ are served.
+// The optional local pilot mounts reviewed file types from an isolated staging directory.
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
 const root = fs.realpathSync(path.resolve(__dirname, '../dist'));
+const pilot=require.main===module&&process.argv.includes('--pilot')
+  ? fs.realpathSync(path.resolve(__dirname,'../.work/places/preview')) : null;
 // Mirror the global production headers, leaving asset revalidation on for development.
 const [globalRules,...cacheRules]=fs.readFileSync(path.join(root,'_headers'),'utf8').trim().split(/\r?\n\r?\n/);
 const headers=Object.fromEntries(globalRules.split(/\r?\n/).slice(1).map(line=>line.trim().split(/: (.*)$/)));
@@ -22,10 +24,14 @@ function resolveAsset(raw) {
   if (name === '/') name = '/index.html';
   const parts = name.slice(1).split('/');
   if (parts.some(s => !s || s.startsWith('.') || s.includes('\\') || s.includes(':') || s.includes('\0'))) return;
+  const staged=pilot&&/^\/places\/(index\.json|[a-f0-9]{40}(?:-sm)?\.webp)$/.test(name)&&fs.existsSync(path.join(pilot,parts[1]));
+  const review=pilot&&/^\/review\.(html|css|js)$/.test(name);
+  const base=review?__dirname:staged?pilot:root;
+  if(pilot&&name==='/published.json')parts.splice(0,1,'places','index.json');
   let real;
-  try { real = fs.realpathSync(path.join(root,...parts)); } catch { return; }
+  try { real = fs.realpathSync(staged?path.join(base,parts[1]):path.join(base,...parts)); } catch { return; }
   const stat=fs.statSync(real);
-  if (!real.startsWith(root+path.sep) || !stat.isFile()) return;
+  if (!real.startsWith(base+path.sep) || !stat.isFile()) return;
   return {file:real,name,stat,type:types[path.extname(real).toLowerCase()] || 'application/octet-stream'};
 }
 function serve(req,res) {

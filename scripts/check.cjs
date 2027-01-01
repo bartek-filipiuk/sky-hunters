@@ -33,6 +33,22 @@ const core=['vendor/leaflet.js','vendor/suncalc.js','model.js','world.js','optic
 assert.deepEqual(scripts.filter(x=>core.includes(x)),core,'Sprawdź kolejność skryptów defer');
 for (const name of ['earth-blue-marble.jpg','earth-night.jpg','clouds.jpg','earth-blue-marble.webp','earth-night.webp','clouds.webp','moon.jpg','avatar.webp','space.webp','terrain/credits.txt'])exists('assets/'+name);
 for (const name of ['photos.txt','credits.txt','fonts/space2.ttf','fonts/manrope.ttf','vendor/icons.svg'])exists(name);
+for(const file of ['review.html','review.js','review.css','published.json','places/PL-batch.json']){
+  assert.equal(resolveAsset('/'+file),undefined);
+}
+const catalogue=JSON.parse(read('places/index.json'));
+const validatePlace=vm.runInNewContext(read('atlas.js')+'\nvalidPlace');
+assert(catalogue.length<=1000&&catalogue.every(validatePlace));
+assert.equal(new Set(catalogue.map(p=>p.id)).size,catalogue.length);
+const publishedFiles=new Set(['credits.txt','index.json']);
+for(const {photo} of catalogue)for(const ext of ['.webp','-sm.webp']){
+  const name=photo.sha1+ext;
+  assert(!publishedFiles.has(name));
+  publishedFiles.add(name);
+  exists('places/'+name)
+}
+assert.deepEqual(new Set(fs.readdirSync(path.join(dist,'places'))),publishedFiles);
+console.log(catalogue.length+' places, matching photos and private review boundary OK');
 const ids=missions.filter(m=>!m.area).map(m=>m.id);
 assert.equal(new Set(ids).size,ids.length);
 assert.deepEqual(sites.map(s=>s[0]).sort(),ids.slice().sort());
