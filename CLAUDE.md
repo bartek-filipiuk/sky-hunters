@@ -14,6 +14,7 @@ The optional API in scripts/api.cjs uses PostgreSQL. Read docs/BETA.md before co
 - atlas.js → credited still or panorama crop → play.js startFinder → local practice only. Keep camera pins separate from landmark coordinates. See docs/MISJE.md.
 - campaign.js → city guide, local XP, UTC streaks and badges.
 - editor.html → editor.js → exported JSON → play.js → projectQuest in scenery.js. Keep imported content out of rankings.
+- community.js → consent-gated Umami events on the production origin only. Keep URL parameters, player identifiers and photos out of analytics.
 - community.js → same-origin /api/ → scripts/api.cjs → PostgreSQL. Use the shared model to recalculate scores.
 
 #- Production runs the Dockerfile behind a TLS proxy, with the API and static files on the same origin. Check /healthz and docs/BETA.md before a release.

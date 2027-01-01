@@ -155,6 +155,7 @@ function frameImage(img,a){
  return true
 }
 function showAtlas(el){
+ sendUmami('atlas');
  const continents=[...new Set(atlas.map(a=>a.continent))];
  el.innerHTML=`<div class="shelftitle"><div><h2>Atlas widoków</h2><p>Oglądaj zdjęcia i panoramy 360° bez limitu czasu. W wizjerze możesz fotografować symulowane zjawiska poza rankingiem.</p></div>
  ${actionButton('home','X','','round','aria-label="Zamknij atlas"')}</div>

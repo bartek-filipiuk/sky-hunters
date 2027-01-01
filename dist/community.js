@@ -1,14 +1,29 @@
 'use strict';
 // Local records and account scores are deliberately separate.
-let signedIn=getData('signedIn',false)===true,metricsEnabled=getData('metrics',false)===true;
+// The original opt-in covered aggregate counters only.
+let signedIn=getData('signedIn',false)===true,metricsEnabled=getData('metricsV2',false)===true;
 async function api(action,data={}){
  const response=await fetch('/api/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(7000)});
  if(response.status===401){signedIn=false;putData('signedIn',false)}
  if(!response.ok)throw Error(String(response.status));
  return response.json()
 }
+window.addEventListener('storage',e=>{
+ if(e.key==='sky3.metricsV2'||e.key===null)metricsEnabled=getData('metricsV2',false)===true
+});
+function sendUmami(name){
+ if(!metricsEnabled||location.origin!=='https://skyhunters.67projects.app')return;
+ const payload={website:'7d26f07c-04bc-4451-bcfc-9a8ce62d0b10',hostname:location.hostname,
+  url:'/',title:document.title,language:navigator.language,screen:screen.width+'x'+screen.height,
+  referrer:document.referrer?new URL(document.referrer).origin:'',name};
+ fetch('https://stats.67projects.app/api/send',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
+  redirect:'error',keepalive:true,headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({type:'event',payload})}).catch(()=>{})
+}
 function countEvent(event){
- if(metricsEnabled)api('stat',{event}).catch(()=>{})
+ if(!metricsEnabled)return;
+ api('stat',{event}).catch(()=>{});
+ if(['start','shot','pass','timeout','repeat','share'].includes(event))sendUmami(event)
 }
 function visit(){
  if(!metricsEnabled)return;
@@ -20,7 +35,7 @@ function visit(){
   if(!age)countEvent('first');
   putData('lastVisit',day)
  }
- countEvent('visit')
+ countEvent('visit');sendUmami()
 }
 visit();
 let previousShot=false;
@@ -53,8 +68,10 @@ function accountButtons(){
   <div class="actions"><a class="secondary" href="editor.html">Edytor misji</a>${actionButton('stats','ChartNoAxesColumn','Statystyki','secondary')}</div>`
 }
 function privacy(){
- modal(`<h2>Statystyki bety</h2><p>Za zgodą wysyłamy liczby wejść, rozpoczętych rund, zdjęć, zaliczeń, ponownych prób, otwarć karty wyniku, minut aktywności, błędów i powrotów po 1 i 7 dniach. Serwer sumuje zdarzenia według dnia UTC bez zapisu zdjęć, identyfikatora gracza i treści błędu.</p><p>Ustawienie działa w tej przeglądarce. Wyłączenie zatrzymuje dalsze wysyłanie.</p>
- ${actionButton('consent','Check',metricsEnabled?'Wyłącz statystyki':'Włącz statystyki')}`)
+ modal(`<h2>Statystyki gry</h2><p>Za Twoją zgodą gra zlicza wizyty, powroty, aktywność, błędy i wyniki rund. W Umami (stats.67projects.app) mierzymy też wizyty, otwarcia Atlasu i panoram oraz przebieg gry.</p>
+ <p>Umami otrzymuje adres IP w ramach połączenia, informacje o przeglądarce, języku, rozdzielczości i domenie odsyłającej. Nie wysyłamy do niego zdjęć, nicku ani identyfikatora konta.</p>
+ <p>Zgodę możesz wycofać tutaj w każdej chwili. Ustawienie dotyczy tej przeglądarki.</p>
+ ${actionButton('consent','Check',metricsEnabled?'Wyłącz statystyki':'Włącz statystyki','primary','data-enable="'+!metricsEnabled+'"')}`)
 }
 async function account(){
  if(!signedIn){
@@ -92,8 +109,9 @@ async function communityAction(a,el){
  if(a==='ranking'||a==='week')return ranking(a==='week'?'week':'day');
  if(a==='stats')return privacy();
  if(a==='consent'){
-  metricsEnabled=!metricsEnabled;
-  putData('metrics',metricsEnabled);visit();closeDialog();toast(metricsEnabled?'Włączono statystyki':'Wyłączono statystyki');return
+  metricsEnabled=el.dataset.enable==='true';
+  const saved=putData('metricsV2',metricsEnabled);
+  visit();closeDialog();toast(saved?(metricsEnabled?'Włączono statystyki':'Wyłączono statystyki'):'Zmiana działa tylko w tej karcie.');return
  }
  if(a==='confirmErase'){
   modal('<h2>Usunąć konto?</h2><p>Wyniki online znikną bezpowrotnie. Album i rekordy lokalne pozostaną na urządzeniu.</p>'+actionButton('deleteAccount','Trash2','Usuń konto i wyniki')+actionButton('close','X','Anuluj','secondary'));return

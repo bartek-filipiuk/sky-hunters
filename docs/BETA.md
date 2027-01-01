@@ -45,6 +45,10 @@ Use the Dockerfile build pack on the main branch. For automatic releases use a s
 SELECT day, event, total FROM sky_stats ORDER BY day DESC, event;
 ```
 
+## Umami
+
+In Profile → Statistics, opt in to enable production analytics. Previous aggregate-only consent does not enable Umami. The game sends one pageview on load or opt-in and named events for atlas, panorama, start, shot, pass, timeout, repeat and share. Share counts opening the share flow. Only the production origin sends to stats.67projects.app/api/send. The payload omits account identifiers, query strings, hashes and referrer paths. The endpoint receives network metadata including the IP address. No external script runs in the game.
+
 ## Verification and release
 
 - Use npm run test:full, python3 scripts/browser-test.py 49173 and node scripts/api-test.cjs. The API suite creates and removes a uniquely named schema. Use a dedicated test database with CREATE privileges. The optional --load flag runs 1,000 simulated accounts on loopback. Never load-test public map or photo providers.

@@ -34,6 +34,42 @@ with sync_playwright() as pw:
     context.route('**/*', intercept)
     context.on('weberror', lambda event: errors.append(str(event.error)))
     context.set_default_timeout(8000)
+    # Serve local files under the release origin without contacting production.
+    origin = 'https://skyhunters.67projects.app/'
+    endpoint = 'https://stats.67projects.app/api/send'
+    events = []
+
+    def analytics(route):
+        req = route.request
+        if req.url == endpoint:
+            events.append(req.post_data_json['payload'])
+            route.fulfill(json={}, headers={'Access-Control-Allow-Origin': '*'})
+        elif req.url == origin+'api/stat':
+            route.fulfill(json={})
+        elif req.url.startswith(origin):
+            route.fulfill(response=context.request.get(url+req.url[len(origin):]))
+        else:
+            route.abort()
+
+    preview = context.new_page()
+    preview.route('**/*', analytics)
+    preview.goto(origin+'?private=1#sleza')
+    assert not events
+    with preview.expect_response(endpoint):
+        for action in ['profile', 'stats', 'consent']:
+            click(preview, action)
+    with preview.expect_response(endpoint):
+        click(preview, 'atlas')
+    assert [event.get('name') for event in events] == [None, 'atlas']
+    assert all(event['url']=='/' and 'id' not in event for event in events)
+    preview.keyboard.press('Escape')
+    for action in ['profile', 'stats', 'consent', 'atlas']:
+        click(preview, action)
+    preview.locator('#placeSearch').wait_for()
+    assert len(events)==2
+    preview.close()
+    print('Umami opt-in, sanitized pageview, Atlas event and opt-out OK')
+
     first, second = context.new_page(), context.new_page()
     for page in [first, second]:
         response = page.goto(url)

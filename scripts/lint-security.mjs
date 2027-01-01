@@ -5,7 +5,7 @@ const read=file=>readFileSync(new URL('../dist/'+file,import.meta.url),'utf8');
 function checkPolicy(policy){
  const directives=policy.split(';').map(d=>d.trim());
  for(const rule of ["script-src 'self'","base-uri 'none'","object-src 'none'","frame-ancestors 'none'",
-                    "connect-src 'self' https://api.panoramax.xyz"]){
+                    "connect-src 'self' https://api.panoramax.xyz https://stats.67projects.app/api/send"]){
   const name=rule.split(' ')[0];
   assert.deepEqual(directives.filter(d=>d.split(' ')[0]===name),[rule]);
  }

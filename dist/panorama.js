@@ -335,6 +335,7 @@ panoramax.veloroute.hamburg p1.geovisio.hillview.cz seespider.net www.panoramax.
   await prefetched(src)
  }
  function show(world){
+   sendUmami('panorama');
    init();foreign=world;wrap.hidden=false;wrap.inert=false;
    if(world){index=routeStart;photo=true}
    document.body.classList.add('at-ground');change()
