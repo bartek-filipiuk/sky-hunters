@@ -41,7 +41,8 @@ assert d.credit(dict(reviewed, revision=11)) == (None, 'review_outdated')
 # A second search must recheck the same file even when the WebP pair is cached.
 row = dict(image='Test.jpg', place='Q123', placeLabel='Test', type='Q8502', links='5', coord='Point(17 51)')
 with TemporaryDirectory() as tmp, patch.object(d, 'WORK', Path(tmp)), patch.object(d, 'OUT', Path(tmp)/'preview'), \
-        patch.object(d, 'candidates', return_value=[row]), patch.object(d, 'enrich'), patch.object(d, 'photo') as download:
+        patch.object(d, 'candidates', return_value=[row]), patch.object(d, 'enrich'), patch.object(d, 'photo') as download, \
+        patch.object(d, 'alternatives', return_value=[]) as alternatives:
     conflict = metadata()
     conflict['claims']['P275'] = ['Q20007257']
     with patch.object(d, 'image_info', side_effect=[{'Test.jpg': metadata()}, {'Test.jpg': conflict}]) as check:
@@ -51,13 +52,40 @@ with TemporaryDirectory() as tmp, patch.object(d, 'WORK', Path(tmp)), patch.obje
     reports = sorted((d.WORK/'rights').glob('*.json'))
     assert len(reports) == 2 and release.read(reports[1])['files'][0]['reason'] == 'structured_rights_mismatch'
     assert release.read(reports[0])['files'][0]['permalink'].endswith('oldid=10')
+    alternatives.return_value = [dict(row, image='Other.jpg'), dict(row, image='Denied.jpg')]
+    with patch.object(d, 'image_info', side_effect=[{'Test.jpg': conflict},
+                                                  {'Other.jpg': metadata(), 'Denied.jpg': conflict}]):
+        fallback = d.batch('PL', 1, set())
+        assert len(fallback) == 1 and fallback[0]['photo']['file'] == 'Other.jpg'
+        assert fallback[0]['commercialUse'] is False and download.call_count == 2
+    assert alternatives.call_args.args[0] == {'Q123': row}
+    good = metadata(Categories='Quality images of Poland')
+    assert d.photo_rank(row, {'Test.jpg': (None, good)}) > d.photo_rank(row, {'Test.jpg': (None, metadata())})
 print('Fresh search, provenance, revision and pre-download rights checks OK')
+
+with TemporaryDirectory() as tmp, patch.object(d, 'OUT', Path(tmp)), \
+        patch('sys.argv', ['discover.py', '--append', '--country', 'PL', '--limit', '1']):
+    original = dict(fallback[0], id='Q111', photo=dict(sha1='b'*40))
+    d.save(d.OUT/'index.json', [original])
+    with patch.object(d, 'batch', side_effect=[fallback, []]) as batch:
+        d.main()
+        try:
+            d.main()
+        except SystemExit as exc:
+            assert 'Incomplete batch' in str(exc)
+        else:
+            raise AssertionError('Incomplete batch replaced preview')
+        assert {'Q111', 'Q123', 'b'*40, 'a'*40} <= batch.call_args.args[2]
+    assert release.read(d.OUT/'index.json') == [original, *fallback]
+print('Incremental preview and incomplete rerun OK')
 
 assert d.locate({'coord': 'Point(17.02 51.1)'}) == {'lat': 51.1, 'lon': 17.02}
 assert not d.locate({'coord': 'Point(0 0)'})
 assert not d.locate({'coord': 'Point(... -5)'})
 assert not d.in_area(d.locate({'coord': 'Point(25.97 48.7)'}), 'PL')
 
+assert d.in_area(dict(lat=-17, lon=-179), 'FJ')
+assert not d.in_area(dict(lat=-17, lon=0), 'FJ')
 assert set(d.COUNTRIES) == set(d.WINDOWS)
 assert len(d.COUNTRIES) == len({row[0] for row in d.COUNTRIES.values()})
 for code, (_, _, _, _, lat, lon) in d.COUNTRIES.items():
@@ -85,8 +113,15 @@ with TemporaryDirectory() as tmp, patch.object(d, 'OUT', Path(tmp)), patch.objec
             assert image.format == 'WEBP' and image.width == width
 print('Discovery credits, coordinates, source restrictions, cache and image sizes OK')
 
-draft = dict(id='Q987654321', name='Test', kind='Lake', text='First', photo=dict(sha1='a'*40))
+draft = dict(id='Q987654321', commercialUse=False, name='Test', kind='Lake', text='First', photo=dict(sha1='a'*40))
 approval = dict(source=draft, previous=None, status='approved', name='Lake', kind='Lake', text='Reviewed')
+for flag in (True, None, 0, 'false'):
+    try:
+        release.decide([dict(draft, commercialUse=flag)], [], [])
+    except ValueError as exc:
+        assert 'sightseeing' in str(exc)
+    else:
+        raise AssertionError('Invalid commercial use policy')
 live = release.decide([], [draft], [approval])
 assert live == [dict(draft, name='Lake', text='Reviewed')]
 assert release.decide(live, [], [dict(source=live[0], previous=live[0], status='remove', reason='Withdrawn')]) == []

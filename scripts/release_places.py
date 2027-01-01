@@ -45,6 +45,8 @@ def decide(live, drafts, changes):
         elif status not in ('fix', 'rejected'):
             raise ValueError('Unknown decision')
     result = list(current.values())
+    if any(p.get('commercialUse') is not False for p in result):
+        raise ValueError('Third-party photos are for free sightseeing only')
     if len(result) > 1000 or len({p['photo']['sha1'] for p in result}) != len(result):
         raise ValueError('Catalogue limit or duplicate photo')
     return result

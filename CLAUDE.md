@@ -12,7 +12,7 @@ The optional API in scripts/api.cjs uses PostgreSQL. Read docs/BETA.md before co
 - scripts/terrain/sites.json → scripts/media.cjs → staged terrain in .work/. Match by ID.
 
 - atlas.js → credited still or panorama crop → play.js startFinder → local practice only. Keep camera pins separate from landmark coordinates. See docs/MISJE.md.
-- scripts/discover.py → live Commons rights checks → .work/places/preview → npm run pilot → atlas.js → map.js and world.js. Only approved releases belong in dist/places. See docs/WORLD-ATLAS.md.
+- scripts/discover.py → live Commons rights checks → .work/places/preview → npm run pilot → atlas.js → map.js and world.js. Use --append to preserve the queue. Only approved, free sightseeing entries with commercialUse set to false belong in dist/places. See docs/WORLD-ATLAS.md.
 - scripts/review.html → browser-local decisions → scripts/release_places.py → repeat rights checks on changed photos → dist/places. Keep the queue on the loopback pilot only.
 - campaign.js → city guide, local XP, UTC streaks and badges.
 - editor.html → editor.js → exported JSON → play.js → projectQuest in scenery.js. Keep imported content out of rankings.

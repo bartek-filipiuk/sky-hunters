@@ -51,6 +51,36 @@ COUNTRIES = {
     'VN': ('Q881', 'Wietnam', 'Azja', 'Hanoi', 21.03, 105.85),
     'ET': ('Q115', 'Etiopia', 'Afryka', 'Addis Abeby', 9.03, 38.74),
     'KZ': ('Q232', 'Kazachstan', 'Azja', 'Astany', 51.17, 71.43),
+    'CR': ('Q800', 'Kostaryka', 'Ameryka Północna', 'San José', 9.93, -84.08),
+    'GT': ('Q774', 'Gwatemala', 'Ameryka Północna', 'miasta Gwatemala', 14.63, -90.5),
+    'PA': ('Q804', 'Panama', 'Ameryka Północna', 'miasta Panama', 8.98, -79.52),
+    'CU': ('Q241', 'Kuba', 'Ameryka Północna', 'Hawany', 23.13, -82.38),
+    'EC': ('Q736', 'Ekwador', 'Ameryka Południowa', 'Quito', -0.18, -78.47),
+    'BO': ('Q750', 'Boliwia', 'Ameryka Południowa', 'Sucre', -19.04, -65.26),
+    'EG': ('Q79', 'Egipt', 'Afryka', 'Kairu', 30.04, 31.24),
+    'NA': ('Q1030', 'Namibia', 'Afryka', 'Windhuku', -22.56, 17.08),
+    'BW': ('Q963', 'Botswana', 'Afryka', 'Gaborone', -24.65, 25.91),
+    'UG': ('Q1036', 'Uganda', 'Afryka', 'Kampali', 0.35, 32.58),
+    'GH': ('Q117', 'Ghana', 'Afryka', 'Akry', 5.56, -0.2),
+    'SN': ('Q1041', 'Senegal', 'Afryka', 'Dakaru', 14.72, -17.47),
+    'NP': ('Q837', 'Nepal', 'Azja', 'Katmandu', 27.72, 85.32),
+    'BT': ('Q917', 'Bhutan', 'Azja', 'Thimphu', 27.47, 89.64),
+    'KR': ('Q884', 'Korea Południowa', 'Azja', 'Seulu', 37.57, 126.98),
+    'MY': ('Q833', 'Malezja', 'Azja', 'Kuala Lumpur', 3.14, 101.69),
+    'LK': ('Q854', 'Sri Lanka', 'Azja', 'Sri Dźajawardanapury Kotte', 6.9, 79.92),
+    'JO': ('Q810', 'Jordania', 'Azja', 'Ammanu', 31.95, 35.93),
+    'OM': ('Q842', 'Oman', 'Azja', 'Maskatu', 23.59, 58.41),
+    'FJ': ('Q712', 'Fidżi', 'Oceania', 'Suvy', -18.14, 178.44),
+    'WS': ('Q683', 'Samoa', 'Oceania', 'Apii', -13.83, -171.75),
+    'VU': ('Q686', 'Vanuatu', 'Oceania', 'Port Vila', -17.74, 168.32),
+    'FR': ('Q142', 'Francja', 'Europa', 'Paryża', 48.86, 2.35),
+    'DE': ('Q183', 'Niemcy', 'Europa', 'Berlina', 52.52, 13.4),
+    'AT': ('Q40', 'Austria', 'Europa', 'Wiednia', 48.21, 16.37),
+    'CH': ('Q39', 'Szwajcaria', 'Europa', 'Berna', 46.95, 7.45),
+    'CZ': ('Q213', 'Czechy', 'Europa', 'Pragi', 50.08, 14.44),
+    'SK': ('Q214', 'Słowacja', 'Europa', 'Bratysławy', 48.15, 17.11),
+    'GR': ('Q41', 'Grecja', 'Europa', 'Aten', 37.98, 23.73),
+    'PT': ('Q45', 'Portugalia', 'Europa', 'Lizbony', 38.72, -9.14),
 }
 # Commons structured data, P275 (licence) and P6216 (copyright status).
 LICENCES = {
@@ -61,7 +91,12 @@ LICENCES = {
 PILOT = 'IS JP PL NZ BR CA ZA IT AU CL'.split()
 KINDS = {'Q34038': 'Wodospad', 'Q8502': 'Góra', 'Q23397': 'Jezioro', 'Q8072': 'Wulkan',
          'Q23413': 'Zamek', 'Q39715': 'Latarnia morska', 'Q46169': 'Park narodowy',
-         'Q23442': 'Wyspa', 'Q35509': 'Jaskinia', 'Q35666': 'Lodowiec'}
+         'Q23442': 'Wyspa', 'Q35509': 'Jaskinia', 'Q35666': 'Lodowiec',
+         'Q40080': 'Plaża', 'Q39594': 'Zatoka', 'Q839954': 'Stanowisko archeologiczne',
+         'Q150784': 'Kanion', 'Q8514': 'Pustynia', 'Q473972': 'Obszar chroniony',
+         'Q43197': 'Delta rzeki', 'Q1714375': 'Rezerwat', 'Q179049': 'Rezerwat przyrody',
+         'Q3042249': 'Dzong', 'Q44613': 'Klasztor', 'Q39816': 'Dolina', 'Q185113': 'Przylądek',
+         'Q1161185': 'Wyspa wulkaniczna', 'Q1688297': 'Zamek pustynny', 'Q188025': 'Jezioro słone'}
 
 
 # Coarse pilot windows reject geographic outliers, not border disputes.
@@ -90,12 +125,44 @@ WINDOWS = {
     'VN': (8.3, 23.5, 102, 109.6),
     'ET': (3.3, 14.9, 32.9, 48.1),
     'KZ': (40.5, 55.5, 46.4, 87.4),
+    'CR': (8, 11.3, -86, -82.5),
+    'GT': (13.7, 17.9, -92.3, -88.1),
+    'PA': (7.1, 9.7, -83.1, -77.1),
+    'CU': (19.7, 23.4, -85, -74),
+    'EC': (-5.1, 1.8, -92, -75),
+    'BO': (-23, -9.6, -69.7, -57.4),
+    'EG': (21.9, 31.8, 24.6, 36.9),
+    'NA': (-29, -16.9, 11.6, 25.3),
+    'BW': (-26.91, -17.7, 19.9, 29.4),
+    'UG': (-1.5, 4.3, 29.5, 35.1),
+    'GH': (4.7, 11.2, -3.3, 1.3),
+    'SN': (12.3, 16.7, -17.6, -11.3),
+    'NP': (26.3, 30.5, 80, 88.3),
+    'BT': (26.6, 28.4, 88.7, 92.2),
+    'KR': (33, 38.7, 124.5, 132),
+    'MY': (0.8, 7.4, 99.5, 119.4),
+    'LK': (5.9, 10, 79.5, 82),
+    'JO': (29.1, 33.4, 34.9, 39.4),
+    'OM': (16.6, 26.5, 51.8, 60),
+    'FJ': (-21, -12, 176, -178),
+    'WS': (-14.1, -13.3, -172.9, -171.3),
+    'VU': (-20.4, -13, 166.4, 170.3),
+    'FR': (41.3, 51.2, -5.2, 9.6),
+    'DE': (47.2, 55.1, 5.8, 15.1),
+    'AT': (46.3, 49.1, 9.5, 17.2),
+    'CH': (45.8, 47.9, 5.9, 10.5),
+    'CZ': (48.5, 51.1, 12, 18.9),
+    'SK': (47.7, 49.7, 16.8, 22.6),
+    'GR': (34.7, 41.8, 19.3, 29.7),
+    'PT': (30, 42.2, -31.4, -6.1),
 }
 
 
 def in_area(point, code):
     south, north, west, east = WINDOWS[code]
-    return south <= point['lat'] <= north and west <= point['lon'] <= east
+    lon = point['lon']
+    inside = west <= lon <= east if west <= east else lon >= west or lon <= east
+    return south <= point['lat'] <= north and inside
 
 
 def measurements(records):
@@ -184,7 +251,7 @@ def candidates(code):
     if path.exists():
         return json.loads(path.read_text(encoding='utf8'))
     # Bound joins on large countries by starting with rarer landscape types.
-    large = code in ('US', 'IN', 'CN')
+    large = code in ('US', 'IN', 'CN', 'FR', 'DE')
     kinds = ('Q46169', 'Q34038', 'Q8072', 'Q39715', 'Q35509') if large else KINDS
     hint = 'hint:Query hint:optimizer "None".' if large else ''
     query = """SELECT ?place ?placeLabel ?image ?coord ?type ?links ?description WHERE {
@@ -364,6 +431,31 @@ def describe(row, kind, point, country):
     return f'{fact}, około {distance} km na {direction} od {city} w linii prostej.' if distance else fact+'.'
 
 
+def photo_rank(row, pages):
+    _, info = pages.get(filename(row), (None, {}))
+    categories = info.get('extmetadata', {}).get('Categories', {}).get('value', '').split('|')
+    quality = any(c.startswith(('Featured pictures', 'Quality images', 'Valued images')) for c in categories)
+    return int(row['links']) ** 0.5 + 4 * quality + min(info.get('width', 0), 4000) / 2000
+
+
+def alternatives(rows):
+    # Commons categories can include unrelated scenes. All substitutions still need visual review.
+    args = dict(format='json', action='wbgetentities', props='sitelinks', sitefilter='commonswiki',
+                ids='|'.join(rows))
+    entities = json.loads(fetch('https://www.wikidata.org/w/api.php?'+urlencode(args)))['entities']
+    for qid, row in rows.items():
+        category = entities.get(qid, {}).get('sitelinks', {}).get('commonswiki', {}).get('title', '')
+        if not category.startswith('Category:'):
+            continue
+        args = dict(format='json', action='query', list='categorymembers', cmtitle=category,
+                    cmtype='file', cmlimit=15)
+        members = json.loads(fetch('https://commons.wikimedia.org/w/api.php?'+urlencode(args)))['query']['categorymembers']
+        for member in members:
+            title = member['title']
+            if title.startswith('File:') and title.lower().endswith(('.jpg', '.jpeg')):
+                yield dict(row, image=quote(title[5:], safe=''))
+
+
 def shortlist(code):
     country = COUNTRIES[code]
     rows = candidates(code)
@@ -371,7 +463,10 @@ def shortlist(code):
     pool = defaultdict(list)
     excluded = Counter()
     seen = set()
-    for row in sorted(rows, key=lambda x: -int(x['links'])):
+    retry = {}
+    ranked_rows = sorted(rows, key=lambda r: photo_rank(r, pages), reverse=True)
+
+    def add(row):
         qid = row['place'].split('/')[-1]
         name = row['placeLabel']
         kind = KINDS[row['type'].split('/')[-1]]
@@ -379,27 +474,40 @@ def shortlist(code):
         point = locate(row)
         if not point or not in_area(point, code) or not re.fullmatch('Q[1-9][0-9]+', qid) or name == qid or len(name)>52:
             excluded['location_or_label'] += 1
-            continue
+            return
         if qid in REVIEW['exclude']:
             excluded['editorial'] += 1
-            continue
+            return
         if qid in seen or name in ('Ślęża','Kirkjufell','Fudżi','Mount Fuji'):
             excluded['duplicate'] += 1
-            continue
+            return
+        if qid not in REVIEW['photos']:
+            retry.setdefault(qid, row)
         if file not in pages:
             excluded['rights_review'] += 1
-            continue
+            return
         photo_record, info = pages[file]
         if (info.get('mime') != 'image/jpeg' or info['width'] < 1600 or info['height'] <= 0 or
                 not 1.08 <= info['width']/info['height'] <= 2.8 or not info.get('thumburl')):
             excluded['format_or_size'] += 1
-            continue
+            return
+        retry.pop(qid, None)
         seen.add(qid)
-        place = dict(id=qid, name=name, country=country[1], continent=country[2],
+        place = dict(id=qid, commercialUse=False, name=name, country=country[1], continent=country[2],
                      kind=kind, point=point, text=describe(row, kind, point, country),
                      photo=photo_record)
         pool[kind].append((place, info))
-    # Round-robin categories, with popular subjects first within each one.
+
+    for row in ranked_rows:
+        add(row)
+    if retry:
+        # Bound extra metadata requests per country, even if all primary sources failed.
+        fallback = [r for r in alternatives(dict(list(retry.items())[:3])) if filename(r) not in pages]
+        if fallback:
+            pages.update(check_sources(dict.fromkeys(filename(r) for r in fallback), code+'-alternatives'))
+            for row in sorted(fallback, key=lambda r: photo_rank(r, pages), reverse=True):
+                add(row)
+    # Rotate categories and keep the best eligible image per subject.
     ranked = [pair for i in range(len(rows)) for group in pool.values() for pair in group[i:i+1]]
     ranked.sort(key=lambda pair: pair[0]['id'] not in REVIEW['featured'])
     print(code, len(rows), 'rows,', len(ranked), 'eligible, exclusions', dict(excluded), flush=True)
@@ -467,17 +575,24 @@ def batch(code, limit, used):
     return records
 
 
-if __name__ == '__main__':
+def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--country', choices=COUNTRIES, nargs='+')
+    cli.add_argument('--append', action='store_true', help='Keep the existing preview and skip known places and photos')
     cli.add_argument('--limit', type=int, default=30)
     args = cli.parse_args()
     if not 1 <= args.limit <= 100:
         cli.error('Choose 1 to 100 places per country')
+    prior = []
     used = set()
+    if args.append:
+        if (OUT/'index.json').exists():
+            prior = json.loads((OUT/'index.json').read_text(encoding='utf8'))
+        published = json.loads((ROOT/'dist/places/index.json').read_text(encoding='utf8'))
+        used = {key for p in prior + published for key in (p['id'], p['photo']['sha1'])}
     all_places = []
     codes = list(dict.fromkeys(args.country or PILOT))
-    if args.limit*len(codes) > 1000:
+    if len(prior)+args.limit*len(codes) > 1000:
         cli.error('Choose at most 1,000 places per preview')
     for code in codes:
         try:
@@ -488,5 +603,9 @@ if __name__ == '__main__':
         raise SystemExit('Incomplete batch. Check the per-country reports and retry.')
     # Alternate countries so the first screen already spans the world.
     groups = [[p for p in all_places if p['country']==COUNTRIES[code][1]] for code in codes]
-    save(OUT / 'index.json', [p for row in zip(*groups) for p in row])
+    save(OUT / 'index.json', prior + [p for row in zip(*groups) for p in row])
     print(len(all_places), 'places staged at', OUT)
+
+
+if __name__ == '__main__':
+    main()

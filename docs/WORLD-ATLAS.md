@@ -59,7 +59,8 @@ These figures are planning targets. Count published places separately from candi
 - [ ] Publish stable country and place pages with original editorial value, share previews, a sitemap and links to the globe. Keep thin or unreviewed pages out of search.
 - [ ] Curate themed collections, regional itineraries, a random destination and daily photo challenges. Measure repeat visits and conversions with opt-in analytics.
 - [ ] Suggest quests for strong photos. Have an editor verify the camera, bearing, skyline, target, time window, zoom and scoring on different screen ratios before activation.
-- [ ] Test clearly labelled tourism partnerships, workshops, affiliate links and sponsored collections independently of scores.
+- [x] Reserve imported places for free sightseeing. The site operator excludes any place with third-party imagery from advertising, sponsorships, affiliate placement and paid content. This product policy does not change the original photo licence. The importer sets `commercialUse` to false. Release and runtime validation require this exact value. Keep future commercial collections separate and use only first-party material.
+- [x] Offer an email draft for each photo and place. Include the public place link and source, without player data. Hold uncertain rights before import regardless of reporting options.
 
 ## Reproduce the local pilot
 
@@ -76,8 +77,9 @@ Open [the Atlas](http://127.0.0.1:49186/#atlas) or [Gullfoss](http://127.0.0.1:4
 npm run discover -- --country US KE IN MX ID PE MA CN NO AR TZ PH TR CO TH MG ES VN ET KZ --limit 5
 ```
 
-This command builds a new local candidate list. Selection depends on source availability and the cache. The reviewed public catalogue is preserved across discovery runs. The preview supports up to 1,000 records. Large countries use a narrower category query to limit source processing.
+To extend an existing queue, use `npm run discover -- --append --country GH SN --limit 5`. The limit counts new places per country. The importer skips existing subjects and photos in the queue and release. It writes the preview index only after every requested country has enough candidates. Without `--append`, the command builds a new local candidate list. Selection depends on source availability and the cache. The reviewed public catalogue is preserved across discovery runs. The preview supports up to 1,000 records. Large countries use a narrower category query to limit source processing.
 
+- Ranking uses sitelink count, Commons quality categories and image width within each place type. For up to three subjects without an eligible primary photo per country, the importer tries up to 15 files from the Commons category linked by Wikidata. Check every selected image visually. A category may include unrelated views.
 - `scripts/places-review.json` lists featured and excluded QIDs. A preferred file in `photos` goes through the same checks as a Wikidata suggestion. A manual source check in `sources` requires a matching file fingerprint, Commons page revision, creator, attribution and licence. Keep the evidence URL with the review. Any author site must be a reviewed domain.
 - `.work/places/cache/` stores Wikidata results and measurements. Move `PL.json` and `PL-facts.json` aside to refresh Poland. The importer ignores legacy `*-commons.json` files.
 - Each search checks live Commons metadata, declaration of origin, warning categories and structured [licence](https://www.wikidata.org/wiki/Property:P275) and [copyright status](https://www.wikidata.org/wiki/Property:P6216) statements. Accept CC0 or CC BY / BY-SA 2.0, 2.5, 3.0 and 4.0 with a matching URL. Hold unsupported, conflicting or incomplete records before fetching images. Only inspect the supplied metadata. Never follow arbitrary source URLs automatically.

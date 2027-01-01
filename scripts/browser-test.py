@@ -591,11 +591,11 @@ with sync_playwright() as pw:
     click(page,'home')
     assert page.evaluate("!draft&&scene==='explore'&&!game")
     print('Atlas search, real drag, single start, score isolation, replay, timeout and 360 return OK')
-    place = dict(id='Q987654321', country='Polska', continent='Europa', kind='Jezioro',
+    place = dict(id='Q987654321', commercialUse=False, country='Polska', continent='Europa', kind='Jezioro',
                  name='Test <img src=x>', text='Opis', point=dict(lat=53, lon=19),
                  photo=dict(file='Lake.jpg', sha1='a'*40, author='A <b>B</b>', authorSite='example.org',
                             license='CC BY 4.0', licensePath='licenses/by/4.0'))
-    rows = [place, place, None, dict(place, id='../data'),
+    rows = [place, place, None, dict(place, id='Q126', commercialUse=True), dict(place, id='../data'),
             dict(place, id='Q123', photo=dict(place['photo'], license='CC0')),
             dict(place, id='Q125', photo=dict(place['photo'], authorSite='example.org/" onclick="alert(1)')),
             dict(place, id='Q124', photo=dict(place['photo'], sha1='../secret'))]
@@ -604,6 +604,12 @@ with sync_playwright() as pw:
     page.goto(url+'?test=place#atlas=Q987654321')
     expect(page.locator('.atlasBrief h2')).to_have_text(place['name'])
     expect(page.locator('.photoCredit a', has_text='example.org')).to_have_attribute('href', 'https://example.org/')
+    from urllib.parse import parse_qs, urlsplit
+    report = urlsplit(page.get_by_text('Zgłoś miejsce lub zdjęcie').get_attribute('href'))
+    assert report.scheme == 'mailto' and report.path == 'bartek@devince.dev'
+    params = parse_qs(report.query)
+    assert set(params) == {'subject', 'body'} and '#atlas=Q987654321' in params['body'][0]
+    assert 'File:Lake.jpg' in params['body'][0] and place['name'] in params['body'][0]
     assert not page.locator('.atlasBrief :is(b,img), [data-act=atlasStart]').count()
     assert page.evaluate("atlasItems.length===atlas.length+1 && !atlasCamera(atlasItems.at(-1))")
     click(page,'atlasMap')
