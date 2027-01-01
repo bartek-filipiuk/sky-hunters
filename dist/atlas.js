@@ -129,6 +129,7 @@ function validPlace(p){
  const text=v=>typeof v==='string'&&v.trim().length>0&&v.length<=350;
  return text(p?.id)&&/^Q[1-9]\d{0,14}$/.test(p.id)&&
   [p.name,p.country,p.continent,p.kind,p.text,p.photo?.author,p.photo?.file,p.photo?.license].every(text)&&
+  (p.photo.authorSite===undefined||text(p.photo.authorSite)&&/^(?:[a-z0-9-]+\.)+[a-z]{2,}$/.test(p.photo.authorSite))&&
   text(p.photo.sha1)&&/^[a-f0-9]{40}$/.test(p.photo.sha1)&&text(p.photo.licensePath)&&
   /^(?:publicdomain\/zero\/1\.0|licenses\/by(?:-sa)?\/(?:2\.0|2\.5|3\.0|4\.0))$/.test(p.photo.licensePath)&&
   p.photo.license===(p.photo.licensePath==='publicdomain/zero/1.0'?'CC0':'CC '+p.photo.licensePath.slice(9).replace('/',' ').toUpperCase())&&
@@ -150,7 +151,8 @@ async function loadPlaces(){
 }
 function atlasPoint(a){return a.point||atlasCamera(a)}
 function placePreview(a){
- const {file,author,license,licensePath}=a.photo;
+ const {file,author,authorSite,license,licensePath}=a.photo;
+ const site=authorSite?' (<a target="_blank" rel="noopener noreferrer" href="https://'+authorSite+'/">'+authorSite+'</a>)':'';
  const source='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file);
  modal(`<img class="placeImage" src="places/${a.photo.sha1}.webp" alt="${safe(a.name)}">
  <div class="atlasBrief"><h2>${safe(a.name)}</h2>
@@ -158,7 +160,7 @@ function placePreview(a){
  <p>${safe(a.text)}</p>
  <div class="atlasLinks">${actionButton('atlasMap','MapPin','Pokaż miejsce na mapie','textlink',indexAttr(atlasItems.indexOf(a)))}
  <a class="textlink" target="_blank" rel="noopener" href="https://www.wikidata.org/wiki/${a.id}">Wikidata</a></div>
- <small class="photoCredit">Fot. ${safe(author)} · <a target="_blank" rel="noopener" href="${source}">Wikimedia Commons · ${safe(file)}</a>
+ <small class="photoCredit">Fot. ${safe(author)}${site} · <a target="_blank" rel="noopener" href="${source}">Wikimedia Commons · ${safe(file)}</a>
  · <a target="_blank" rel="noopener" href="https://creativecommons.org/${licensePath}/">${safe(license)}</a> · WebP po zmianie rozmiaru na podanej licencji · <a target="_blank" rel="noopener" href="https://devince.dev/contact">Zgłoś błąd</a></small></div>`,'atlasDialog');
  by('dialog').querySelector('.placeImage').onerror=e=>e.target.alt='Zdjęcie niedostępne'
 }

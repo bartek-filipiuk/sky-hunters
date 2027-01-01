@@ -1,6 +1,7 @@
 """Build a local, unapproved World Atlas batch from Wikidata and Commons."""
 import argparse
 from collections import Counter, defaultdict
+from datetime import datetime, timezone
 from html.parser import HTMLParser
 from io import BytesIO
 import json
@@ -9,7 +10,7 @@ from pathlib import Path
 import re
 import time
 from urllib.error import HTTPError, URLError
-from urllib.parse import unquote, urlencode, urlsplit
+from urllib.parse import quote, unquote, urlencode, urlsplit
 from urllib.request import build_opener, HTTPRedirectHandler, Request
 
 from PIL import Image, ImageOps
@@ -50,6 +51,12 @@ COUNTRIES = {
     'VN': ('Q881', 'Wietnam', 'Azja', 'Hanoi', 21.03, 105.85),
     'ET': ('Q115', 'Etiopia', 'Afryka', 'Addis Abeby', 9.03, 38.74),
     'KZ': ('Q232', 'Kazachstan', 'Azja', 'Astany', 51.17, 71.43),
+}
+# Commons structured data, P275 (licence) and P6216 (copyright status).
+LICENCES = {
+    'CC BY 2.0': 'Q19125117', 'CC BY 2.5': 'Q18810333', 'CC BY 3.0': 'Q14947546', 'CC BY 4.0': 'Q20007257',
+    'CC BY-SA 2.0': 'Q19068220', 'CC BY-SA 2.5': 'Q19113751', 'CC BY-SA 3.0': 'Q14946043', 'CC BY-SA 4.0': 'Q18199165',
+    'CC0': 'Q6938433',
 }
 PILOT = 'IS JP PL NZ BR CA ZA IT AU CL'.split()
 KINDS = {'Q34038': 'Wodospad', 'Q8502': 'Góra', 'Q23397': 'Jezioro', 'Q8072': 'Wulkan',
@@ -199,24 +206,34 @@ def candidates(code):
     return rows
 
 
-def commons(rows):
-    titles = sorted({unquote(r['image'].split('/')[-1]).replace('_', ' ') for r in rows})
-    return image_info(titles)
+def filename(row):
+    original = unquote(row['image'].split('/')[-1]).replace('_', ' ')
+    return REVIEW['photos'].get(row['place'].split('/')[-1], original)
 
 
 def image_info(titles):
     pages = {}
     for i in range(0, len(titles), 40):
         names = titles[i:i+40]
-        args = dict(format='json', action='query', prop='imageinfo',
+        args = dict(format='json', action='query', prop='info|imageinfo',
                     titles='|'.join('File:'+t for t in names), iiurlwidth=1280,
-                    iiprop='url|size|sha1|mime|extmetadata',
-                    iiextmetadatafilter='Artist|Attribution|LicenseShortName|LicenseUrl|Restrictions')
+                    iiprop='url|size|sha1|mime|timestamp|extmetadata',
+                    iiextmetadatafilter='Artist|Attribution|LicenseShortName|LicenseUrl|Restrictions|License|Credit|Categories|AttributionRequired')
         url = 'https://commons.wikimedia.org/w/api.php?' + urlencode(args)
         response = json.loads(fetch(url))
-        for page in response['query']['pages'].values():
-            if 'imageinfo' in page:
-                pages[page['title'][5:]] = page['imageinfo'][0]
+        files = {'M'+str(p['pageid']): p for p in response['query']['pages'].values()
+                 if p.get('imageinfo') and 'lastrevid' in p}
+        if not files:
+            continue
+        args = dict(format='json', action='wbgetentities', props='claims', ids='|'.join(files))
+        entities = json.loads(fetch('https://commons.wikimedia.org/w/api.php?'+urlencode(args)))['entities']
+        for mid, page in files.items():
+            statements = entities.get(mid, {}).get('statements', {})
+            claims = {key: [row['mainsnak'].get('datavalue', {}).get('value', {}).get('id')
+                            for row in statements.get(key, []) if row['rank'] != 'deprecated']
+                      for key in ('P275', 'P6216')}
+            pages[page['title'][5:]] = dict(page['imageinfo'][0], revision=page['lastrevid'],
+                                             mediaId=mid, claims=claims)
     return pages
 
 
@@ -242,20 +259,84 @@ def credit(info):
     def field(key):
         return plain(meta.get(key, {}).get('value', ''))
 
-    author = field('Attribution') or field('Artist')
+    if not info:
+        return None, 'missing_file'
+    if (not re.fullmatch('[a-f0-9]{40}', info.get('sha1', '')) or not info.get('timestamp')
+            or not info.get('revision') or not info.get('mediaId')):
+        return None, 'missing_revision'
+    categories = field('Categories')
+    if meta.get('Restrictions', {}).get('value') != '' or not categories:
+        return None, 'restrictions'
+    if re.search(r'deletion request|nominated for deletion|speedy deletion|copyright violation|copyvio|'
+                 r'disputed|no (?:permission|source|license)|missing (?:permission|source|license)|'
+                 r'permission (?:pending|missing)|(?:license|licence) review (?:needed|failed)|'
+                 r'personality rights|trademark|non-commercial|fair use', categories, re.I):
+        return None, 'commons_warning'
+    artist = field('Artist')
+    author = field('Attribution') or artist
     author = author.removesuffix(' This file was uploaded with Commonist .')
-    if not author or len(author) > 160 or field('Restrictions') or re.search('unknown|anonymous|assumed|machine-readable|@', author, re.I):
-        return
-    license_name = field('LicenseShortName')
-    if license_name == 'CC0':
-        path = 'publicdomain/zero/1.0'
-    elif re.fullmatch(r'CC BY(-SA)? (2\.0|2\.5|3\.0|4\.0)', license_name):
-        path = 'licenses/'+license_name[3:].lower().replace(' ', '/')
-    else:
-        return
-    if not re.fullmatch(r'https?://creativecommons\.org/'+re.escape(path)+r'/?(?:deed\.[a-z-]+)?', field('LicenseUrl')):
-        return
-    return dict(author=author, license=license_name, licensePath=path)
+    if not artist or not author or len(author) > 160 or re.search('unknown|anonymous|assumed|machine-readable|@', author, re.I):
+        return None, 'unclear_author'
+    name = field('LicenseShortName')
+    if name not in LICENCES:
+        return None, 'unsupported_license'
+    zero = name == 'CC0'
+    path = 'publicdomain/zero/1.0' if zero else 'licenses/'+name[3:].lower().replace(' ', '/')
+    if (field('License') != name.lower().replace(' ', '-') or
+            field('AttributionRequired') != ('false' if zero else 'true') or
+            not re.fullmatch(r'https?://creativecommons\.org/'+re.escape(path)+r'(?:/(?:deed\.[a-z-]+)?)?', field('LicenseUrl'))):
+        return None, 'license_mismatch'
+    claims = info.get('claims', {})
+    if LICENCES[name] not in claims.get('P275', []) or claims.get('P6216') != ['Q88088423' if zero else 'Q50423863']:
+        return None, 'structured_rights_mismatch'
+    source = field('Credit')
+    if not source or re.search(r'unknown|assumed|machine-readable|no source', source, re.I):
+        return None, 'missing_source'
+    attribution = dict(author=author, license=name, licensePath=path)
+    reviewed = REVIEW['sources'].get(info['sha1'])
+    if reviewed:
+        if (info['revision'] != reviewed['revision'] or name != reviewed['license'] or
+                artist != reviewed['artist'] or author != reviewed.get('attribution', artist)):
+            return None, 'review_outdated'
+        if 'site' in reviewed:
+            attribution.update(author=artist, authorSite=reviewed['site'])
+        return attribution, 'source_reviewed'
+    if artist.startswith(author+'/') or artist.startswith(author+' /'):
+        return None, 'incomplete_credit'
+    if re.match(r'own work\b', source, re.I) or 'Self-published work' in categories.split('|'):
+        return attribution, 'self_published'
+    if re.search(r'(?:^|\|)(?:Items with VRTS permission confirmed|Flickr images verified by UploadWizard|'
+                 r'Flickr images uploaded by Flickr upload bot|(?:Flickr|Panoramio) images reviewed by [^|]+)(?:\||$)', categories):
+        return attribution, 'commons_provenance'
+    return None, 'check_original_source'
+
+
+def check_sources(expected, stage):
+    files = sorted(expected)
+    pages = image_info(files)
+    checked = datetime.now(timezone.utc)
+    report = []
+    accepted = {}
+    for file in files:
+        info = pages.get(file, {})
+        attribution, reason = credit(info)
+        photo = dict(file=file, sha1=info['sha1'], **attribution) if attribution else None
+        if photo and expected[file] is not None and photo != expected[file]:
+            photo, reason = None, 'source_or_credit_changed'
+        if photo:
+            accepted[file] = (photo, info)
+        evidence = {k: info[k] for k in ('sha1', 'timestamp', 'mediaId', 'revision', 'claims') if k in info}
+        if reason == 'source_reviewed':
+            evidence['source'] = REVIEW['sources'][info['sha1']]['source']
+        if 'revision' in evidence:
+            evidence['permalink'] = 'https://commons.wikimedia.org/w/index.php?oldid='+str(info['revision'])
+        report.append(dict(file=file, url='https://commons.wikimedia.org/wiki/File:'+quote(file, safe=''),
+                           passed=bool(photo), reason=reason, credit=attribution, **evidence))
+    path = WORK/'rights'/f"{checked:%Y%m%dT%H%M%S%fZ}-{stage}.json"
+    save(path, dict(checkedAt=checked.isoformat(), files=report))
+    held = Counter(row['reason'] for row in report if not row['passed'])
+    print(stage, len(accepted), 'passed,', sum(held.values()), 'held', dict(held), path, flush=True)
+    return accepted
 
 
 def locate(row):
@@ -286,10 +367,7 @@ def describe(row, kind, point, country):
 def shortlist(code):
     country = COUNTRIES[code]
     rows = candidates(code)
-    path = CACHE / (code+'-commons.json')
-    if not path.exists():
-        save(path, commons(rows))
-    pages = json.loads(path.read_text(encoding='utf8'))
+    pages = check_sources(dict.fromkeys(filename(row) for row in rows), code)
     pool = defaultdict(list)
     excluded = Counter()
     seen = set()
@@ -297,7 +375,7 @@ def shortlist(code):
         qid = row['place'].split('/')[-1]
         name = row['placeLabel']
         kind = KINDS[row['type'].split('/')[-1]]
-        file = unquote(row['image'].split('/')[-1]).replace('_', ' ')
+        file = filename(row)
         point = locate(row)
         if not point or not in_area(point, code) or not re.fullmatch('Q[1-9][0-9]+', qid) or name == qid or len(name)>52:
             excluded['location_or_label'] += 1
@@ -308,19 +386,18 @@ def shortlist(code):
         if qid in seen or name in ('Ślęża','Kirkjufell','Fudżi','Mount Fuji'):
             excluded['duplicate'] += 1
             continue
-        info = pages.get(file, {})
+        if file not in pages:
+            excluded['rights_review'] += 1
+            continue
+        photo_record, info = pages[file]
         if (info.get('mime') != 'image/jpeg' or info['width'] < 1600 or info['height'] <= 0 or
                 not 1.08 <= info['width']/info['height'] <= 2.8 or not info.get('thumburl')):
             excluded['format_or_size'] += 1
             continue
-        attribution = credit(info)
-        if not attribution:
-            excluded['rights_review'] += 1
-            continue
         seen.add(qid)
         place = dict(id=qid, name=name, country=country[1], continent=country[2],
                      kind=kind, point=point, text=describe(row, kind, point, country),
-                     photo=dict(file=file, sha1=info['sha1'], **attribution))
+                     photo=photo_record)
         pool[kind].append((place, info))
     # Round-robin categories, with popular subjects first within each one.
     ranked = [pair for i in range(len(rows)) for group in pool.values() for pair in group[i:i+1]]

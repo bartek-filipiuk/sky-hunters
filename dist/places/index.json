@@ -1324,9 +1324,10 @@
   "photo": {
    "file": "Sunrise at Paranal.jpg",
    "sha1": "a112e77c53406122f53a5f2fe34908513ed81305",
-   "author": "ESO",
+   "author": "ESO/José Francisco Salgado",
    "license": "CC BY 4.0",
-   "licensePath": "licenses/by/4.0"
+   "licensePath": "licenses/by/4.0",
+   "authorSite": "josefrancisco.org"
   }
  },
  {
@@ -3638,11 +3639,11 @@
    "lat": 6.114167,
    "lon": 124.889722
   },
-  "text": "Gęsty las na pierwszym planie otwiera się na jezioro Holon. Po przeciwnej stronie tafli widać strome ściany krateru.",
+  "text": "Chmury zahaczają o krawędź krateru wulkanu Parker. Spójrz na jezioro Holon i znajdź linię oddzielającą jasne odbicie nieba od cienia zbocza.",
   "photo": {
-   "file": "Lake Holon.jpg",
-   "sha1": "8aaaf970620321e7cca9fcc441a25f0d02332dda",
-   "author": "Noriah Jane Lambayan",
+   "file": "The Breathtaking View of Lake Holon.jpg",
+   "sha1": "f5bc9e55a25651ac597dc5d6fe6b6b8c82274588",
+   "author": "Jirahsupiter",
    "license": "CC BY-SA 4.0",
    "licensePath": "licenses/by-sa/4.0"
   }
@@ -3657,13 +3658,13 @@
    "lat": 39.305814,
    "lon": 35.946731
   },
-  "text": "Zza drzew wodospad spływa po szerokim skalnym stopniu. Wypatrz pośrodku ciemny klin rozdzielający dwie kurtyny wody.",
+  "text": "Woda spada kilkoma strugami ze skał porośniętych mchem. Tuż nad kamieniami w dole kadru wypatrz małą tęczę.",
   "photo": {
-   "file": "SIZIR SELALESI 2009 04 18.JPG",
-   "sha1": "2d900f1dbad8681b15c06f0bd5aa8d7101ccc6bc",
-   "author": "Kasım GÖKSU",
-   "license": "CC BY-SA 3.0",
-   "licensePath": "licenses/by-sa/3.0"
+   "file": "Sızır Çağlayanı (önden).jpg",
+   "sha1": "3b20bd99f2cd7d9992c91026eb9229e973e0b856",
+   "author": "Buzancar",
+   "license": "CC BY-SA 4.0",
+   "licensePath": "licenses/by-sa/4.0"
   }
  },
  {

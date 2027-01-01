@@ -12,8 +12,8 @@ The optional API in scripts/api.cjs uses PostgreSQL. Read docs/BETA.md before co
 - scripts/terrain/sites.json → scripts/media.cjs → staged terrain in .work/. Match by ID.
 
 - atlas.js → credited still or panorama crop → play.js startFinder → local practice only. Keep camera pins separate from landmark coordinates. See docs/MISJE.md.
-- scripts/discover.py → .work/places/preview → npm run pilot → atlas.js → map.js and world.js. Only approved releases belong in dist/places. See docs/WORLD-ATLAS.md.
-- scripts/review.html → browser-local decisions → scripts/release_places.py → dist/places. Keep the queue on the loopback pilot only.
+- scripts/discover.py → live Commons rights checks → .work/places/preview → npm run pilot → atlas.js → map.js and world.js. Only approved releases belong in dist/places. See docs/WORLD-ATLAS.md.
+- scripts/review.html → browser-local decisions → scripts/release_places.py → repeat rights checks on changed photos → dist/places. Keep the queue on the loopback pilot only.
 - campaign.js → city guide, local XP, UTC streaks and badges.
 - editor.html → editor.js → exported JSON → play.js → projectQuest in scenery.js. Keep imported content out of rankings.
 - community.js → consent-gated Umami events on the production origin only. Keep URL parameters, player identifiers and photos out of analytics.
@@ -32,6 +32,7 @@ For rendering changes verify both orientations, keyboard controls and the Canvas
 ### Verification
 - npm test — syntax, references, 60 quests at 20 locations and 648,000 scoring samples.
 - npm run test:full — also checks terrain, decodes all prepared panoramas and tests the offline photo importer.
+- npm run audit:places — online source checks for the entire release, with private reports in .work/places/rights/.
 - npm start -- --port 49173 — local preview at http://127.0.0.1:49173/.
 - python3 scripts/browser-test.py 49173 — Chromium, isolated storage and simulated third-party outages.
 - node scripts/api-test.cjs --load — isolated schema on a dedicated local test database.

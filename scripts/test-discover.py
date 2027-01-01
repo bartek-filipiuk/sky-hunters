@@ -10,19 +10,49 @@ import discover as d
 import release_places as release
 
 
-def metadata(artist='<b>Anna</b>', license='CC BY-SA 4.0', path='licenses/by-sa/4.0', restrictions=''):
-    fields = dict(Artist=artist, LicenseShortName=license, Restrictions=restrictions,
-                  LicenseUrl='https://creativecommons.org/'+path+'/')
-    return {'extmetadata': {k: {'value': v} for k, v in fields.items()}}
+def metadata(artist='<b>Anna</b>', license='CC BY-SA 4.0', path='licenses/by-sa/4.0', **extra):
+    zero = license == 'CC0'
+    fields = dict(Artist=artist, LicenseShortName=license, Restrictions='', Credit='Own work',
+                  Categories='Mountains', License=license.lower().replace(' ', '-'),
+                  AttributionRequired='false' if zero else 'true', LicenseUrl='https://creativecommons.org/'+path+'/')
+    fields.update(extra)
+    return dict(extmetadata={k: {'value': v} for k, v in fields.items()}, sha1='a'*40, revision=10,
+                timestamp='2020-06-05T00:00:00Z', mediaId='M1', width=1600, height=900, mime='image/jpeg',
+                thumburl='https://upload.wikimedia.org/wikipedia/commons/thumb/test.jpg',
+                claims=dict(P275=[d.LICENCES.get(license)], P6216=['Q88088423' if zero else 'Q50423863']))
 
 
-assert d.credit(metadata())['author'] == 'Anna'
-assert d.credit(metadata(license='CC0', path='publicdomain/zero/1.0'))
+assert d.credit(metadata())[0]['author'] == 'Anna'
+assert d.credit(metadata(license='CC0', path='publicdomain/zero/1.0'))[0]
 for author in ('', 'Unknown', 'Author assumed', 'a@example.org'):
-    assert not d.credit(metadata(artist=author))
-assert not d.credit(metadata(license='CC BY-NC 4.0', path='licenses/by-nc/4.0'))
-assert not d.credit(metadata(path='licenses/by/4.0'))
-assert not d.credit(metadata(restrictions='personality rights'))
+    assert d.credit(metadata(artist=author)) == (None, 'unclear_author')
+for denied in [metadata(license='CC BY-NC 4.0', path='licenses/by-nc/4.0'), metadata(path='licenses/by/4.0'),
+               metadata(Restrictions='personality rights'), metadata(Credit=''), metadata(Credit='external site'),
+               metadata(Categories='Waterfalls|Deletion requests June 2026'), metadata(AttributionRequired='false'),
+               metadata(LicenseUrl='https://creativecommons.org.invalid/licenses/by-sa/4.0'),
+               dict(metadata(), claims={}), dict(metadata(), revision=0), dict(metadata(), sha1='../escape'),
+               metadata(artist='Agency/Photographer', Attribution='Agency')]:
+    assert not d.credit(denied)[0]
+reviewed = dict(metadata('ESO/José Francisco Salgado', 'CC BY 4.0', 'licenses/by/4.0', Attribution='ESO'),
+                sha1='a112e77c53406122f53a5f2fe34908513ed81305', revision=1010259308)
+assert d.credit(reviewed)[0]['authorSite'] == 'josefrancisco.org'
+assert d.credit(dict(reviewed, revision=11)) == (None, 'review_outdated')
+
+# A second search must recheck the same file even when the WebP pair is cached.
+row = dict(image='Test.jpg', place='Q123', placeLabel='Test', type='Q8502', links='5', coord='Point(17 51)')
+with TemporaryDirectory() as tmp, patch.object(d, 'WORK', Path(tmp)), patch.object(d, 'OUT', Path(tmp)/'preview'), \
+        patch.object(d, 'candidates', return_value=[row]), patch.object(d, 'enrich'), patch.object(d, 'photo') as download:
+    conflict = metadata()
+    conflict['claims']['P275'] = ['Q20007257']
+    with patch.object(d, 'image_info', side_effect=[{'Test.jpg': metadata()}, {'Test.jpg': conflict}]) as check:
+        assert len(d.batch('PL', 1, set())) == 1
+        assert d.batch('PL', 1, set()) == []
+        assert check.call_count == 2 and download.call_count == 1
+    reports = sorted((d.WORK/'rights').glob('*.json'))
+    assert len(reports) == 2 and release.read(reports[1])['files'][0]['reason'] == 'structured_rights_mismatch'
+    assert release.read(reports[0])['files'][0]['permalink'].endswith('oldid=10')
+print('Fresh search, provenance, revision and pre-download rights checks OK')
+
 assert d.locate({'coord': 'Point(17.02 51.1)'}) == {'lat': 51.1, 'lon': 17.02}
 assert not d.locate({'coord': 'Point(0 0)'})
 assert not d.locate({'coord': 'Point(... -5)'})
@@ -35,8 +65,8 @@ for code, (_, _, _, _, lat, lon) in d.COUNTRIES.items():
 
 data = BytesIO()
 Image.new('RGB', (1600, 900)).save(data, 'JPEG')
-source = 'https://upload.wikimedia.org/wikipedia/commons/thumb/test.jpg'
-info = dict(sha1='a'*40, thumburl=source)
+info = metadata()
+source = info['thumburl']
 with TemporaryDirectory() as tmp, patch.object(d, 'OUT', Path(tmp)), patch.object(d, 'fetch', return_value=data.getvalue()) as fetch:
     for invalid in [dict(info, sha1='../escape'), dict(info, thumburl=source.replace('.org', '.org.invalid'))]:
         try:
@@ -74,25 +104,33 @@ print('Editorial decisions, stale export rejection, withdrawal and published cre
 
 # Check the full release path with isolated public files and no network.
 with TemporaryDirectory() as tmp, patch.object(d, 'WORK', Path(tmp)), patch.object(d, 'OUT', Path(tmp)/'drafts'), patch.object(release, 'PUBLIC', Path(tmp)/'live'):
-    source_photo = dict(file='Test.jpg', sha1=info['sha1'], **d.credit(metadata()))
+    source_photo = dict(file='Test.jpg', sha1=info['sha1'], **d.credit(info)[0])
     item = dict(draft, photo=source_photo)
     d.save(d.OUT/'index.json', [item])
     d.save(release.PUBLIC/'index.json', [])
     action = dict(approval, source=item)
     with patch.object(d, 'fetch', return_value=data.getvalue()):
         d.photo(info)
-    with patch.object(d, 'image_info', return_value={}):
+    for changed in [{}, {'Test.jpg': dict(info, sha1='b'*40)}, {'Test.jpg': metadata(artist='Eva')}]:
+        with patch.object(d, 'image_info', return_value=changed):
+            try:
+                release.release([action])
+            except ValueError as error:
+                assert 'rights changed' in str(error)
+            else:
+                raise AssertionError('Changed or missing source accepted')
+    with patch.object(d, 'fetch', side_effect=TimeoutError):
         try:
             release.release([action])
-        except ValueError as error:
-            assert 'rights changed' in str(error)
+        except TimeoutError:
+            pass
         else:
-            raise AssertionError('Missing rights accepted')
-    assert release.read(release.PUBLIC/'index.json') == []
-    with patch.object(d, 'image_info', return_value={'Test.jpg': dict(info, **metadata())}):
+            raise AssertionError('Release without a live source check')
+    assert release.read(release.PUBLIC/'index.json') == [] and not list(release.PUBLIC.glob('*.webp'))
+    with patch.object(d, 'image_info', return_value={'Test.jpg': info}):
         release.release([action])
     approved = release.read(release.PUBLIC/'index.json')
     assert len(approved) == 1 and len(list(release.PUBLIC.glob('*.webp'))) == 2
     release.release([dict(source=item, previous=approved[0], reason='Withdrawn', status='remove')])
     assert release.read(release.PUBLIC/'index.json') == [] and not list(release.PUBLIC.glob('*.webp'))
-print('Missing rights blocked, release and rollback to empty catalogue OK')
+print('Missing or changed rights and network outage blocked, release and rollback OK')

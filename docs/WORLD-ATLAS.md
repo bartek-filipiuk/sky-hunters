@@ -35,9 +35,11 @@ These figures are planning targets. Count published places separately from candi
 - [ ] Check geographic precision against an independent source, especially for borders and islands. Independently verify measurements before quoting them.
 - [ ] Flag near duplicates by location and visual similarity, including existing game assets. Replace poor images and hold sensitive sites.
 - [x] Recheck each selected source fingerprint, creator, declared restrictions and licence against live Commons metadata at export. Include the file title, source link, author, licence link and conversion notice.
-- [ ] Archive file revision history and review additional rights and individual terms before commercial distribution. Hold ambiguous items regardless of score.
+- [x] Screen live Commons metadata and structured rights statements before downloading or reusing a cached image. Archive the revision, fingerprint, credit and decision for each check. Hold ambiguous sources regardless of score.
+- [ ] Review additional rights and individual terms before commercial distribution. Commons metadata can be inaccurate and the structured statements can derive from the same description.
 - [x] Export approved rows and their exact image pairs, generate credits, link the contact page and allow explicit withdrawal.
-- [ ] Monitor broken links and upstream attribution changes.
+- [x] Support a read-only audit of all released photos.
+- [ ] Schedule monitoring for broken links and upstream attribution changes.
 - [ ] Publish a versioned snapshot with a previous version ready for rollback. Verify the default build cannot serve drafts. Test on a physical phone, slow connection and failed image requests.
 - [ ] Measure how often visitors open another place, move to the map and start a round. Compare with the baseline before expanding.
 
@@ -76,8 +78,10 @@ npm run discover -- --country US KE IN MX ID PE MA CN NO AR TZ PH TR CO TH MG ES
 
 This command builds a new local candidate list. Selection depends on source availability and the cache. The reviewed public catalogue is preserved across discovery runs. The preview supports up to 1,000 records. Large countries use a narrower category query to limit source processing.
 
-- `scripts/places-review.json` lists featured and excluded QIDs. Featuring a subject does not approve it for publication.
-- `.work/places/cache/` stores source snapshots and facts. For a fresh query, move the country's three JSON cache files together to a backup directory before rerunning. The snapshots have no automatic expiry.
+- `scripts/places-review.json` lists featured and excluded QIDs. A preferred file in `photos` goes through the same checks as a Wikidata suggestion. A manual source check in `sources` requires a matching file fingerprint, Commons page revision, creator, attribution and licence. Keep the evidence URL with the review. Any author site must be a reviewed domain.
+- `.work/places/cache/` stores Wikidata results and measurements. Move `PL.json` and `PL-facts.json` aside to refresh Poland. The importer ignores legacy `*-commons.json` files.
+- Each search checks live Commons metadata, declaration of origin, warning categories and structured [licence](https://www.wikidata.org/wiki/Property:P275) and [copyright status](https://www.wikidata.org/wiki/Property:P6216) statements. Accept CC0 or CC BY / BY-SA 2.0, 2.5, 3.0 and 4.0 with a matching URL. Hold unsupported, conflicting or incomplete records before fetching images. Only inspect the supplied metadata. Never follow arbitrary source URLs automatically.
+- `.work/places/rights/` stores dated JSON reports for searches, release checks and audits. Inspect `passed: false` and `reason` before reviewing a replacement. Preserve this private directory with editorial backups. Run `npm run audit:places` to compare the complete local release against Commons. A mismatch exits nonzero and leaves the catalogue unchanged.
 - `.work/places/*-batch.json` contains selections and rejection counts. Coarse geographic windows can miss offshore territories or admit disputed locations.
 - `.work/places/preview/` holds the generated index and WebP pairs keyed by the Commons source fingerprint. The local pilot binds to loopback. Standard builds serve only `dist/`, which holds the reviewed release.
 - `npm run test:full` runs offline checks. Run `python3 scripts/browser-test.py 49185` against `npm start -- --port 49185` to verify the default game with a simulated catalogue.

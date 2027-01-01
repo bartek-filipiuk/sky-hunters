@@ -55,11 +55,23 @@ def credits(places):
              'Zgłoszenia i poprawki · https://devince.dev/contact']
     for place in places:
         photo = place['photo']
+        author = photo['author']
+        if 'authorSite' in photo:
+            author += ' ('+photo['authorSite']+')'
         lines.extend(['', place['name']+' · https://www.wikidata.org/wiki/'+place['id'],
-                      photo['author']+' · '+photo['file'],
+                      author+' · '+photo['file'],
                       'https://commons.wikimedia.org/wiki/File:'+quote(photo['file'], safe=''),
                       photo['license']+' · https://creativecommons.org/'+photo['licensePath']+'/'])
     return '\n'.join(lines)+'\n'
+
+
+def check(photos, stage):
+    expected = {p['file']: p for p in photos}
+    if len(expected) != len(photos):
+        raise ValueError('Duplicate Commons file')
+    passed = d.check_sources(expected, stage)
+    if len(passed) != len(expected):
+        raise ValueError('Source or rights changed for '+', '.join(sorted(expected.keys() - passed.keys())))
 
 
 def release(changes):
@@ -67,12 +79,8 @@ def release(changes):
     places = decide(live, read(d.OUT/'index.json'), changes)
     previous = {p['photo']['sha1']: p['photo'] for p in live}
     modified = [p['photo'] for p in places if p not in live]
-    pages = d.image_info([ph['file'] for ph in modified])
-    for photo in modified:
-        info = pages.get(photo['file'], {})
-        rights = d.credit(info)
-        if not rights or photo != dict(file=photo['file'], sha1=info['sha1'], **rights):
-            raise ValueError('Source or rights changed for '+photo['file'])
+    if modified:
+        check(modified, 'release')
     with TemporaryDirectory(dir=d.WORK) as temp:
         stage = Path(temp)
         for place in places:
@@ -106,4 +114,10 @@ if __name__ == '__main__':
     import sys
     if len(sys.argv) != 2:
         raise SystemExit('Pass the review JSON exported by the local panel')
-    release(read(Path(sys.argv[1])))
+    if sys.argv[1] == '--audit':
+        try:
+            check([p['photo'] for p in read(PUBLIC/'index.json')], 'published')
+        except ValueError as exc:
+            raise SystemExit(str(exc)) from exc
+    else:
+        release(read(Path(sys.argv[1])))

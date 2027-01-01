@@ -11,6 +11,32 @@
     "Q498671": "Jezioro Hillier",
     "Q255010": "Parinacota"
   },
+  "photos": {
+    "Q1582571": "The Breathtaking View of Lake Holon.jpg",
+    "Q5626513": "Sızır Çağlayanı (önden).jpg"
+  },
+  "sources": {
+    "08ebed48fbaa968abe57e5be2534b3de981fa128": {
+      "source": "https://www.flickr.com/photos/axelkr/7622876302/",
+      "revision": 1082661637,
+      "artist": "Axel Kristinsson from Reykjavík, Iceland",
+      "license": "CC BY 2.0"
+    },
+    "f725748b09ceb1112f6f03e290cc1981170c3320": {
+      "source": "https://commons.wikimedia.org/w/index.php?oldid=1285342848#filehistory",
+      "revision": 1285342848,
+      "artist": "User Giampaolo.Trapasso on it.wikipedia ; Improved Version: User ThomasKloiber",
+      "license": "CC BY-SA 3.0"
+    },
+    "a112e77c53406122f53a5f2fe34908513ed81305": {
+      "source": "https://www.eso.org/public/images/vlt-jfs_6666/",
+      "revision": 1010259308,
+      "artist": "ESO/José Francisco Salgado",
+      "attribution": "ESO",
+      "license": "CC BY 4.0",
+      "site": "josefrancisco.org"
+    }
+  },
   "exclude": {
     "Q2666846": "Industrial pipes dominate the island view",
     "Q1052532": "Amber specimen instead of Cedar Lake",
