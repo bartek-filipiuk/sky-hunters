@@ -427,7 +427,14 @@ with sync_playwright() as pw:
     assert page.locator('#dialog [data-act=frame]').count()>=24
     click(page,'close')
     initial=page.evaluate("leaflet.getZoom()")
-    page.locator('.photoCluster').first.click()
+    # Leaflet also mounts pins in the buffer outside the visible map.
+    clusters = page.locator('.photoCluster')
+    hit = clusters.evaluate_all('''pins => pins.findIndex(pin => {
+        const {x,y,width,height} = pin.getBoundingClientRect();
+        return document.elementFromPoint(x+width/2,y+height/2) === pin;
+    })''')
+    assert hit >= 0, 'No clickable photo group in the Poland viewport'
+    clusters.nth(hit).click()
     wait_zoom(f"leaflet.getZoom()>{initial+0.8}")
     click(page,'home')
     country.click()

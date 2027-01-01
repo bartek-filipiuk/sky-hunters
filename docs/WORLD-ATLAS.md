@@ -2,7 +2,7 @@
 
 Visitors can discover places without starting a round. A pin identifies the subject of the photo. A camera position needs separate evidence. A place may have a panorama, a quest, both or neither.
 
-**Current milestone** · The static catalogue contains 200 sightseeing places across 30 countries. The first 100 came from the ten-country pilot. The next 100 cover 20 additional countries, with five selections per country. Each has a Polish visual clue, a credited photo and a thumbnail. The next geographic priorities are Central America, West Africa, the Middle East and Pacific islands.
+**Current milestone** · The static catalogue contains 350 free sightseeing places across 60 countries. The first 200 covered 30 countries. The third release adds five places per country in 30 more countries across six continents. Each has a Polish visual clue, a credited photo, a thumbnail and a report link. The next target is 550 places across 100 countries, prioritising the Caribbean, Central Asia, Africa and the Balkans.
 
 ## Milestones
 
@@ -12,6 +12,7 @@ Visitors can discover places without starting a round. A pin identifies the subj
 | Local pilot | 300 candidates | 300–500 | 60 | Reproducible import and a working globe, map and Atlas |
 | First release | Up to 100 approved | At least one per place | 60 | Every item checked, rollback rehearsed |
 | Geographic expansion | 200 | 200 | 60 | 30 countries represented on the globe, map and Atlas |
+| Third release | 350 | 350 | 60 | 60 countries, report links and free sightseeing policy |
 | Global MVP | 2,000 | 3,000 | 100 | Regional coverage reviewed, viewport delivery and load tests pass |
 | Larger catalogue | 10,000 | 15,000 | 300 | Incremental imports, review capacity and delivery costs measured |
 | Long term | 50,000+ | 100,000+ | 1,000+ | Expand only while quality and operating costs stay acceptable |

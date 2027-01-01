@@ -8,7 +8,7 @@ Kod gry leży bezpośrednio w [dist/](dist/). Tutaj `dist` to źródła, które 
 
 ## Playable MVP
 
-The Atlas includes 200 sightseeing places across 30 countries and 30 practice frames. The main game has 20 locations, 60 quests and 60 virtual viewpoints. Use the Wrocław button for eight city landmarks. The three tracks have separate records. The first daily viewfinder entry consumes the UTC attempt. Albums, XP and 25 badges are local.
+The Atlas includes 350 sightseeing places across 60 countries and 30 practice frames. The main game has 20 locations, 60 quests and 60 virtual viewpoints. Use the Wrocław button for eight city landmarks. The three tracks have separate records. The first daily viewfinder entry consumes the UTC attempt. Albums, XP and 25 badges are local.
 
 - Run `npm start` to play as a guest. Serve only `dist/`.
 - Open `/#wroclaw` for the campaign or `/editor.html` to test and export a quest. Load its JSON under the help button in the game.

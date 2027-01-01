@@ -24,7 +24,7 @@ def metadata(artist='<b>Anna</b>', license='CC BY-SA 4.0', path='licenses/by-sa/
 
 assert d.credit(metadata())[0]['author'] == 'Anna'
 assert d.credit(metadata(license='CC0', path='publicdomain/zero/1.0'))[0]
-for author in ('', 'Unknown', 'Author assumed', 'a@example.org'):
+for author in ('', 'Unknown', 'Author assumed', 'Agency (Photographer name)', 'a@example.org'):
     assert d.credit(metadata(artist=author)) == (None, 'unclear_author')
 for denied in [metadata(license='CC BY-NC 4.0', path='licenses/by-nc/4.0'), metadata(path='licenses/by/4.0'),
                metadata(Restrictions='personality rights'), metadata(Credit=''), metadata(Credit='external site'),

@@ -342,7 +342,7 @@ def credit(info):
     artist = field('Artist')
     author = field('Attribution') or artist
     author = author.removesuffix(' This file was uploaded with Commonist .')
-    if not artist or not author or len(author) > 160 or re.search('unknown|anonymous|assumed|machine-readable|@', author, re.I):
+    if not artist or not author or len(author) > 160 or re.search('unknown|anonymous|assumed|machine-readable|photographer name|your name|@', author, re.I):
         return None, 'unclear_author'
     name = field('LicenseShortName')
     if name not in LICENCES:
