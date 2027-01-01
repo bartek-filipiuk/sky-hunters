@@ -63,27 +63,39 @@ async function refreshDay(){
  by('dayBadge').textContent=validPoints(result?.points)?' · '+money(result.points):''
 }
 function updateCarousel(){let el=by('cards');document.querySelector('[data-act="prev"]').disabled=el.scrollLeft<4;document.querySelector('[data-act="next"]').disabled=el.scrollWidth-el.scrollLeft<el.clientWidth+4}
-function updateMission(i,focus=true){
+function updateMission(i,focus=true,welcome=false){
  draft=null;current=i;let m=chosen();
  dailyDay=null;rival=null;
- by('mission').innerHTML=`<div class="entrance">
-  <div class="tracks" role="group" aria-label="Rodzaj misji">
+ const tracks=`<div class="tracks" role="group" aria-label="Rodzaj misji">
    ${catalog[i].map((q,k)=>actionButton(['classic','pro'][k]||'track',['Camera','Target'][k]||'Award',trackName(q),'','data-index="'+k+'" aria-pressed="'+(q===m)+'"')).join('')}
-  </div>
+  </div>`;
+ const details=actionButton('details','Info','','round','aria-label="Szczegóły misji" title="Szczegóły misji"');
+ const brief=welcome?`<div class="welcome">
+   <h1>Odkrywaj świat. <span>Poluj na kadr.</span></h1>
+   <p>Oglądaj zdjęcia i panoramy od Wrocławia po Himalaje. W misjach złap pełnię lub zorzę nad szczytem.</p>
+   <div class="starter">${icon(m.icon)}<span>Misja na start <strong>${m.line} ${m.line2}</strong></span>${details}</div>
+   <div class="meta"><span>${icon('Timer')}90 sekund</span><b></b><span>${icon('Camera')}1 zdjęcie</span><b></b><span>${icon('Trophy')}do 10 000 pkt</span></div>
+   ${tracks}
+  </div>`:`${tracks}
   <h1 class="${Math.max(m.line.length,m.line2.length)>=10?'long':''}">${m.line} <br>${m.line2}</h1>
   <div class="meta"><span>${icon('MapPin')}${m.country}</span><b></b><span>${icon('Timer')}90 s</span><b></b><span>${icon('ChartNoAxesColumn')}${m.difficulty}</span></div>
-  <p>${m.text}</p>
-  <div class="action">${actionButton('plan','Camera','Rozpocznij misję')}${actionButton('details','Info','','round','aria-label="Szczegóły misji" title="Szczegóły misji"')}</div>
+  <p>${m.text}</p>`;
+ by('mission').innerHTML=`<div class="entrance">
+  ${brief}
+  <div class="action">${actionButton('plan','Camera',welcome?'Zagraj':'Rozpocznij misję')}${welcome?actionButton('atlas','Earth','Zwiedzaj świat','secondary'):details}</div>
  </div>`;
  document.querySelectorAll('.card').forEach((el,k)=>{el.classList.toggle('selected',k===i);el.setAttribute('aria-pressed',String(k===i))});
  if(focus){travel.reset();globe.focus(i);ensureCard()}
 }
-function ensureCard(){let c=by('cards').children[current];if(c)c.scrollIntoView({block:'nearest',inline:'nearest',behavior:reduce()?'instant':'smooth'})}
+function ensureCard(){
+ const cards=by('cards'),card=cards.children[current];
+ if(card&&(current||cards.scrollLeft))card.scrollIntoView({block:'nearest',inline:'nearest',behavior:reduce()?'instant':'smooth'})
+}
 by('cards').addEventListener('scroll',updateCarousel,{passive:true});new ResizeObserver(updateCarousel).observe(by('cards'));
 function boot(){
  const q=quests.find(q=>location.hash==='#'+q.key);
  current=q?.i??0;track=q?.slot??0;
- drawCards();globe=createGlobe(missions,updateMission);updateMission(current,false);globe.focus(current,true);ensureCard();updateSound()
+ drawCards();globe=createGlobe(missions,updateMission);updateMission(current,false,!q);globe.focus(current,true);ensureCard();updateSound()
 }
 function layers(){
  const el=by('layers');el.hidden=!el.hidden;el.innerHTML=['Widok kinowy','Dzień i noc · teraz','Widok dzienny'].map((t,i)=>actionButton('mode',['Film','SunMoon','Sun'][i],t,i===globe.mode?'on':'','data-index="'+i+'"')).join('')
@@ -93,7 +105,7 @@ function goHome(){
  closeDialog();if(typeof cleanup==='function')cleanup();
  show('explore');clearAlbum();by('shelf').hidden=true;by('shelf').replaceChildren();
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.act==='home'));
- refreshDay();updateMedals();updateMission(current,false);globe.focus(current,true);ensureCard()
+ refreshDay();updateMedals();updateMission(current,false,current===0&&track===0&&!location.hash);globe.focus(current,true);ensureCard()
 }
 document.addEventListener('click',e=>{
  let target=e.target.closest('[data-act]');if(!e.target.closest('#layers,[data-act=layer]'))by('layers').hidden=true;if(!target||target.disabled)return;

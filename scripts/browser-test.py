@@ -41,6 +41,33 @@ with sync_playwright() as pw:
         assert "img-src 'self' data: blob: https://tile.openstreetmap.org " in policy
         assert "frame-ancestors 'none'" in policy
         assert page.evaluate("performance.getEntriesByType('resource').every(e=>!e.name.includes('/sky-'))")
+    expect(first.locator('#mission h1')).to_have_text('Odkrywaj świat. Poluj na kadr.')
+    expect(first.locator('.starter strong')).to_have_text('Pełnia nad Ślężą')
+    second.set_viewport_size({'width':320,'height':568})
+    second.reload()
+    second.evaluate('document.fonts.ready')
+    assert second.evaluate('''()=>{
+      const box = s => document.querySelector(s).getBoundingClientRect()
+      const orb = box('#orb')
+      return scrollY===0 && orb.width>180 && orb.width===orb.height &&
+        box('#globeControl').bottom < box('#mission').top &&
+        box('#mission [data-act=plan]').bottom <= innerHeight
+    }''')
+    second.get_by_role('button',name='Zwiedzaj świat').click()
+    second.locator('#placeSearch').fill('Himalaje')
+    second.locator('.atlasCard:visible').click()
+    expect(second.locator('[data-act=atlasPano]')).to_be_visible()
+    assert second.evaluate("!game && scene==='explore'")
+    click(second,'close')
+    second.get_by_role('button',name='Zamknij atlas').click()
+    expect(second.locator('#mission [data-act=plan]')).to_have_text('Zagraj')
+    second.locator('.card').nth(1).click()
+    expect(second.locator('#mission h1')).to_have_text('Taniec zorzy')
+    expect(second.locator('.welcome')).to_have_count(0)
+    second.set_viewport_size({'width':390,'height':844})
+    second.goto(url+'?test=direct#sleza')
+    expect(second.locator('#mission h1')).to_have_text('Pełnia nad Ślężą')
+    print('Welcome, untimed Atlas preview, small screen, mission selection and direct link OK')
     first.locator('.card img[src]').first.wait_for()
     first.locator('.card img').first.evaluate('(img)=>img.decode()')
     assert not first.locator('.card img').last.get_attribute('src')

@@ -156,7 +156,7 @@ function frameImage(img,a){
 }
 function showAtlas(el){
  const continents=[...new Set(atlas.map(a=>a.continent))];
- el.innerHTML=`<div class="shelftitle"><div><h2>Atlas widoków</h2><p>Fotografuj symulowane zjawiska na prawdziwych zdjęciach. Trening poza rankingiem.</p></div>
+ el.innerHTML=`<div class="shelftitle"><div><h2>Atlas widoków</h2><p>Oglądaj zdjęcia i panoramy 360° bez limitu czasu. W wizjerze możesz fotografować symulowane zjawiska poza rankingiem.</p></div>
  ${actionButton('home','X','','round','aria-label="Zamknij atlas"')}</div>
  <div class="atlasFilters"><select id="continent" aria-label="Kontynent"><option value="">Wszystkie kontynenty</option>${continents.map(c=>'<option>'+c+'</option>').join('')}</select>
  <input id="placeSearch" type="search" aria-label="Szukaj miejsca" placeholder="Kraj, region lub miejsce" maxlength="80">
